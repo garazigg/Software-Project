@@ -44,10 +44,12 @@ Real hours = what it really took, from the hours each member logged.
 
 | Member | Work done in the initial sprint | Estimated (h) | Real (h) | Difference (h) |
 |---|---|---|---|---|
-| **Ali Faraz** (PO) | Led the five conversations with Jon | | | |
-| | Product vision (first version and update after Meeting 5) | | | |
-| | Approved and ordered the user stories | | | |
-| | *Subtotal* | | | |
+| **Ali Faraz** (PO) | Led the five conversations with Jon | 4 | | |
+| | Product vision (first version and update after Meeting 5) | 2 | | |
+| | Approved and ordered the user stories | 2 | | |
+| | SRS from Jon's answers | 4 | | |
+| | Review preparation and retrospective | 2 | | |
+| | *Subtotal* | *14* | | |
 | **Ángela Garrido** (SM) | Harmonised the team charter | 3 | 5 | +2 |
 | | Stand-ups and hours log; internal communication | 4 | 7 | +3 |
 | | Reviewed the board guide | 1 | 1 | 0 |
@@ -60,10 +62,11 @@ Real hours = what it really took, from the hours each member logged.
 | | Built use case diagram, component diagram, deployment diagram | 1 | 2 | +1 |
 | | Resolving tech issue with access to Jon | 0 | 1.5 | +1.5 |
 | | *Subtotal* | *12* | *17* | *+5* |
-| **Marta Salvatierra** | Notes, meeting logs and transcripts of Meetings 1 to 5 | | | |
-| | First version of the user stories and the product backlog | | | |
+| **Marta Salvatierra** | Notes, meeting logs and transcripts of Meetings 1 to 5 | 5 | | |
+| | First version of the user stories and the product backlog | 3 | | |
 | | Reviewed the risk register and the wording of our documents | | | |
-| | *Subtotal* | | | |
+| | Retrospective | 1 | | |
+| | *Subtotal* | *9* | | |
 | **Garazi Garrido** | GitHub set-up (repository, folders, templates, board, milestones) and teaching the team | 4 | 6 | +2 |
 | | Requirements document (use cases) | 5 | 7.5 | +2.5 |
 | | GitHub issues from the user stories (#16–#29) | 2 | 3 | +1 |
