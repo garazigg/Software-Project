@@ -44,11 +44,11 @@ Real hours = what it really took, from the hours each member logged.
 
 | Member | Work done in the initial sprint | Estimated (h) | Real (h) | Difference (h) |
 |---|---|---|---|---|
-| **Ali Faraz** (PO) | Led the five conversations with Jon | 4 | | |
-| | Product vision (first version and update after Meeting 5) | 2 | | |
-| | Approved and ordered the user stories | 2 | | |
-| | SRS from Jon's answers | 4 | | |
-| | Review preparation and retrospective | 2 | | |
+| **Ali Faraz** (PO) | Led the five conversations with Jon | 4 |4 | |
+| | Product vision (first version and update after Meeting 5) | 2 |2.5 | |
+| | Approved and ordered the user stories | 2 | 2| |
+| | SRS from Jon's answers | 4 | 7| |
+| | Review preparation and retrospective | 2 |2 | |
 | | *Subtotal* | *14* | | |
 | **Ángela Garrido** (SM) | Harmonised the team charter | 3 | 5 | +2 |
 | | Stand-ups and hours log; internal communication | 4 | 7 | +3 |
