@@ -1,0 +1,6 @@
+document_id	sentence_id	token_index	token_id	form	tag	annotation_target	start	end
+d01	s0001	1	t000001	He	OTHER	0	0	2
+d01	s0001	2	t000002	said	VERB	1	3	7
+d01	s0001	3	t000003	"	PUNCT	0	8	9
+d01	s0001	4	t000004	hi	OTHER	0	9	11
+d01	s0001	5	t000005	"	PUNCT	0	11	12
