@@ -72,9 +72,9 @@ Real hours = what it really took, from the hours each member logged.
 | | GitHub issues from the user stories (#16–#29) | 2 | 3 | +1 |
 | | Risk register, README and board guide | 3 | 4 | +1 |
 | | *Subtotal* | *14* | *20.5* | *+6.5* |
-| **Whole team** | Belbin test, team diagnosis and team charter (each member) | | | |
-| | Client meetings (attendance of each member) | | | |
-| | **Total** | | | |
+| **Whole team** | Belbin test, team diagnosis and team charter (each member) | – | not logged | – |
+| | Client meetings (attendance of each member) | – | not logged | – |
+| | **Total (logged tasks)** | **59** | **81.5** | **+22.5** |
 
 **What we learned about our estimates:** <one or two sentences at the retrospective, e.g. which
 tasks took longer than expected and why>.
