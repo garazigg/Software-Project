@@ -5,7 +5,7 @@ import pandas as pd
 
 KEYS: list[str] = ["sentence_id", "token_index"]
 
-
+#A1
 def match_tokens(df_a: pd.DataFrame, df_b: pd.DataFrame) -> pd.DataFrame:
     """Align the tokens of two annotation files.
 
@@ -43,3 +43,54 @@ def match_tokens(df_a: pd.DataFrame, df_b: pd.DataFrame) -> pd.DataFrame:
         )
 
     return merged[KEYS + ["label_a", "label_b"]].reset_index(drop=True)
+
+
+
+#A2:
+
+
+def percentage(matched: pd.DataFrame) -> float:
+    """Return the percentage of tokens on which both annotators agree.
+
+    Args:
+        matched: DataFrame with one row per token and the columns
+            ``label_a`` and ``label_b`` (as returned by ``match_tokens``).
+
+    Returns:
+        Percentage of rows where ``label_a == label_b``, rounded to
+        2 decimals (e.g. ``85.0``).
+
+    Raises:
+        ValueError: If ``matched`` has no rows.
+    """
+    if matched.empty:
+        raise ValueError("No tokens to compare")
+    same = (matched["label_a"] == matched["label_b"]).sum()
+    return round(float(same) / len(matched) * 100, 2)
+
+
+#A3:
+def agree(path_a: str, path_b: str) -> float:
+    """Compute the label agreement between two annotation files.
+
+    Both files are TSVs over the same tokens, with the columns
+    ``sentence_id``, ``token_index``, ``token`` and ``label``. Tokens are
+    matched by ``sentence_id`` + ``token_index``, not by row order.
+
+    Args:
+        path_a: Path to the first annotator's TSV file.
+        path_b: Path to the second annotator's TSV file.
+
+    Returns:
+        Percentage of tokens with the same label, rounded to 2 decimals
+        (e.g. ``80.0``).
+
+    Raises:
+        ValueError: If the files do not contain the same tokens
+            (raised by ``match_tokens``) or contain no tokens
+            (raised by ``percentage``).
+    """
+    df_a = pd.read_csv(path_a, sep="\t", dtype=str, keep_default_na=False)
+    df_b = pd.read_csv(path_b, sep="\t", dtype=str, keep_default_na=False)
+    matched = match_tokens(df_a, df_b)
+    return percentage(matched)
