@@ -48,10 +48,12 @@ Real hours = what it really took, from the hours each member logged.
 | | Product vision (first version and update after Meeting 5) | | | |
 | | Approved and ordered the user stories | | | |
 | | *Subtotal* | | | |
-| **Ángela Garrido** (SM) | Harmonised the team charter | | | |
-| | Stand-ups and hours log; internal communication | | | |
-| | Reviewed the board guide | | | |
-| | *Subtotal* | | | |
+| **Ángela Garrido** (SM) | Harmonised the team charter | 3 | 5 | +2 |
+| | Stand-ups and hours log; internal communication | 4 | 7 | +3 |
+| | Reviewed the board guide | 1 | 1 | 0 |
+| | Prepared the sprint review | 1 | 1 | 0 |
+| | Led the retrospective | 1 | 2 | +1 |
+| | *Subtotal* | *10* | *16* | *+6* |
 | **Olga Makarova** | Client interview guide and follow-up questions | 3 | 4 | +1 |
 | | Reviewed user stories and the technical parts of the vision (version 1) | 4 | 4 | 0 |
 | | Revised user stories, vision, client interviews & log (version 2) | 4 | 5.5 | +1.5 |
