@@ -1,0 +1,8 @@
+document_id	sentence_id	token_index	token_id	form	tag	annotation_target	start	end
+d01	s0001	1	t000001	Ane	PROPN	1	0	3
+d01	s0001	2	t000002	waited	VERB	1	4	10	extra
+d01	s0001	3	t000003	.	PUNCT	0	10	11
+
+d01	s0002	1	t000004	Iker	PROPN	1	12	16
+d01	s0002	2	t000005	smiled	VERB	1	17	23
+d01	s0002	3	t000006	.	PUNCT	0	23	24
