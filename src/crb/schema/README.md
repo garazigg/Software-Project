@@ -25,6 +25,20 @@ Read with `pandas.read_csv(path, sep="\t", dtype=str, keep_default_na=False)`.
 OK → `(df, [])`. If pandas fails (`ParserError`, `UnicodeDecodeError`, `EmptyDataError`) → `(None, [Issue(0, "", "structure", <reason>)])`.
 Test files: `tests/data/valid.tsv` and `tests/data/broken.tsv`.
 
+**Added during implementation (compared to the plan above):**
+- `quoting=csv.QUOTE_NONE`: a `"` token is read as a normal character. Without it, a `"` swallowed
+  the next lines without any error (5 rows were read as 3).
+- A first pass with `csv.reader` counts the fields on every line. pandas alone does not report
+  a line with too few fields (it fills the gap with an empty cell).
+- Structure problems give the real line number in the file, not row 0:
+  `Issue(<line>, "", "structure", "expected 9 fields, found 10")`, one Issue per wrong line.
+- Blank lines between sentences are skipped, but counted in the line numbers.
+- The returned DataFrame has an extra column `_line`: the real line number of each row in the file.
+  The other checks can use it for their row numbers (see the issue on row numbers).
+  `_line` exists only in the DataFrame and is never written to a file.
+- File: `src/crb/schema/checks_S1.py`. Tests: `test/test_checks_S1.py` (6 tests).
+  Extra test files: `short_row.tsv` (missing field), `quotes.tsv` (`"` tokens), `empty.tsv`.
+
 ### S2 · `check_columns(df) -> list[Issue]` — Olga
 `EXPECTED_COLUMNS = ["sentence_id", "token_index", "token", "label"]`.
 One `column_name` Issue (row 1) per missing or unexpected column; one `column_format` Issue per row where `token_index` is not a whole number.
