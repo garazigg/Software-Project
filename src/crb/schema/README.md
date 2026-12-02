@@ -43,6 +43,19 @@ Test files: `tests/data/valid.tsv` and `tests/data/broken.tsv`.
 `EXPECTED_COLUMNS = ["sentence_id", "token_index", "token", "label"]`.
 One `column_name` Issue (row 1) per missing or unexpected column; one `column_format` Issue per row where `token_index` is not a whole number.
 
+**Added during implementation (compared to the plan above):**
+- `EXPECTED_COLUMNS` now has the 9 columns of the real annotator files:
+  `document_id, sentence_id, token_index, token_id, form, tag, annotation_target, start, end`
+  (the plan had 4: `sentence_id, token_index, token, label`).
+- `token_index` must be a positive whole number (1, 2, 3 ...), not just a whole number: `0`, `01`, `1.0`, `-1` are reported.
+- Format checks for more number columns (`column_format`):
+  - `annotation_target`: `0` or `1`
+  - `start`, `end`: whole number, 0 or more
+- New check: `end` must be greater than `start` (only where both have a valid format).
+- Row numbers come from the `_line` column added by `read_tsv` (S1), so they are correct after blank lines.
+- Empty cells are skipped here (reported by S3 `check_missing`); the order of `token_index` inside a sentence is checked in S4.
+- S2 does not stop after a column problem: all problems are reported in one run. S6 decides whether to run S3–S5 (it stops if an expected column is missing).
+
 ### S3 · `check_missing(df) -> list[Issue]` — Marta
 One `missing_value` Issue ("Empty cell") per cell that is `""` or only spaces. Use pandas operations, not a loop over every cell.
 
