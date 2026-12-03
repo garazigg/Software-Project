@@ -62,6 +62,16 @@ One `missing_value` Issue ("Empty cell") per cell that is `""` or only spaces. U
 ### S4 · `check_duplicates(df) -> list[Issue]` — Olga
 Inside each sentence, `token_index` must not repeat. One `duplicate_token` Issue per repeat, using `df.duplicated(subset=["sentence_id", "token_index"])`.
 
+**Added during implementation (compared to the plan above):**
+- New check, repeated whole row: one `duplicate_row` Issue when every column (all except `_line`) repeats an earlier row, e.g. `row repeats line 3`. A copied row is reported only once and is left out of the next checks. Rows with only empty cells are skipped (S3).
+- New check, repeated `token_id` in the whole file: one `duplicate_token` Issue per repeat.
+- New check, order of `token_index` in each sentence: it starts with 1 and goes up by 1. One `token_order` Issue where the order breaks (`1, 2, 4, 5` → one Issue on 4); sentences with an empty or wrongly written `token_index` are not order-checked (S2/S3 report that cell).
+- Messages give the line of the first occurrence, e.g. `token_index 2 repeated in sentence s0001 (first on line 3)`.
+- Row numbers come from the `_line` column added by `read_tsv` (S1).
+- Empty cells are skipped (S3 reports them); a repeated row is not reported again as an order problem.
+- Uses `POSITIVE_WHOLE_NUMBER` and `HELPER_COLUMNS` from `checks_S2.py`.
+- Not checked: a sentence split into parts (s0001, s0002, then s0001 again).
+
 ### S5 · `check_labels(df) -> list[Issue]` — Marta
 `VALID_LABELS` = the 17 Universal Dependencies UPOS tags (ADJ, ADP, ADV, AUX, CCONJ, DET, INTJ, NOUN, NUM, PART, PRON, PROPN, PUNCT, SCONJ, SYM, VERB, X), to be confirmed with the client.
 - Valid after `.strip().upper()` (e.g. `adj`) → `inconsistent_label`, saying the expected label.
