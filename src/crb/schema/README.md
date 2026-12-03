@@ -82,5 +82,11 @@ Inside each sentence, `token_index` must not repeat. One `duplicate_token` Issue
 Only combines the functions of `checks.py` (imports them, does not rewrite them).
 - `check(path) -> bool`: empties the list, calls `read_tsv`; if `df` is `None`, keeps its issues and returns `False`; otherwise adds the issues of the four checks and returns `True` if there are none.
 - `get_issues() -> list[Issue]`: returns a copy of the list (empty = OK).
-
 Tests replace the five functions with `monkeypatch`, so they do not depend on them.
+
+**Added during implementation (compared to the plan above):**
+- Imports come from `checks_S1.py` … `checks_S5.py` (there is no shared `checks.py`); `EXPECTED_COLUMNS` comes from `checks_S2.py`.
+- New stop rule after S2: if an expected column is missing, `check()` returns `False` without running S3–S5 (they need that column). Only an unexpected column → S3–S5 still run.
+- S3, S4 and S5 never stop the run: all three always run, and all issues are reported in one go.
+- `check()` and `get_issues()` are two separate calls: `check()` gives only `True`/`False`; the Orchestrator calls `get_issues()` to get the list for the report.
+- The file must exist: this is checked before S6 by the fs module (`can_open`); `read_tsv` does not check it.
