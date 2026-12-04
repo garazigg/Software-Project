@@ -66,4 +66,86 @@ Each task is one function with one responsibility and its own tests, so every me
 
 | ID | Task | Module | Owner | File | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | Set up skeleton + Issue object | Set-up | Garazi | `pyproject.toml`, `src/crb/`,
+| T1 | Set up skeleton + Issue object | Set-up | Garazi | `pyproject.toml`, `src/crb/`, `schema/issue.py` | 3 | | |
+| F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 | | |
+| F2 | Store the file (`store`, `get_path`) | FS | Ali | `fs/store.py` | 4 | | |
+| F3 | Write a JSON report (`write_report`) | FS | Ali | `fs/report.py` | 3 | | |
+| F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 | | |
+| S1 | Read the TSV (`read_tsv`) | Schema | Olga | `schema/checks_S1.py` | 3 | | |
+| S2 | Check the columns (`check_columns`) | Schema | Olga | `schema/checks_S2.py` | 3 | | |
+| S3 | Find empty cells (`check_missing`) | Schema | Marta | `schema/checks_S3.py` | 2 | | |
+| S4 | Find duplicate tokens (`check_duplicates`) | Schema | Olga | `schema/checks_S4.py` | 2 | | |
+| S5 | Check the labels (`check_labels`) | Schema | Marta | `schema/checks_S5.py` | 3 | | |
+| S6 | Run all the checks (`SchemaChecker`) | Schema | Olga | `schema/checker.py` | 2 | | |
+| A1 | Match the tokens (`match_tokens`) | Agreement | Marta (with Garazi's help, G3) | `agreement/agreement.py` | 3 | | |
+| A2 | Calculate the percentage (`percentage`) | Agreement | Marta | `agreement/agreement.py` | 2 | | |
+| A3 | Agreement between two files (`agree`) | Agreement | Marta | `agreement/agreement.py` | 3 | | |
+| T2 | Continuous integration | Set-up | Garazi | `.github/workflows/tests.yml` | 2 | | |
+| T3 | README and CONTRIBUTING | Set-up | Garazi | `README.md`, `CONTRIBUTING.md` | 3 | | |
+| G1 | Help FS: pairing + reviews | Support | Garazi | `fs/` | 1 | | |
+| G2 | Help Schema: pairing + reviews | Support | Garazi | `schema/` | 1 | | |
+| G3 | Help Agreement: pairing + reviews | Support | Garazi | `agreement/` | 1 | | |
+| G4 | Demo script: all modules together | Support | Garazi | `scripts/demo.py` | 3 | | |
+| P1 | Sprint 2 plan and tracking | Process | Ángela | `docs/sprints/` | 4 | | |
+| P2 | Architecture diagrams and ADR-001 | Process | Olga | `docs/uml/`, `docs/adr/` | 4 | | |
+| P3 | Backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 3 | | |
+| P4 | Review video preparation and risk register | Process | Ángela | `docs/sprints/`, `docs/risks/` | 3 | | |
+| P5 | Sprint report and retrospective 2 | Process | Ángela | `docs/sprints/` | 3 | | |
+
+## Hours per member
+
+Every member is planned between 12 h and 14 h, under the 15 h limit. The Real (h) column is the sum of each member's real hours in the Tasks table.
+
+| Member | Role | Main work | Estimated (h) | Real (h) | Difference (h) |
+| --- | --- | --- | --- | --- | --- |
+| Ali Faraz | Product Owner | FS module | 12 | | |
+| Ángela Garrido | Scrum Master | Plan, backlog, review, report and retrospective | 13 | | |
+| Olga Makarova | Developer | Schema module + architecture and ADR-001 | 14 | | |
+| Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | | |
+| Garazi Garrido | Developer | Set-up, CI, docs, help to every module, demo script | 14 | | |
+| **Total** | | | **66** | | |
+
+## Order of work
+
+Only T1 blocks the others; after it the three modules are built in parallel.
+
+1. **First:** Garazi sets up the skeleton and the Issue object (T1), so everyone starts from the same empty functions.
+2. **In parallel:** Ali builds FS (F1–F4), Olga and Marta build Schema (S1–S6), Marta builds Agreement (A1–A3). Garazi adds CI (T2) and helps each member (G1–G3).
+3. **During the sprint:** stand-ups in the issue "Stand-ups Sprint 2" (Tuesday 1 and Wednesday 2 December, in class); real hours logged; hours check by the Scrum Master on Wednesday 2 December.
+4. **End of the sprint:** Garazi writes the demo script (G4); Olga updates the diagrams and ADR-001 (P2); README and CONTRIBUTING are final (T3).
+5. **Before handing in the video:** video preparation (P4) and tag `v0.2`.
+6. **After the video:** sprint report, retrospective 2 and the Sprint 3 plan (P5).
+
+## Definition of done and team rules
+
+A task is done only when all of these are true:
+
+- The code is in `main`, in the file given in the Tasks table.
+- Its own tests pass.
+- Real hours are filled in the Tasks table.
+- For a story: the Product Owner has accepted it.
+
+Team rules:
+
+- This sprint we upload directly to `main`: the teacher told us that pull requests are not needed in this sprint.
+- Each schema check has its own file (`checks_S1.py` to `checks_S5.py`), so nobody edits the same file as someone else.
+- Everyone reads and understands the code an AI assistant drafts before uploading it.
+- Retrospective 1 actions still apply: issues are closed, never deleted; estimated and real hours are logged for every task.
+
+## Risks and open questions
+
+| Risk | Mitigation | Owner |
+| --- | --- | --- |
+| We underestimate again (+38% in the initial sprint) | 9 h buffer; hours check on Wednesday 2 December; if over 20%, cut scope in this order: G4 demo script, A3 `agree`, P2 ADR-001 (diagrams stay) | Ángela |
+| Two people edit the same file | Each check has its own file and one owner; Garazi helps when two people need the same file | Garazi |
+| No CLI this sprint, so no command for the demo | Demo with `scripts/demo.py` and the tests running | Ángela |
+| Members new to GitHub get blocked | Garazi helps each member upload their first files | Garazi |
+
+Open questions:
+
+- [x] All real hours of the initial sprint are in (velocity +38%).
+- [x] Pull requests: not needed this sprint (teacher).
+- [ ] Teacher: is a demo script without a CLI acceptable for the review?
+- [ ] Teacher: what counts as the "provider interface" and the "evaluation number with a baseline" in our project?
+
+The client conversations are over, so the team decided the open data points: the TSV columns are `sentence_id`, `token_index`, `token`, `label`, and the valid labels are the 17 Universal Dependencies UPOS tags.
