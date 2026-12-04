@@ -6,11 +6,10 @@ keep_default_na=False, and returns its own list of Issue objects.
  
 import pandas as pd
  
+from crb.schema.checks_S2 import HELPER_COLUMNS
 from crb.schema.issue import Issue
  
-# The header is row 1 of the file, so the first data row (position 0) is row 2.
-FIRST_DATA_ROW = 2
- 
+
  
 def check_missing(df: pd.DataFrame) -> list[Issue]:
     """Find the empty cells of an annotated TSV file.
@@ -26,15 +25,16 @@ def check_missing(df: pd.DataFrame) -> list[Issue]:
         means there are no empty cells.
     """
     # Table of True/False with the same shape as df: True where the cell is empty.
-    is_empty = df.apply(lambda column: column.astype(str).str.strip() == "")
+    file_columns = [name for name in df.columns if name not in HELPER_COLUMNS]
+    is_empty = df[file_columns].apply(lambda column: column.astype(str).str.strip() == "")
  
     # Positions (row, column) of every True cell, in row-by-row order.
     row_positions, column_positions = is_empty.to_numpy().nonzero()
  
     return [
         Issue(
-            row=int(row) + FIRST_DATA_ROW,
-            column=str(df.columns[col]),
+            row=int(df["_line"].iloc[row]),
+            column=file_columns[col],
             type="missing_value",
             message="Empty cell",
         )
