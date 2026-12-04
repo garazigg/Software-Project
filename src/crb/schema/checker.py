@@ -1,4 +1,4 @@
-"""S6: SchemaChecker - runs all the Schema checks on one TSV file.
+"""S6: SchemaChecker - runs all the Schema checks on one TSV file. #Olga
 
 This is the public part of the Schema module: the Orchestrator (main module) only uses
 SchemaChecker().check(path) and get_issues(). It does not call the check functions itself.
