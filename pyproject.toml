@@ -24,4 +24,5 @@ crb = "crb.main.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["src/tests"]
+pythonpath = ["src"]
