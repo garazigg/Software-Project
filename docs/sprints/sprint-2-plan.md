@@ -6,7 +6,7 @@ Project P4 · Software Project · Master HAP/LAP · EHU · 2026-27 · Scrum Mast
 
 ## Sprint goal
 
-Sprint 2 delivers **v0.2 of crb**: a Python package whose FS, Schema and Agreement modules work on annotated TSV files, each module with its own tests, and a demo script that runs them together.
+Sprint 2 delivers **v0.2 of crb**: a Python package whose FS, Schema and Agreement modules work on annotated TSV files, each module with its own tests, so that the CLI can join them in the next sprint.
 
 - **Dates:** S06 to the review, a **recorded video on the weekend of 5–6 December 2026** (midterm sprint, 20% of the final mark).
 - **What the review shows:** the plan is our target, not a promise. In the video we show honestly how far we got; every unfinished task stays open on the board and moves to the next sprint.
@@ -36,7 +36,7 @@ What we do with this velocity:
 
 ## Scope
 
-This sprint builds the three core modules separately, each with one responsibility; the main module (CLI and orchestrator) comes next sprint.
+This sprint builds the three core modules separately, each with one responsibility and its own tests; the main module (CLI and orchestrator) comes next sprint and will join them.
 
 **In this sprint**
 
@@ -87,20 +87,21 @@ Each task is one function with one responsibility and its own tests, so every me
 | G3 | Help Agreement: pairing + reviews | Support | Garazi | `agreement/` | 1 | | |
 | G4 | Demo script: all modules together | Support | Garazi | `scripts/demo.py` | 3 | | |
 | P1 | Sprint 2 plan and tracking | Process | Ángela | `docs/sprints/` | 4 | | |
-| P2 | Architecture diagrams and ADR-001 | Process | Olga | `docs/uml/`, `docs/adr/` | 4 | | |
+| P2 | Architecture diagrams | Process | Olga | `docs/uml/` | 2 | | |
 | P3 | Backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 3 | | |
 | P4 | Review video preparation and risk register | Process | Ángela | `docs/sprints/`, `docs/risks/` | 3 | | |
 | P5 | Sprint report and retrospective 2 | Process | Ángela | `docs/sprints/` | 3 | | |
+| P6 | ADR-001 | Process | Ángela | `docs/adr/ADR-001.md` | 2 | | |
 
 ## Hours per member
 
-Every member is planned between 12 h and 14 h, under the 15 h limit. The Real (h) column is the sum of each member's real hours in the Tasks table.
+Every member is planned between 12 h and 15 h, within the 15 h limit. The Real (h) column is the sum of each member's real hours in the Tasks table.
 
 | Member | Role | Main work | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- |
 | Ali Faraz | Product Owner | FS module | 12 | | |
-| Ángela Garrido | Scrum Master | Plan, backlog, review, report and retrospective | 13 | | |
-| Olga Makarova | Developer | Schema module + architecture and ADR-001 | 14 | | |
+| Ángela Garrido | Scrum Master | Plan, backlog, review, report, retrospective and ADR-001 | 15 | | |
+| Olga Makarova | Developer | Schema module + architecture diagrams | 12 | | |
 | Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | | |
 | Garazi Garrido | Developer | Set-up, CI, docs, help to every module, demo script | 14 | | |
 | **Total** | | | **66** | | |
@@ -112,7 +113,7 @@ Only T1 blocks the others; after it the three modules are built in parallel.
 1. **First:** Garazi sets up the skeleton and the Issue object (T1), so everyone starts from the same empty functions.
 2. **In parallel:** Ali builds FS (F1–F4), Olga and Marta build Schema (S1–S6), Marta builds Agreement (A1–A3). Garazi adds CI (T2) and helps each member (G1–G3).
 3. **During the sprint:** stand-ups in the issue "Stand-ups Sprint 2" (Tuesday 1 and Wednesday 2 December, in class); real hours logged; hours check by the Scrum Master on Wednesday 2 December.
-4. **End of the sprint:** Garazi writes the demo script (G4); Olga updates the diagrams and ADR-001 (P2); README and CONTRIBUTING are final (T3).
+4. **End of the sprint:** Garazi writes the demo script (G4); Olga updates the diagrams (P2); Ángela writes ADR-001 (P6); README and CONTRIBUTING are final (T3).
 5. **Before handing in the video:** video preparation (P4) and tag `v0.2`.
 6. **After the video:** sprint report, retrospective 2 and the Sprint 3 plan (P5).
 
@@ -136,16 +137,16 @@ Team rules:
 
 | Risk | Mitigation | Owner |
 | --- | --- | --- |
-| We underestimate again (+38% in the initial sprint) | 9 h buffer; hours check on Wednesday 2 December; if over 20%, cut scope in this order: G4 demo script, A3 `agree`, P2 ADR-001 (diagrams stay) | Ángela |
+| We underestimate again (+38% in the initial sprint) | 9 h buffer; hours check on Wednesday 2 December; if over 20%, cut scope in this order: G4 demo script, A3 `agree`, P6 ADR-001 | Ángela |
 | Two people edit the same file | Each check has its own file and one owner; Garazi helps when two people need the same file | Garazi |
-| No CLI this sprint, so no command for the demo | Demo with `scripts/demo.py` and the tests running | Ángela |
+| No CLI this sprint, so no command for the demo | The CLI is planned for the next sprint; in the video we show the modules working through their tests | Ángela |
 | Members new to GitHub get blocked | Garazi helps each member upload their first files | Garazi |
 
-Open questions:
+Open questions (all settled):
 
 - [x] All real hours of the initial sprint are in (velocity +38%).
 - [x] Pull requests: not needed this sprint (teacher).
-- [ ] Teacher: is a demo script without a CLI acceptable for the review?
-- [ ] Teacher: what counts as the "provider interface" and the "evaluation number with a baseline" in our project?
+- [x] CLI: not in this sprint; this sprint builds the modules and their tests, and the CLI comes next (teacher).
+- [x] Provider interface and evaluation number with a baseline: not needed for our project (teacher).
 
 The client conversations are over, so the team decided the open data points: the TSV columns are `sentence_id`, `token_index`, `token`, `label`, and the valid labels are the 17 Universal Dependencies UPOS tags.
