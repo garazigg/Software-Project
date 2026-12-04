@@ -1,4 +1,4 @@
-"""S2: check_columns - checks the column names and the format of the number columns.
+"""S2: check_columns - checks the column names and the format of the number columns. #Olga
 
 HOW S2 GETS THE DATAFRAME
 S2 does not read the file and does not call read_tsv (S1). It receives the finished
