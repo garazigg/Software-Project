@@ -1,4 +1,4 @@
-"""S4: check_duplicates - finds repeated rows and tokens, and checks the order of token_index in each sentence.
+"""S4: check_duplicates - finds repeated rows and tokens, and checks the order of token_index in each sentence. #Olga
 
 HOW S4 GETS THE DATAFRAME
 S4 does not read the file and does not call read_tsv (S1). It receives the finished
