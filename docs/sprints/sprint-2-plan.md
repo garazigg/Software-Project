@@ -67,10 +67,10 @@ Each task is one function with one responsibility and its own tests, so every me
 | ID | Task | Module | Owner | File | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T1 | Set up skeleton + Issue object | Set-up | Garazi | `pyproject.toml`, `src/crb/`, `schema/issue.py` | 3 | | |
-| F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 | | |
-| F2 | Store the file (`store`, `get_path`) | FS | Ali | `fs/store.py` | 4 | | |
-| F3 | Write a JSON report (`write_report`) | FS | Ali | `fs/report.py` | 3 | | |
-| F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 | | |
+| F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 |2 | |
+| F2 | Store the file (`store`, `get_path`) | FS | Ali | `fs/store.py` | 4 |4 | |
+| F3 | Write a JSON report (`write_report`) | FS | Ali | `fs/report.py` | 3 |3 | |
+| F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 |2 | |
 | S1 | Read the TSV (`read_tsv`) | Schema | Olga | `schema/checks_S1.py` | 3 | | |
 | S2 | Check the columns (`check_columns`) | Schema | Olga | `schema/checks_S2.py` | 3 | | |
 | S3 | Find empty cells (`check_missing`) | Schema | Marta | `schema/checks_S3.py` | 2 | | |
