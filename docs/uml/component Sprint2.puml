@@ -1,0 +1,69 @@
+@startuml component
+title CLARIAH Resource Builder\nComponent diagram: 3 modules + demo script (Python package crb)
+
+skinparam defaultFontName Roboto
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam ArrowColor #A80036
+skinparam package {
+  BackgroundColor #F2F8F6
+  BorderColor #3E9E86
+}
+skinparam component {
+  BackgroundColor #F7F8FA
+  BorderColor #555555
+}
+skinparam note {
+  BackgroundColor #FEFEE8
+  BorderColor #999999
+}
+
+package "Demo  (scripts)" {
+  component "demo.py  (G4)\nruns the three modules together\non the sample TSV files" as DEMO
+}
+
+package "Schema check module  (crb/schema)" {
+  component "SchemaChecker  (checker.py, S6)\ncheck(path) → True/False\nget_issues() → list of Issue" as SC
+  component "Checks S1–S5  (checks_S1.py … checks_S5.py)\nS1 read TSV + line numbers · S2 columns, formats\nS3 empty cells · S4 duplicates, token order · S5 tags" as CHK
+  component "Issue  (issue.py)\nrow · column · type · message" as ISS
+}
+
+package "Agreement module  (crb/agreement)" {
+  component "agree(path_a, path_b)  (agreement.py)\nreads two TSV files" as AGR
+  component "match_tokens\nby sentence_id + token_index" as MATCH
+  component "percentage\n% of tokens with the same tag" as PCT
+}
+
+package "FS module  (crb/fs)" {
+  component "Store  (store.py)\ncan_open · store · get_path\nread-only TSV copy + metadata.json" as STORE
+  component "Report writer  (report.py)\nwrite_report → JSON report" as REP
+  component "Bundle  (bundle.py)\nbundle → ZIP of the resource folder" as BUN
+}
+
+database "Workspace folder\n(files on disk)" as WS
+
+
+DEMO --> SC
+SC --> CHK
+CHK --> ISS
+
+DEMO --> MATCH
+DEMO --> PCT
+AGR --> MATCH
+AGR --> PCT
+
+DEMO --> STORE
+DEMO --> REP
+DEMO --> BUN
+
+STORE --> WS
+REP --> WS
+BUN --> WS
+
+note bottom of WS
+  workspace/<resource_id>/
+    TSV copy (read-only) · metadata.json
+    report.json · agreement.json
+  workspace/<resource_id>.zip
+end note
+@enduml

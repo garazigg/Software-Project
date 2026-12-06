@@ -1,0 +1,48 @@
+@startuml deployment
+title CLARIAH Resource Builder\nDeployment diagram (V1: everything on the steward's computer)
+
+skinparam defaultFontName Roboto
+skinparam shadowing false
+skinparam ArrowColor #A80036
+skinparam node {
+  BackgroundColor #F7F8FA
+  BorderColor #555555
+}
+skinparam artifact {
+  BackgroundColor #FEFECE
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FEFEE8
+  BorderColor #999999
+}
+
+actor Researcher
+
+node "Data steward's computer\n<<device>>" as PC {
+  artifact "Terminal" as TERM
+  node "Python 3.12 runtime\n<<execution environment>>" as PY {
+    artifact "crb package\nschema check · agreement · FS\n+ scripts/demo.py" as CRB
+  }
+  folder "Workspace folder" as WS {
+    artifact "TSV copies (read-only) · metadata.json\nJSON reports · ZIP packages" as FILES
+  }
+}
+
+node "GitHub\n<<external>>" as GH {
+  artifact "Repository, issues,\nGitHub Actions (pytest, Python 3.12 and 3.13)" as REPO
+}
+
+node "CLARIAH repository\n(DSpace)\n<<external>>" as DSPACE
+
+Researcher ..> PC : sends TSV files\nby e-mail (manual)
+TERM --> CRB : python scripts/demo.py
+CRB --> WS : reads / writes
+REPO ..> PY : pip install\n(once, by the team)
+FILES ..> DSPACE : deposited by hand\n(not part of V1)
+
+note left of PC
+  No network connection leaves the computer while the tool runs:
+  no hosted server, no database, no external service (brief).
+end note
+@enduml
