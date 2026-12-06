@@ -92,5 +92,8 @@ def agree(path_a: str, path_b: str) -> float:
     """
     df_a = pd.read_csv(path_a, sep="\t", dtype=str, keep_default_na=False)
     df_b = pd.read_csv(path_b, sep="\t", dtype=str, keep_default_na=False)
+    # The real files call the label column "tag" (see Schema S2); match_tokens uses "label".
+    df_a = df_a.rename(columns={"tag": "label"})
+    df_b = df_b.rename(columns={"tag": "label"})
     matched = match_tokens(df_a, df_b)
     return percentage(matched)
