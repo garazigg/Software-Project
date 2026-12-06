@@ -73,13 +73,13 @@ Each task is one function with one responsibility and its own tests, so every me
 | F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 |4 | |
 | S1 | Read the TSV (`read_tsv`) | Schema | Olga | `schema/checks_S1.py` | 3 | 3 | 0 |
 | S2 | Check the columns (`check_columns`) | Schema | Olga | `schema/checks_S2.py` | 3 | 3 | 0 |
-| S3 | Find empty cells (`check_missing`) | Schema | Marta | `schema/checks_S3.py` | 2 | | |
+| S3 | Find empty cells (`check_missing`) | Schema | Marta | `schema/checks_S3.py` | 2 | 2 | 0 |
 | S4 | Find duplicate tokens (`check_duplicates`) | Schema | Olga | `schema/checks_S4.py` | 2 | 2.5 | +0.5 |
-| S5 | Check the labels (`check_labels`) | Schema | Marta | `schema/checks_S5.py` | 3 | | |
+| S5 | Check the labels (`check_labels`) | Schema | Marta | `schema/checks_S5.py` | 3 | 2 | -1 |
 | S6 | Run all the checks (`SchemaChecker`) | Schema | Olga | `schema/checker.py` | 2 | 1.5 | -0.5 |
-| A1 | Match the tokens (`match_tokens`) | Agreement | Marta (with Garazi's help, G3) | `agreement/agreement.py` | 3 | | |
-| A2 | Calculate the percentage (`percentage`) | Agreement | Marta | `agreement/agreement.py` | 2 | | |
-| A3 | Agreement between two files (`agree`) | Agreement | Marta | `agreement/agreement.py` | 3 | | |
+| A1 | Match the tokens (`match_tokens`) | Agreement | Marta (with Garazi's help, G3) | `agreement/agreement.py` | 3 | 2 | -1 |
+| A2 | Calculate the percentage (`percentage`) | Agreement | Marta | `agreement/agreement.py` | 2 | 2 | 0 |
+| A3 | Agreement between two files (`agree`) | Agreement | Marta | `agreement/agreement.py` | 3 | 2 | -1 |
 | T2 | Continuous integration | Set-up | Garazi | `.github/workflows/tests.yml` | 2 | 2 | 0 |
 | T3 | README and CONTRIBUTING | Set-up | Garazi | `README.md`, `CONTRIBUTING.md` | 3 | 1 | 2 |
 | G1 | Help FS: pairing + reviews | Support | Garazi | `fs/` | 1 | 1 | 0 |
