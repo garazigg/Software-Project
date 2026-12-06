@@ -81,3 +81,14 @@ def test_agree_returns_80():
 def test_agree_missing_token_raises():
     with pytest.raises(ValueError):
         agree(str(DATA / "annotator_a.tsv"), str(DATA / "annotator_b_missing.tsv"))
+
+
+def test_agree_works_with_tag_column(tmp_path):
+    header = "document_id\tsentence_id\ttoken_index\ttoken_id\tform\ttag\tannotation_target\tstart\tend\n"
+    file_a = tmp_path / "a.tsv"
+    file_b = tmp_path / "b.tsv"
+    file_a.write_text(header + "d01\ts0001\t1\tt000001\tAne\tPROPN\t1\t0\t3\n"
+                               "d01\ts0001\t2\tt000002\treads\tVERB\t1\t4\t9\n")
+    file_b.write_text(header + "d01\ts0001\t1\tt000001\tAne\tPROPN\t1\t0\t3\n"
+                               "d01\ts0001\t2\tt000002\treads\tNOUN\t1\t4\t9\n")
+    assert agree(str(file_a), str(file_b)) == 50.0
