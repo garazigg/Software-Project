@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from fs.store import can_open, store, get_path
+from crb.fs.store import can_open, store, get_path
 
 
 # F1: can_open() tests
