@@ -70,7 +70,7 @@ Each task is one function with one responsibility and its own tests, so every me
 | F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 |2 | |
 | F2 | Store the file (`store`, `get_path`) | FS | Ali | `fs/store.py` | 4 |4 | |
 | F3 | Write a JSON report (`write_report`) | FS | Ali | `fs/report.py` | 3 |3 | |
-| F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 |2 | |
+| F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 |4 | |
 | S1 | Read the TSV (`read_tsv`) | Schema | Olga | `schema/checks_S1.py` | 3 | | |
 | S2 | Check the columns (`check_columns`) | Schema | Olga | `schema/checks_S2.py` | 3 | | |
 | S3 | Find empty cells (`check_missing`) | Schema | Marta | `schema/checks_S3.py` | 2 | | |
@@ -99,7 +99,7 @@ Every member is planned between 12 h and 15 h, within the 15 h limit. The Real (
 
 | Member | Role | Main work | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- |
-| Ali Faraz | Product Owner | FS module | 12 |11 | |
+| Ali Faraz | Product Owner | FS module | 12 |13 |8.3% |
 | Ángela Garrido | Scrum Master | Plan, backlog, review, report, retrospective and ADR-001 | 15 | | |
 | Olga Makarova | Developer | Schema module + architecture diagrams | 12 | | |
 | Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | | |
