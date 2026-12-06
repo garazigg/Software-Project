@@ -66,8 +66,8 @@ Each task is one function with one responsibility and its own tests, so every me
 
 | ID | Task | Module | Owner | File | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | Set up skeleton + Issue object | Set-up | Garazi | `pyproject.toml`, `src/crb/`, `schema/issue.py` | 3 | | |
-| F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 |2 | |
+| T1 | Set up skeleton + Issue object | Set-up | Garazi | `pyproject.toml`, `src/crb/`, `schema/issue.py` | 3 | 3 | 0 |
+| F1 | Can the file be opened? (`can_open`) | FS | Ali (with Garazi's help, G1) | `fs/store.py` | 2 | 2 | 0 |
 | F2 | Store the file (`store`, `get_path`) | FS | Ali | `fs/store.py` | 4 |4 | |
 | F3 | Write a JSON report (`write_report`) | FS | Ali | `fs/report.py` | 3 |3 | |
 | F4 | Make the ZIP (`bundle`) | FS | Ali | `fs/bundle.py` | 3 |4 | |
@@ -80,12 +80,12 @@ Each task is one function with one responsibility and its own tests, so every me
 | A1 | Match the tokens (`match_tokens`) | Agreement | Marta (with Garazi's help, G3) | `agreement/agreement.py` | 3 | | |
 | A2 | Calculate the percentage (`percentage`) | Agreement | Marta | `agreement/agreement.py` | 2 | | |
 | A3 | Agreement between two files (`agree`) | Agreement | Marta | `agreement/agreement.py` | 3 | | |
-| T2 | Continuous integration | Set-up | Garazi | `.github/workflows/tests.yml` | 2 | | |
-| T3 | README and CONTRIBUTING | Set-up | Garazi | `README.md`, `CONTRIBUTING.md` | 3 | | |
-| G1 | Help FS: pairing + reviews | Support | Garazi | `fs/` | 1 | | |
-| G2 | Help Schema: pairing + reviews | Support | Garazi | `schema/` | 1 | | |
-| G3 | Help Agreement: pairing + reviews | Support | Garazi | `agreement/` | 1 | | |
-| G4 | Demo script: all modules together | Support | Garazi | `scripts/demo.py` | 3 | | |
+| T2 | Continuous integration | Set-up | Garazi | `.github/workflows/tests.yml` | 2 | 2 | 0 |
+| T3 | README and CONTRIBUTING | Set-up | Garazi | `README.md`, `CONTRIBUTING.md` | 3 | 1 | 2 |
+| G1 | Help FS: pairing + reviews | Support | Garazi | `fs/` | 1 | 1 | 0 |
+| G2 | Help Schema: pairing + reviews | Support | Garazi | `schema/` | 1 | 1 | 0 |
+| G3 | Help Agreement: pairing + reviews | Support | Garazi | `agreement/` | 1 | 1 | 0 |
+| G4 | Demo script: all modules together | Support | Garazi | `scripts/demo.py` | 3 | 2 | 1 |
 | P1 | Sprint 2 plan and tracking | Process | Ángela | `docs/sprints/` | 4 | | |
 | P2 | Architecture diagrams | Process | Olga | `docs/uml/` | 2 | | |
 | P3 | Backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 3 | | |
@@ -99,11 +99,11 @@ Every member is planned between 12 h and 15 h, within the 15 h limit. The Real (
 
 | Member | Role | Main work | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- |
-| Ali Faraz | Product Owner | FS module | 12 |13 |8.3% |
+| Ali Faraz | Product Owner | FS module | 12 |13 |+8.3% |
 | Ángela Garrido | Scrum Master | Plan, backlog, review, report, retrospective and ADR-001 | 15 | | |
 | Olga Makarova | Developer | Schema module + architecture diagrams | 12 | | |
 | Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | | |
-| Garazi Garrido | Developer | Set-up, CI, docs, help to every module, demo script | 14 | | |
+| Garazi Garrido | Developer | Set-up, CI, docs, help to every module, demo script | 14 | 13 | -7.1% |
 | **Total** | | | **66** | | |
 
 ## Order of work
