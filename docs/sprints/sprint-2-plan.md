@@ -102,7 +102,7 @@ Every member is planned between 12 h and 15 h, within the 15 h limit. The Real (
 | Ali Faraz | Product Owner | FS module | 12 |13 |+8.3% |
 | Ángela Garrido | Scrum Master | Plan, backlog, review, report, retrospective and ADR-001 | 15 | | |
 | Olga Makarova | Developer | Schema module + architecture diagrams | 12 | 11 | -8.3% |
-| Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | | |
+| Marta Salvatierra | Developer | Agreement module + two schema checks | 13 | 10 | -23,1% |
 | Garazi Garrido | Developer | Set-up, CI, docs, help to every module, demo script | 14 | 13 | -7.1% |
 | **Total** | | | **66** | | |
 
