@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from fs.report import write_report
+from crb.fs.report import write_report
 
 
 def test_write_report_creates_json(tmp_path, monkeypatch):

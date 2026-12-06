@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from fs.bundle import bundle
+from crb.fs.bundle import bundle
 
 
 def test_bundle_creates_zip(tmp_path, monkeypatch):

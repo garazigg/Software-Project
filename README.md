@@ -1,18 +1,23 @@
 # CLARIAH Resource Builder · Team 2
 
+[![tests](https://github.com/garazigg/Software-Project/actions/workflows/tests.yml/badge.svg)](https://github.com/garazigg/Software-Project/actions/workflows/tests.yml)
+
 **Software Project** (Language Technologies) · Master HAP/LAP · EHU · 2026-27
 Project **P4 · CLARIAH Resource Builder** · Client: **Jon**, technical coordinator and data steward
 for CLARIAH-EUS (played by a Latxa-based agent)
 
 > A tool that prepares linguistic resources for CLARIAH-EUS: it checks their format, measures how
 > far two annotations agree and packages the results in a ZIP, without ever changing the original
-> files. ([Product vision](docs/product/vision.md))
+> files. ([Product vision](docs/product/product-vision.pdf))
 
-**Quick links:** [Team charter](docs/team/team-charter.md) ·
-[Product vision](docs/product/vision.md) ·
+**Quick links:** [Team charter](docs/team/2.team-charter.pdf) ·
+[Product vision](docs/product/product-vision.pdf) ·
 [Product backlog](docs/backlog/product-backlog.md) ·
 [Risk register](docs/risks/risks.md) ·
 [Initial sprint backlog](docs/sprints/initial-sprint-backlog.md) ·
+[Sprint 2 plan](docs/sprints/sprint-2-plan.md) ·
+[ADR-001](docs/adr/ADR-001.md) ·
+[Contributing](CONTRIBUTING.md) ·
 [Issues](../../issues) ·
 [Project board](https://github.com/users/garazigg/projects/4/views/1)
 
@@ -21,14 +26,15 @@ for CLARIAH-EUS (played by a Latxa-based agent)
 ## Contents
 
 1. [The product](#the-product)
-2. [The team](#the-team)
-3. [Our objectives](#our-objectives)
-4. [How we work](#how-we-work)
-5. [Team rules](#team-rules)
-6. [What is where](#what-is-where)
-7. [Initial sprint checklist](#initial-sprint-checklist)
-8. [Git workflow](#git-workflow)
-9. [Data, keys and external services](#data-keys-and-external-services)
+2. [The code: install, test and demo](#the-code-install-test-and-demo)
+3. [The team](#the-team)
+4. [Our objectives](#our-objectives)
+5. [How we work](#how-we-work)
+6. [Team rules](#team-rules)
+7. [What is where](#what-is-where)
+8. [Initial sprint checklist](#initial-sprint-checklist)
+9. [Git workflow](#git-workflow)
+10. [Data, keys and external services](#data-keys-and-external-services)
 
 ---
 
@@ -63,7 +69,7 @@ Command line first; a web interface with the same steps later, on top of the sam
 
 **Epics (V1), one per sprint:** E1 One file end to end (CLI) · E2 Agreement between two annotation
 files · E3 Better agreement measures and web interface. The client requirements CR-01 to CR-12,
-confirmed in Meeting 5, are listed in the [product vision](docs/product/vision.md) and traced to
+confirmed in Meeting 5, are listed in the [product vision](docs/product/product-vision.pdf) and traced to
 the user stories in the [product backlog](docs/backlog/product-backlog.md).
 
 **Out of scope (V1), agreed with Jon in Meeting 5:** metadata forms (Dublin Core); licences and
@@ -71,6 +77,54 @@ access categories; automatic corrections; steward approval before export; compar
 reports; report languages; uploading packages to CLARIAH or any other repository; Excel or ZIP files
 as input; user roles, permissions and notifications; very large files (a size limit is documented).
 These are kept as candidates for future versions.
+
+## The code: install, test and demo
+
+Since Sprint 2 the input format is fixed (decision taken in class, S07): **TSV** files, one token
+per row, whose labels must be one of the 17 Universal Dependencies **UPOS** tags. The core is split
+into three independent modules under `src/crb/`; the command line (`crb.main`) comes in the next
+sprint.
+
+| Module | What it does | Public functions | Owner | Tests |
+|---|---|---|---|---|
+| [`crb.fs`](src/crb/fs/README.md) | Opens, stores a read-only copy with its metadata, writes JSON reports and packages a resource as a ZIP. The original file is never modified. | `can_open`, `store`, `get_path`, `write_report`, `bundle` (F1–F4) | Ali | `test_store.py`, `test_report.py`, `test_bundle.py` |
+| [`crb.schema`](src/crb/schema/README.md) | Checks the format of one TSV file: reading (S1), columns and number formats (S2), missing values (S3), duplicates and order (S4), labels (S5). `SchemaChecker` runs them all (S6). | `SchemaChecker().check(path)`, `get_issues()`, `Issue` | Olga · Marta | `test_checks_S1.py` … `test_checks_S5.py`, `test_checker.py` |
+| [`crb.agreement`](src/crb/agreement/README.md) | Matches the tokens of two annotation files by `sentence_id` + `token_index` and computes the percentage of tokens with the same label. | `match_tokens`, `percentage`, `agree` (A1–A3) | Marta | `test_agreement.py` |
+
+### Install
+
+Python **3.12 or newer** is needed.
+
+```bash
+git clone https://github.com/garazigg/Software-Project.git
+cd Software-Project
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+```
+
+### Run the tests
+
+```bash
+pytest -v                          # every test in src/tests
+pytest src/tests/test_store.py -v  # only one module
+```
+
+The same tests run on GitHub on every push and every pull request
+([`.github/workflows/tests.yml`](.github/workflows/tests.yml)); the badge at the top shows the
+result on `main`.
+
+### Run the demo
+
+```bash
+python scripts/demo.py
+```
+
+[`scripts/demo.py`](scripts/demo.py) runs the three modules together on the sample files in
+[`scripts/sample/`](scripts/sample/): it stores each file (FS), checks it (Schema), computes the
+agreement between annotator A and annotator B (Agreement), writes the JSON reports and packages
+each resource as a ZIP (FS). The results go to a temporary folder (or `--workspace DIR`), never to
+the repository.
 
 ## The team
 
@@ -112,7 +166,7 @@ keeps the role for the whole course.
 
 ## How we work
 
-Summary of the [team charter](docs/team/team-charter.md). The charter is the reference if anything
+Summary of the [team charter](docs/team/2.team-charter.pdf). The charter is the reference if anything
 here disagrees with it.
 
 | | |
@@ -138,7 +192,7 @@ here disagrees with it.
 **Conflicts.** Misunderstandings are clarified in the moment, focusing on the work. Work that meets
 the definition of done is finished; extra improvements go to the backlog. If a member falls behind,
 the Scrum Master follows up and the task is split or shared; if it happens again, the instructors
-are told. Full table in the [team charter](docs/team/team-charter.md).
+are told. Full table in the [team charter](docs/team/2.team-charter.pdf).
 
 ## What is where
 
@@ -155,9 +209,12 @@ are told. Full table in the [team charter](docs/team/team-charter.md).
 | [`docs/sprints/`](docs/sprints/) | Sprint backlog, sprint report and retrospective, one set per sprint | Ángela (SM) |
 | [`docs/board/`](docs/board/) | How we use the GitHub project board and milestones, with a snapshot per sprint | Ángela (SM) · Garazi (set-up) |
 | [`data/README.md`](data/README.md) | Synthetic test data made by the team and sample datasets recommended by Jon (20 Newsgroups, OMW, NLTK), with their licences (the data itself is not committed) | Garazi |
-| [`src/`](src/) | Python skeleton: a core module (submit, check, agreement, package) and a thin command-line layer on top; the web interface will be a second layer in Epic 3 | developers |
-| [`scripts/`](scripts/) | Helper scripts | developers |
-| [`.github/`](.github/) | Issue templates (user story, task) and pull request template | Garazi |
+| [`docs/adr/`](docs/adr/) | Architecture decision records | Ángela |
+| [`src/crb/`](src/crb/) | Python package: `fs`, `schema` and `agreement` modules, and `main` (command line and orchestrator, next sprint); the web interface will be a second layer in Epic 3 | developers |
+| [`src/tests/`](src/tests/) | pytest tests of every module, with their small TSV test files in `src/tests/data/` | developers |
+| [`scripts/`](scripts/) | `demo.py`, which runs the three modules together, and its sample files | Garazi |
+| [`.github/`](.github/) | Issue templates (user story, task), pull request template and the CI workflow that runs the tests | Garazi |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to set up, branch, commit, test and open a pull request | Garazi |
 
 ## Initial sprint checklist
 
@@ -167,7 +224,7 @@ Deliverables of the **initial sprint (10–22 November)** for the review at **S0
 |---|---|---|---|
 | Belbin roles and team diagnosis | [`docs/belbin/`](docs/belbin/) | whole team | ⬜ to do |
 | Team charter | [`docs/team/`](docs/team/) | Ángela (harmonises) · whole team | ✅ done (review by Ángela) |
-| Client conversation logs with confirmed requirements | [`docs/client/client-interviews.pdf`](docs/client/client-interviews.pdf) | Marta | ✅ done (Meetings 1 to 5, CR-01 to CR-12) |
+| Client conversation logs with confirmed requirements | [`docs/client/client-interview.pdf`](docs/client/client-interview.pdf) | Marta | ✅ done (Meetings 1 to 5, CR-01 to CR-12) |
 | Product vision | [`docs/product/`](docs/product/) | Ali | ✅ done |
 | 10 to 15 user stories as issues | [`docs/backlog/product-backlog.md`](docs/backlog/product-backlog.md) + [Issues tab](../../issues?q=label%3Astory) (12 stories, #16 to #27) | Marta · Ali · Garazi | ✅ done |
 | Requirements (use cases, constraints) | [`docs/requirements/requirements.md`](docs/requirements/requirements.md) | Marta · Garazi | 🔄 to update for Meeting 5 |
@@ -192,7 +249,8 @@ history. For the eGela submission each document is exported to PDF.
   with its labels (`story` or `task`, priority, epic) and the milestone of its sprint.
   The [board](https://github.com/users/garazigg/projects/4/views/1) shows where each one is.
 - Each issue records the estimated and the real hours of the task.
-- A pull request that finishes an issue says `Closes #<n>`.
+- A pull request that finishes an issue says `Closes #<n>`, and is merged only when the tests are
+  green on GitHub. The full steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Commits, issues, pull requests and documents are written in English. Pull requests that used AI
   include an `AI use: …` line.
 
