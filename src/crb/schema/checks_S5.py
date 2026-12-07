@@ -6,10 +6,9 @@ from crb.schema.issue import Issue
  
 
  
-# The 17 Universal Dependencies UPOS tags.
+# The 7 tags
 VALID_LABELS = frozenset({
-    "ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM",
-    "PART", "PRON", "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X",
+    "NOUN", "PROPN", "VERB", "ADJ", "ADV", "OTHER", "PUNCT",
 })
  
  
