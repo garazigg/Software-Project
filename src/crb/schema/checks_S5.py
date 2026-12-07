@@ -1,4 +1,4 @@
-"""Label check for annotated TSV files: every label must be a UPOS tag.""" #Marta
+"""Label check for annotated TSV files: every label must be a tag from the list.""" #Marta
  
 import pandas as pd
  
