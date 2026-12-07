@@ -19,9 +19,8 @@ def make_tag_df(tags: list[str]) -> pandas.DataFrame:
     return df
 
 
-def test_valid_labels_has_the_17_upos_tags():
-    assert len(VALID_LABELS) == 17
-    assert {"ADJ", "NOUN", "VERB", "PROPN", "X"} <= VALID_LABELS
+def test_valid_labels_has_the_7_corpus_tags():
+    assert VALID_LABELS == {"NOUN", "PROPN", "VERB", "ADJ", "ADV", "OTHER", "PUNCT"}
 
 
 def test_all_valid():
@@ -29,7 +28,7 @@ def test_all_valid():
 
 
 def test_lowercase_is_inconsistent():
-    assert check_labels(make_tag_df(["DET", "adj"])) == [
+    assert check_labels(make_tag_df(["OTHER", "adj"])) == [
         Issue(3, "tag", "inconsistent_label", "Label 'adj' should be 'ADJ'")
     ]
 
@@ -66,7 +65,7 @@ def test_with_read_tsv(tmp_path):
     path = tmp_path / "labels.tsv"
     path.write_text(
         "\t".join(COLUMNS) + "\n"
-        + "d1\ts0001\t1\tt000001\tThe\tDET\t1\t0\t3\n"
+        + "d1\ts0001\t1\tt000001\tThe\tOTHER\t1\t0\t3\n"
         + "\n"
         + "d1\ts0002\t1\tt000002\tcat\tnoun\t1\t4\t7\n",
         encoding="utf-8",
