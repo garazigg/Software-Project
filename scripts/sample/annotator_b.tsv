@@ -1,7 +1,7 @@
 document_id	sentence_id	token_index	token_id	form	tag	annotation_target	start	end
 d01	s0001	1	t000001	Ane	PROPN	1	0	3
 d01	s0001	2	t000002	reads	VERB	1	4	9
-d01	s0001	3	t000003	a	DET	1	10	11
+d01	s0001	3	t000003	a	OTHER	1	10	11
 d01	s0001	4	t000004	long	ADV	1	12	16
 d01	s0001	5	t000005	book	NOUN	1	17	21
 d01	s0001	6	t000006	.	PUNCT	0	21	22
