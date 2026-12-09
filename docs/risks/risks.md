@@ -1,7 +1,7 @@
 # Risk register · CLARIAH Resource Builder
 
 Project P4 · Software Project · Master HAP/LAP · EHU · 2026-27 · **Team 2**
-Written by: Garazi Garrido · Reviewed by: Marta Salvatierra · Approved by: Ali Faraz (PO) · Updated by: Ángela Garrido (SM)
+Written by: Garazi Garrido · Updated by: Ángela Garrido (SM)
 Status: **active** · Last update: 9 December 2026 (start of Sprint 3, GitHub milestone "Sprint 2")
 
 > AI use: drafted with the help of an AI assistant (Claude) and reviewed by the team.
