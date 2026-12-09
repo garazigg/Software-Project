@@ -65,7 +65,7 @@ into one **ZIP**. Every action is logged, and the original file is never modifie
  4. package ── ZIP = report + metadata + log (originals copied or referenced, never modified)
 ```
 
-Command line first; a web interface with the same steps later, on top of the same core.
+The same steps can be run from the command line (`crb`) or from a web page, both on top of the same core (see [The code](#the-code-install-test-and-demo)).
 
 **Epics (V1), one per sprint:** E1 One file end to end (CLI) · E2 Agreement between two annotation
 files · E3 Better agreement measures and web interface. The client requirements CR-01 to CR-12,
@@ -80,16 +80,66 @@ These are kept as candidates for future versions.
 
 ## The code: install, test and demo
 
-Since Sprint 2 the input format is fixed (decision taken in class, S07): **TSV** files, one token
-per row, whose labels must be one of the 17 Universal Dependencies **UPOS** tags. The core is split
-into three independent modules under `src/crb/`; the command line (`crb.main`) comes in the next
-sprint.
+CRB is a Python command-line tool that stores, validates, compares and packages linguistic
+annotation files in **TSV** format (one token per row). Since Sprint 2 the format is fixed
+(decision taken in class, S07): the labels must be one of the 7 tags used in our corpus
+(`NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `OTHER`, `PUNCT`).
+
+### Architecture
+
+The modules are joined as agreed in class. There are two user interfaces, the command line
+and the web page, and both call the same core. Each layer only knows the layer on its right, and
+always through an interface (`src/crb/main/interfaces.py`):
+
+```text
+crb CLI (argparse) ─┐                                     ┌──> FS module      (crb.fs)
+                    ├──> Orchestrator ("Run") ──> Facade ──┼──> Schema module  (crb.schema)
+Web API (FastAPI) ──┘                                     ├──> Agreement      (crb.agreement)
+                                                          └──> ...            (future modules)
+```
+
+The interfaces never call the modules directly, so a new module (the action log, kappa, ...) only
+needs an interface in `interfaces.py` and an adapter in `facade.py`.
+
+### Project structure
+
+```text
+Software-Project/
+├── src/
+│   ├── crb/
+│   │   ├── fs/          store.py · report.py · bundle.py
+│   │   ├── schema/      checker.py · checks_S1.py … checks_S5.py · issue.py
+│   │   ├── agreement/   agreement.py
+│   │   ├── main/        cli.py · orchestrator.py · facade.py · interfaces.py
+│   │   └── api/         app.py (web API) · frontend/ (index.html, css, js, images)
+│   └── tests/           test_*.py (one file per module) + data/ (small synthetic TSV files)
+├── scripts/
+│   ├── demo.py          the three modules together, step by step
+│   └── sample/          annotator_a.tsv · annotator_b.tsv · annotator_errors.tsv
+├── docs/                product, requirements, sprints, UML, ADRs
+├── pyproject.toml       package, dependencies and pytest settings
+└── README.md
+```
+
+### Modules
 
 | Module | What it does | Public functions | Owner | Tests |
 |---|---|---|---|---|
-| [`crb.fs`](src/crb/fs/README.md) | Opens, stores a read-only copy with its metadata, writes JSON reports and packages a resource as a ZIP. The original file is never modified. | `can_open`, `store`, `get_path`, `write_report`, `bundle` (F1–F4) | Ali | `test_store.py`, `test_report.py`, `test_bundle.py` |
-| [`crb.schema`](src/crb/schema/README.md) | Checks the format of one TSV file: reading (S1), columns and number formats (S2), missing values (S3), duplicates and order (S4), labels (S5). `SchemaChecker` runs them all (S6). | `SchemaChecker().check(path)`, `get_issues()`, `Issue` | Olga · Marta | `test_checks_S1.py` … `test_checks_S5.py`, `test_checker.py` |
-| [`crb.agreement`](src/crb/agreement/README.md) | Matches the tokens of two annotation files by `sentence_id` + `token_index` and computes the percentage of tokens with the same label. | `match_tokens`, `percentage`, `agree` (A1–A3) | Marta | `test_agreement.py` |
+| [`crb.fs`](src/crb/fs/README.md) | Checks that a TSV file can be opened, stores a read-only copy with its metadata and a unique 8-character id, writes JSON reports and packages a resource as a ZIP. The original file is never modified. | `can_open`, `store`, `get_path`, `write_report`, `bundle` (F1–F4) | Ali | `test_store.py`, `test_report.py`, `test_bundle.py` |
+| [`crb.schema`](src/crb/schema/README.md) | Checks the format of one TSV file: reading (S1), columns and number formats (S2), missing values (S3), duplicates and token order (S4), labels (S5). `SchemaChecker` runs them all (S6) and returns a list of `Issue` (row, column, type, message). | `SchemaChecker().check(path)`, `get_issues()`, `Issue` | Olga · Marta | `test_checks_S1.py` … `test_checks_S5.py`, `test_checker.py` |
+| [`crb.agreement`](src/crb/agreement/README.md) | Matches the tokens of two annotation files by `sentence_id` + `token_index` and computes the percentage of tokens with the same label: agreement (%) = same labels / matched tokens × 100. | `match_tokens`, `percentage`, `agree` (A1–A3) | Marta | `test_agreement.py` |
+| [`crb.main`](src/crb/main/README.md) | Joins the modules: the `crb` command line (argparse) calls the Orchestrator, which reaches every module only through the Facade. | `crb` command, `Orchestrator`, `Facade` (T1) | Garazi | `test_cli.py`, `test_orchestrator.py`, `test_facade.py` |
+| `crb.api` | Web interface: a FastAPI app that calls the Orchestrator, and the web page (dashboard, submit, validation, agreement, resources, reports and downloads, recent activity). | `app` (FastAPI) | Ali · Garazi | `test_api.py` |
+
+The Orchestrator offers one method per step:
+
+| Method | What it does |
+|---|---|
+| `submit(path)` | Checks that the file can be opened and stores a read-only copy. Returns the resource id. |
+| `check(id)` | Runs the Schema checks and saves `report.json` (also when the file has issues). |
+| `agree(id_a, id_b)` | Compares two stored files and saves `agreement.json` in the folder of A. |
+| `package(id)` | Creates the ZIP of the resource (run `check` first). |
+| `run(file, [file_b])` | `submit` + `check` + `package`; with two valid files, also `agree`. |
 
 ### Install
 
@@ -100,19 +150,109 @@ git clone https://github.com/garazigg/Software-Project.git
 cd Software-Project
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev]"            # pandas, pytest, the web dependencies and the crb command
 ```
+
+Only the command line, without the web: `pip install -e .`. Only the web dependencies:
+`pip install -e ".[web]"` (FastAPI, Uvicorn, python-multipart).
+
+Without installing the package (for example with an older Python on Windows), install the
+dependencies by hand and tell Python where the code is:
+
+```powershell
+python -m pip install pandas fastapi uvicorn python-multipart
+$env:PYTHONPATH = "src"            # in every new PowerShell window
+```
+
+### Use the command line
+
+Run the commands from the repository root. Results go to `./workspace`.
+
+```bash
+crb --help                                         # every command
+crb run scripts/sample/annotator_a.tsv             # submit + check + package one file
+crb run scripts/sample/annotator_a.tsv scripts/sample/annotator_b.tsv   # also the agreement
+```
+
+Or one step at a time (each command prints the id or the path of what it saved):
+
+```bash
+crb submit scripts/sample/annotator_a.tsv          # Stored ... as resource 1808dbf7
+crb submit scripts/sample/annotator_b.tsv          # Stored ... as resource af324387
+crb check 1808dbf7                                 # Report: workspace/1808dbf7/report.json
+crb agree 1808dbf7 af324387                        # 80.0% of 10 tokens, workspace/1808dbf7/agreement.json
+crb package 1808dbf7                               # Package: workspace/1808dbf7.zip
+```
+
+Without `pip install`, use `python -m crb.main.cli` instead of `crb` (after `$env:PYTHONPATH = "src"`):
+
+```powershell
+python -m crb.main.cli run scripts\sample\annotator_a.tsv scripts\sample\annotator_b.tsv
+```
+
+Exit codes: `0` OK, `1` a file has format issues, `2` usage or input error (unknown id, file
+that cannot be opened).
+
+### Use the web interface
+
+Start the server from the repository root, then open <http://127.0.0.1:8000> in the browser:
+
+```bash
+uvicorn crb.api.app:app --reload                 # after pip install -e ".[dev]"
+python -m uvicorn crb.api.app:app --reload       # without installing (PYTHONPATH=src)
+```
+
+The page has one section per step: **Dashboard** (counters of resources, validations, agreement
+checks and ZIP packages), **Submit Resource** (upload a TSV file), **Schema Validation**,
+**Agreement Analysis** (upload the files of annotator A and B), **Resource Management**,
+**Reports & Downloads** (JSON reports and ZIP packages) and **Recent Activity**. It uses the same
+`./workspace` folder as the command line, so resources made with one are seen by the other.
+
+The page talks to a JSON API, which can also be used on its own (interactive documentation at
+<http://127.0.0.1:8000/docs>):
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/` | The web page |
+| `GET` | `/health` | Checks that the server is running |
+| `POST` | `/api/resources/submit` | Upload a TSV file (`file`) and store it → `resource_id` |
+| `POST` | `/api/resources/{id}/validate` | Schema checks → `valid`, `total_issues`, `issues` |
+| `POST` | `/api/resources/agreement` | Upload two TSV files (`file_a`, `file_b`) → `agreement_percentage`, `disagreements` |
+| `POST` | `/api/resources/{id}/package` | Create the ZIP → `download_url` |
+| `GET` | `/api/resources/{id}/package/download` | Download the ZIP |
+| `GET` | `/api/resources` | List every stored resource |
+| `GET` | `/api/resources/{id}/reports` | List the reports of a resource |
+| `GET` | `/api/resources/{id}/reports/{name}` | Download `report.json` or `agreement.json` |
+| `GET` | `/api/dashboard/stats` | Counters for the dashboard |
+| `GET` | `/api/dashboard/activity` | The 10 latest actions |
+
+Errors come back with a status code (`400` wrong input, `404` unknown resource) and a `detail`
+message.
+
+### Workspace and generated files
+
+```text
+workspace/
+├── 1808dbf7/
+│   ├── annotator_a.tsv      read-only copy of the original
+│   ├── metadata.json        name, size and date
+│   ├── report.json          Schema result: valid + list of issues
+│   └── agreement.json       only for file A, when two files are compared
+└── 1808dbf7.zip             everything in the folder above
+```
+
+`workspace/` is in `.gitignore`: it is never committed.
 
 ### Run the tests
 
 ```bash
-pytest -v                          # every test in src/tests
-pytest src/tests/test_store.py -v  # only one module
+pytest -v                          # every test in src/tests (155 tests)
+pytest src/tests/test_cli.py -v    # only one file
 ```
 
 The same tests run on GitHub on every push and every pull request
-([`.github/workflows/tests.yml`](.github/workflows/tests.yml)); the badge at the top shows the
-result on `main`.
+([`.github/workflows/tests.yml`](.github/workflows/tests.yml), Python 3.12 and 3.13); the badge
+at the top shows the result on `main`.
 
 ### Run the demo
 
@@ -210,7 +350,7 @@ are told. Full table in the [team charter](docs/team/2.team-charter.pdf).
 | [`docs/board/`](docs/board/) | How we use the GitHub project board and milestones, with a snapshot per sprint | Ángela (SM) · Garazi (set-up) |
 | [`data/README.md`](data/README.md) | Synthetic test data made by the team and sample datasets recommended by Jon (20 Newsgroups, OMW, NLTK), with their licences (the data itself is not committed) | Garazi |
 | [`docs/adr/`](docs/adr/) | Architecture decision records | Ángela |
-| [`src/crb/`](src/crb/) | Python package: `fs`, `schema` and `agreement` modules, and `main` (command line and orchestrator, next sprint); the web interface will be a second layer in Epic 3 | developers |
+| [`src/crb/`](src/crb/) | Python package: `fs`, `schema` and `agreement` modules; `main` (command line, Orchestrator, Facade and interfaces); `api` (web API and web page) | developers |
 | [`src/tests/`](src/tests/) | pytest tests of every module, with their small TSV test files in `src/tests/data/` | developers |
 | [`scripts/`](scripts/) | `demo.py`, which runs the three modules together, and its sample files | Garazi |
 | [`.github/`](.github/) | Issue templates (user story, task), pull request template and the CI workflow that runs the tests | Garazi |
