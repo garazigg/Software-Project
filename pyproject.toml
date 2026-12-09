@@ -13,15 +13,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = [
-    "pytest",
-]
+web = ["fastapi", "uvicorn", "python-multipart"]
+dev = ["pytest", "httpx", "crb[web]"]
 
 [project.scripts]
 crb = "crb.main.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"crb.api" = ["frontend/*.html", "frontend/css/*", "frontend/js/*", "frontend/images/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/tests"]
