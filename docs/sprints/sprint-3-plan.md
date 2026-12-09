@@ -67,7 +67,7 @@ What we do with this velocity:
 
 **Decisions for this sprint**
 
-- We upload directly to `main`; the code of 9 December came through pull requests #58, #59 and #61, merged by Garazi. CONTRIBUTING describes the workflow we really use.
+- No pull requests: we upload directly to `main` (teacher's decision). CONTRIBUTING describes this workflow.
 - No documentation website: the README and `docs/` are the documentation.
 - No change request from the client in this sprint.
 - Garazi prepares the baseline for the evaluation report.
@@ -94,7 +94,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | Q1 | README: 10-minute quick start for the instructor (exact commands and what each one shows; links to `docs/usage.md` for details), tested on a clean machine | Task | Marta | `README.md` | 2 | | |
 | D1 | `data/README.md` with data licences; fix `.gitignore` and `.env.example` | Task | Marta | `data/README.md`, `.gitignore`, `.env.example` | 2 | | |
 | D2 | `AGENTS.md`: how we used AI assistants and what they got wrong | Task | Marta | `AGENTS.md` | 2 | | |
-| D3 | CONTRIBUTING with our real workflow, `LICENSE`, pull request template, last old lines of the README (CSV/JSONL, Git workflow) | Task | Marta | `CONTRIBUTING.md`, `LICENSE`, `.github/pull_request_template.md`, `README.md` | 2 | | |
+| D3 | CONTRIBUTING with our workflow (directly to `main`, no pull requests), `LICENSE`, delete the unused pull request template, last old lines of the README (CSV/JSONL, Git workflow) | Task | Marta | `CONTRIBUTING.md`, `LICENSE`, `.github/pull_request_template.md`, `README.md` | 2 | | |
 | D4 | Release note: what v1.0 does and its limitations | Task | Ali | `docs/release-note.md` | 2 | | |
 | D5 | Technical report: final architecture and changes since the initial specification | Task | Olga | `docs/technical-report.md` | 3 | | |
 | D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | | |
