@@ -20,6 +20,8 @@ MODULES = [
     "crb.agreement.agreement",
     "crb.main.cli",
     "crb.main.orchestrator",
+    "crb.main.interfaces",
+    "crb.main.facade"
 ]
 
 
