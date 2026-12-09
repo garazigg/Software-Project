@@ -107,7 +107,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | | |
 | G1 | Demo script (command line and web page) and fallback video | Task | Garazi | `docs/sprints/demo-script.md` | 2 | | |
 | P1 | Sprint 3 plan (already drafted) and hours tracking | Process | Ángela | `docs/sprints/sprint-3-plan.md` | 2 | | |
-| P2 | One issue per task (documents, tests and rehearsals included) and a `bug` label for T1/T2; board and backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 2 | | |
+| P2 | One issue per task (documents, tests and rehearsals included) and a `bug` label for T1/T2; board and backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 2 | 3 | +1 |
 | P3 | Risk register review (start and end of sprint) | Process | Ángela | `docs/risks/risks.md` | 1 | | |
 | P4 | Slides and speaker script (one final version, closed on 15 December) | Process | Ángela | `docs/sprints/` | 2.5 | | |
 | P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | | |
