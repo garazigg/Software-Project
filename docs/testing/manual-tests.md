@@ -9,7 +9,7 @@ Status: **OK** = works as expected, **Bug (#n)** = reported as a GitHub issue wi
 
 ### Round 1 — 11 Dec 2026
 
-**Environment:** university PC, Linux (Ubuntu, KDE), Python 3.10.12, code from `main` on 11 Dec 2026.
+**Environment:** university PC, Linux (Ubuntu, KDE), Python 3.10.12, code from `main` on 11 Dec 2026. 
 The project requires Python 3.12, which this PC does not have, so it was installed in a virtual environment with:
 
 ```
