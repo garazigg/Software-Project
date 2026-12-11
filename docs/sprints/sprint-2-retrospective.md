@@ -10,7 +10,7 @@ Team 2 · Project P4 · CLARIAH Resource Builder
 |---|---|
 | **Team** | Team 2 |
 | **Sprint** | Sprint 2, midterm (GitHub milestone "Sprint 1"), 25 November to 7 December 2026 |
-| **Date** | <date> |
+| **Date** | Sunday 6 December 2026 |
 | **Led by** | Ángela Garrido Linares (Scrum Master) |
 | **Present** | Ali Faraz · Ángela Garrido Linares · Olga Makarova · Marta Salvatierra · Garazi Garrido |
 
@@ -29,16 +29,15 @@ Team 2 · Project P4 · CLARIAH Resource Builder
 - **Some code stayed on members' computers until the last weekend**, so the board did not show the real state of the work for several days.
 - **The S5 labels did not match our real data** (17 UD tags instead of our 7 corpus tags). We found it only on the day of the video, after the `v0.2` tag was created.
 - **Last-minute changes to the slides and the script**: several versions were in circulation, and some had outdated facts.
-- <add or remove points at the retrospective>
 
 ## 3. Actions from the previous retrospective
 
 | Action (retrospective 1) | Owner | Result |
 |---|---|---|
-| A story becomes an issue only after Olga has reviewed it and Ali has ordered it | Ali | <confirm: done / partly / not done> |
+| A story becomes an issue only after Olga has reviewed it and Ali has ordered it | Ali | Not done by the owner: done by Ángela (Scrum Master) instead |
 | Close or relabel old issues; never delete them | Garazi | Done: no issue was deleted; two closed by mistake were reopened |
 | Each member logs estimated and real hours when a task starts and ends | Ángela | Partly: every task has estimated and real hours, but they were filled in the plan at the end, not in the issue as we worked |
-| One consistency check of all documents before the review | Marta | <confirm: done / not done> |
+| One consistency check of all documents before the review | Marta | Not done by the owner: done by Ángela (Scrum Master) instead |
 | Every member makes at least one commit and one pull request | Garazi | Partly: every member committed; pull requests were dropped this sprint at the teacher's request |
 | Planned hours ≤ capacity, and the difference shown in the sprint report | Ángela | Done: 66 h planned of 75 h; 62.5 h real, shown in the sprint report |
 
@@ -51,4 +50,3 @@ Team 2 · Project P4 · CLARIAH Resource Builder
 | Check each module against the real corpus files, not only test data, before the review | Olga | Each module has at least one test with a real corpus file |
 | Create the release tag only after the last fix, on the day the review is handed in | Ángela | The tag points to the last commit of the sprint |
 | One final version of the slides and script, frozen the day before recording | Ángela | Only one version shared in the group chat |
-| <add at the retrospective> | | |
