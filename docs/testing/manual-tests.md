@@ -65,7 +65,46 @@ _To do after the last code changes (checksum and log). Repeat C01–C21 and chec
 
 ## Web page (T2)
 
-_Ángela: W01, W02, …_
+**Tester:** Ángela Garrido (SM) · **Issue:** #68
 
-| ID | Command | What I did | Expected | What happened | Status |
+### Round 1 — 11 Dec 2026
+
+**Setup:** Windows, Anaconda Prompt, Python 3.13.9. `main` downloaded as ZIP, installed with `python -m pip install -e ".[dev]"`, web started with `python -m uvicorn crb.api.app:app --reload` and opened at http://127.0.0.1:8000 (Chrome; Edge for W15).
+
+| ID | Section | What I did | Expected | What happened | Status |
+|---|---|---|---|---|---|
+| W01 | Dashboard | Opened the web page | 4 counters and "CRB Online" | 4 counters (0) and "CRB Online" | OK |
+| W02 | Submit Resource | Uploaded `scripts/sample/annotator_a.tsv` | Success message and a Resource ID | "Resource submitted successfully", ID 939b994c | OK |
+| W03 | Submit Resource | Uploaded a non-TSV file (`pyproject.toml`) after switching the file picker to "All files" | File rejected with a clear error | The file picker shows only .tsv by default; when forced, "Only TSV files are allowed." | OK |
+| W04 | Schema Validation | Validated ID 939b994c | Valid, 0 issues | "Resource Valid", Total Issues: 0 | OK |
+| W05 | Submit Resource | Uploaded `scripts/sample/annotator_errors.tsv` | Upload accepted (checked in the next step), new ID | "Resource submitted successfully", ID 7b3e7fb9 | OK |
+| W06 | Schema Validation | Validated ID 7b3e7fb9 | Invalid, 3 issues listed | "Resource Invalid", 3 issues with row and message: row 8 empty tag, row 3 'verb' should be 'VERB', row 6 unknown label 'FOO' | OK |
+| W07 | Agreement Analysis | Compared `annotator_a.tsv` with `annotator_b.tsv` | 80% | "Agreement Analysis Completed", 80% | OK |
+| W08 | Agreement Analysis | Compared `annotator_a.tsv` with `annotator_errors.tsv` (3 format errors) | A warning or error about the format errors in file B | 70%, "completed successfully", no warning | Bug (#92) |
+| W09 | Submit Resource | Uploaded an empty file (`vacio.tsv`, 0 bytes) | Clear error, file not stored | "vacio.tsv is empty.", not stored | OK |
+| W10 | Resource Management | Opened the resource list | Every stored resource; empty file not listed | 8 resources with ID, name, size, date, Validation and Agreement; empty file not listed | OK |
+| W11 | Reports & Downloads | Selected 939b994c, Load Reports, downloaded `report.json` | The validation report | `report.json`: resource 939b994c, valid: true, issues: [], time | OK |
+| W12 | Reports & Downloads | Created and downloaded the ZIP of 939b994c | ZIP with the original and its reports | `annotator_a.tsv` (byte-identical to the original, same SHA-256), `metadata.json`, `report.json` | OK |
+| W13 | Recent Activity | Opened Recent Activity | Latest operations, newest first | Last 10 operations (uploads, validation, both agreements, ZIP), newest first | OK |
+| W14 | Agreement Analysis | Compared `annotator_a.tsv` with `src/tests/data/annotator_b.tsv` (old format, other sentences) | Clear error, no percentage | "Cannot compare …: Token mismatch between files: 10 token(s) only in A, 10 token(s) only in B." | OK |
+| W15 | All sections | Opened the web in a second browser (Edge) | Same page and numbers as in Chrome | Same Dashboard: 10 resources, 2 validations, 2 agreements, 1 ZIP | OK |
+| W16 | Resource Management | `crb submit scripts\sample\annotator_b.tsv` in a second terminal, then Refresh Resources | The CLI resource appears in the web | CLI: resource 8a7ab145; web: 8a7ab145 at the top, 11 resources | OK |
+
+**Summary of round 1:** 16 cases, 15 OK, 1 bug (#92).
+
+**Notes (not bugs, to discuss with the team):**
+
+1. W06: the issues are not sorted by row (8, 3, 6). Same as C04 in the command line.
+2. W07/W10: every agreement stores both files again with new IDs, so copies pile up in Resource Management.
+3. W07/W10: the "Resource ID" shown after an agreement is the ID of file A, which looks like the ID of the agreement.
+4. W10: the Resource Management table needs horizontal scroll to see the last columns (Created, Validation, Agreement).
+5. W12: `metadata.json` has no checksum yet (F5, #17).
+6. W13: Recent Activity shows only the last 10 operations and does not say so.
+7. W14: the error names the files by their IDs, not their names; both files are stored even though the comparison failed.
+
+### Round 2 — 14 Dec 2026
+
+_To do after the last code changes (checksum and log). Repeat W01–W16 and check that #92 is fixed._
+
+| ID | Section | What I did | Expected | What happened | Status |
 |---|---|---|---|---|---|
