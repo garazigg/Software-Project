@@ -1,0 +1,46 @@
+name: release
+
+# Runs only when a tag that starts with "v" is pushed (for example v1.0.0).
+on:
+  push:
+    tags:
+      - "v*"
+
+# The workflow may write to the repository: it needs this to create a release.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get the code of the tagged version.
+      - uses: actions/checkout@v4
+
+      # Install Python 3.12, the lowest version we support.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Install the package with the test tools, and "build", the packaging tool.
+      - name: Install the package, the test tools and build
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" build
+
+      # Run all the tests with the coverage threshold; if they fail, no release is made.
+      - name: Run the tests
+        run: pytest -v --cov=crb --cov-fail-under=90
+
+      # Build the package: dist/ gets a .whl and a .tar.gz file.
+      - name: Build the package
+        run: python -m build
+
+      # Create a GitHub release for this tag and attach the files in dist/.
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
