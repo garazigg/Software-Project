@@ -97,7 +97,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | D3 | CONTRIBUTING with our workflow (directly to `main`, no pull requests), `LICENSE`, delete the unused pull request template, last old lines of the README (CSV/JSONL, Git workflow) | Task | Marta | `CONTRIBUTING.md`, `LICENSE`, `.github/pull_request_template.md`, `README.md` | 2 | | |
 | D4 | Release note: what v1.0 does and its limitations | Task | Ali | `docs/release-note.md` | 2 | | |
 | D5 | Technical report: final architecture and changes since the initial specification | Task | Olga | `docs/technical-report.md` | 3 | | |
-| D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | | |
+| D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | 1.5 | -0.5 |
 | D7 | Evaluation report: baseline (from Garazi), final numbers, error analysis (linguistic vs engineering); numbers from one command | Task | Olga | `docs/evaluation-report.md`, `scripts/evaluate.py` | 3 | | |
 | D8 | READMEs of schema, agreement and fs up to date (9 columns, 7 labels, checksum, log) | Task | Olga | `src/crb/schema/README.md`, `agreement/README.md`, `fs/README.md` | 1 | | |
 | B1 | Traceability (requirement → story → test) and client acceptance per requirement | Task | Ali | `docs/backlog/product-backlog.md` | 3 | | |
