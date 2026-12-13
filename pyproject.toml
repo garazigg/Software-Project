@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crb"
-version = "0.1.0"
+version = "1.0.0"
 description = "CLARIAH Resource Builder: command-line tool to check annotated TSV files."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -14,7 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 web = ["fastapi", "uvicorn", "python-multipart"]
-dev = ["pytest", "httpx", "crb[web]"]
+dev = ["pytest", "pytest-cov", "httpx", "crb[web]"]
 
 [project.scripts]
 crb = "crb.main.cli:main"
