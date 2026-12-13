@@ -1,0 +1,121 @@
+' Component diagram of crb 1.0.0 (D6). Lines that start with ' are comments:
+' PlantUML does not draw them. Render: java -jar plantuml.jar component.puml
+@startuml component
+' Title above the diagram; \n is a new line
+title CLARIAH Resource Builder\nComponent diagram: two user interfaces, main module and 3 modules (Python package crb)
+
+' Look of the diagram: font, UML 2 component style, no shadows, arrow colour
+skinparam defaultFontName Roboto
+' Colours of the components (one box = one file or function)
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam ArrowColor #A80036
+' Colours of the packages (green boxes = folders of the code)
+skinparam package {
+  BackgroundColor #F2F8F6
+  BorderColor #3E9E86
+}
+' Colours of the components (one box = one file or function)
+skinparam component {
+  BackgroundColor #F7F8FA
+  BorderColor #555555
+}
+' Colours of the notes (yellow boxes)
+skinparam note {
+  BackgroundColor #FEFEE8
+  BorderColor #999999
+}
+
+' Web interface: second way to use the tool (FastAPI app in crb/api)
+package "Web interface  (crb/api)" {
+  component "Web app  (app.py, FastAPI)\nweb page in frontend/\nsubmit · validate · agreement · package · downloads" as WEB
+}
+
+' Main module: connects the user interfaces with the 3 modules
+package "Main module  (crb/main)" {
+  ' Command line: the crb command and its 5 subcommands
+  component "CLI  (cli.py)\ncommand crb\nsubmit · check · agree · package · run" as CLI
+  ' Orchestrator (Runner): decides the order of the steps
+  component "Orchestrator = Runner  (orchestrator.py)\norder of the steps, rules of the workflow" as ORC
+  ' Facade: the only part that calls the modules, one adapter per module
+  component "Facade  (facade.py)\nthe only door to the modules\nFSAdapter · SchemaAdapter · AgreementAdapter" as FAC
+  ' Interfaces: the contracts between layers (names on the arrows)
+  component "Interfaces  (interfaces.py)\nRunnerInterface · FileStore\nSchemaValidator · AgreementScorer" as IFC
+}
+
+' Schema check module: checks that a TSV file has the right format
+package "Schema check module  (crb/schema)" {
+  component "SchemaChecker  (checker.py, S6)\ncheck(path) → True/False\nget_issues() → list of Issue" as SC
+  component "Checks S1–S5  (checks_S1.py … checks_S5.py)\nS1 read TSV + line numbers · S2 columns, formats\nS3 empty cells · S4 duplicates, token order · S5 tags" as CHK
+  component "Issue  (issue.py)\nrow · column · type · message" as ISS
+}
+
+' Agreement module: compares two annotations of the same text
+package "Agreement module  (crb/agreement)" {
+  component "match_tokens\nby sentence_id + token_index" as MATCH
+  component "percentage\n% of tokens with the same tag" as PCT
+}
+
+' FS module: the only module that writes files to disk
+package "FS module  (crb/fs)" {
+  component "Store  (store.py)\ncan_open · store · get_path\nread-only TSV copy + metadata.json" as STORE
+  component "Report writer  (report.py)\nwrite_report → JSON report" as REP
+  component "Bundle  (bundle.py)\nbundle → ZIP of the resource folder" as BUN
+}
+
+' Workspace folder on disk, where all results are kept
+database "Workspace folder\n(files on disk)" as WS
+
+' Solid arrow = call. Both user interfaces call the same Orchestrator
+' through RunnerInterface (text after : is the arrow label)
+CLI --> ORC : RunnerInterface
+WEB --> ORC : RunnerInterface
+' The Orchestrator only talks to the Facade
+ORC --> FAC
+
+' Facade -> schema check through SchemaValidator; checks S1-S5 create Issue objects
+FAC --> SC : SchemaValidator
+SC --> CHK
+CHK --> ISS
+
+' Facade -> agreement through AgreementScorer: match tokens, then count the %
+FAC --> MATCH : AgreementScorer
+FAC --> PCT
+
+' Facade -> FS through FileStore: store the file, write the report, make the ZIP
+FAC --> STORE : FileStore
+FAC --> REP
+FAC --> BUN
+
+' Hidden links: not drawn, they only put boxes under each other
+' so the diagram is narrower
+STORE -[hidden]down- REP
+REP -[hidden]down- BUN
+MATCH -[hidden]down- PCT
+WEB -[hidden]right- CLI
+IFC -[hidden]down- FAC
+' Only the FS module writes to the workspace folder
+STORE --> WS
+REP --> WS
+BUN --> WS
+' Dashed arrow = dependency without a call: the web reads the workspace
+' folder directly for the lists and the downloads
+WEB ..> WS : reads (lists,\ndownloads)
+
+' Note: how the workspace folder is organised
+note bottom of WS
+  workspace/<resource_id>/
+    TSV copy (read-only) · metadata.json
+    report.json · agreement.json
+  workspace/<resource_id>.zip
+end note
+
+' Note: the main rule of the architecture
+note right of FAC
+  Each layer only knows the next one,
+  through an interface (labels on the arrows,
+  defined in interfaces.py).
+  The code of fs, schema and agreement
+  is not changed: one adapter per module.
+end note
+@enduml

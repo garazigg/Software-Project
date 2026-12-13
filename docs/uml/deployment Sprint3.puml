@@ -1,0 +1,80 @@
+' Deployment diagram of crb 1.0.0 (D6): where the parts run.
+' Lines that start with ' are comments: PlantUML does not draw them.
+' Render: java -jar plantuml.jar deployment.puml
+@startuml deployment
+' Title above the diagram; \n is a new line
+title CLARIAH Resource Builder\nDeployment diagram (version 1.0.0: everything on the steward's computer)
+
+' Look of the diagram: font, no shadows, arrow colour
+skinparam defaultFontName Roboto
+skinparam shadowing false
+skinparam ArrowColor #A80036
+' Colours of the nodes (3D boxes = computers and environments)
+skinparam node {
+  BackgroundColor #F7F8FA
+  BorderColor #555555
+}
+' Colours of the artifacts (programs and files)
+skinparam artifact {
+  BackgroundColor #FEFECE
+  BorderColor #333333
+}
+' Colours of the notes (yellow boxes)
+skinparam note {
+  BackgroundColor #FEFEE8
+  BorderColor #999999
+}
+
+' Actors (people): the researcher sends files, the data steward uses crb
+actor Researcher
+actor "Data steward" as Steward
+
+' The steward's computer: everything in version 1.0.0 runs here
+node "Data steward's computer\n<<device>>" as PC {
+  ' Two programs the steward uses: terminal (CLI) or web browser (web interface)
+  artifact "Terminal" as TERM
+  artifact "Web browser" as BROWSER
+  ' Python environment with the web server and the crb package
+  node "Python 3.12 runtime\n<<execution environment>>" as PY {
+    ' Uvicorn runs the FastAPI web app, only on this computer (localhost)
+    artifact "Uvicorn web server\nhttp://127.0.0.1:8000\n(localhost only)" as UVI
+    ' Our package, version 1.0.0, with all modules
+    artifact "crb package 1.0.0\nmain (CLI, Runner, Facade) · api (web)\nschema check · agreement · FS" as CRB
+  }
+  ' Folder on disk with the results
+  folder "Workspace folder  (./workspace)" as WS {
+    artifact "TSV copies (read-only) · metadata.json\nJSON reports · ZIP packages" as FILES
+  }
+}
+
+' External: code, issues, CI and the v1.0.0 release
+node "GitHub\n<<external>>" as GH {
+  artifact "Repository, issues,\nGitHub Actions (tests on Python 3.12 and 3.13,\ncoverage ≥ 90 %), release v1.0.0" as REPO
+}
+
+' External: the CLARIAH repository, where data is deposited by hand
+node "CLARIAH repository\n(DSpace)\n<<external>>" as DSPACE
+
+' Dashed arrow = manual step, not done by the program
+Researcher ..> PC : sends TSV files\nby e-mail (manual)
+' Solid arrows = the program is used or called
+Steward --> TERM
+Steward --> BROWSER
+' Terminal: the crb command; browser: HTTP to the local web server
+TERM --> CRB : crb submit · check ·\nagree · package · run
+BROWSER --> UVI : HTTP, localhost
+' The web server runs the web part of crb; crb reads and writes the workspace
+UVI --> CRB : runs the web app\n(crb.api)
+CRB --> WS : reads / writes
+' The package is installed once from GitHub with pip
+REPO ..> PY : pip install\n(once, by the team)
+' Results go to DSpace by hand; this is not part of version 1
+FILES ..> DSPACE : deposited by hand\n(not part of V1)
+
+' Free note (no line): no network connection leaves the computer
+note as N1
+  No network connection leaves the computer while the tool runs:
+  no hosted server, no database, no external service (brief).
+  The web interface runs on localhost only.
+end note
+@enduml
