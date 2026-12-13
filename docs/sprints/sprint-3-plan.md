@@ -90,7 +90,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | M4 | Integration test on the 9-column sample files: 80%, ZIP contents, originals unchanged | US-07, US-08 | Marta | `src/tests/test_integration.py` | 2 | | |
 | F5 | SHA-256 checksum of the original (`checksum`) | US-02 | Ali | `fs/store.py`, `src/tests/test_store.py` | 2 | | |
 | F6 | Log of every action (`log_action`), connected through the Facade | US-05 | Ali | `fs/log.py`, `main/facade.py`, `main/orchestrator.py`, `src/tests/test_log.py` | 4 | | |
-| C1 | CI: coverage threshold (90%) and release on tag; version 1.0.0 | Task | Olga | `.github/workflows/`, `pyproject.toml` | 2 | | |
+| C1 | CI: coverage threshold (90%) and release on tag; version 1.0.0 | Task | Olga | `.github/workflows/`, `pyproject.toml` | 2 | 1 | -1 |
 | Q1 | README: 10-minute quick start for the instructor (exact commands and what each one shows; links to `docs/usage.md` for details), tested on a clean machine | Task | Marta | `README.md` | 2 | | |
 | D1 | `data/README.md` with data licences; fix `.gitignore` and `.env.example` | Task | Marta | `data/README.md`, `.gitignore`, `.env.example` | 2 | | |
 | D2 | `AGENTS.md`: how we used AI assistants and what they got wrong | Task | Marta | `AGENTS.md` | 2 | | |
