@@ -1,6 +1,7 @@
 # agreement — Agreement module
 
 Compares two annotation files of the **same tokens** (two annotators) and returns the percentage of tokens with the same label. Tokens are matched by `sentence_id` + `token_index`, not by row order.
+In the TSV files the label is in the column `tag` (9 columns, see the Schema module); the module compares it under the name `label`.
 
 **Owner:** Marta · **Reviews:** Garazi (G3)
 
@@ -8,7 +9,7 @@ Compares two annotation files of the **same tokens** (two annotators) and return
 
 | File | Functions | Tasks | Tests |
 |---|---|---|---|
-| `agreement.py` | `match_tokens`, `percentage`, `agree` | A1, A2, A3 | `tests/test_agreement.py` |
+| `agreement.py` | `match_tokens`, `percentage`, `agree` | A1, A2, A3 | `src/tests/test_agreement.py` |
 
 ## What to build
 
@@ -22,15 +23,17 @@ Percentage of rows where `label_a == label_b`, rounded to 2 decimals (e.g. `85.0
 Empty → `ValueError("No tokens to compare")`.
 
 ### A3 · `agree(path_a, path_b) -> float`
-Reads both files with `pandas.read_csv(sep="\t", dtype=str, keep_default_na=False)`, then calls `match_tokens` and `percentage`. Returns the percentage.
+Reads both files with `pandas.read_csv(sep="\t", dtype=str, keep_default_na=False)`, renames the column `tag` to `label`, then calls `match_tokens` and `percentage`. Returns the percentage.
 
-## Test files (`tests/data/`)
+In `crb`, the Facade (`AgreementAdapter` in `src/crb/main/facade.py`) does not call `agree`: it reads the files itself, renames `tag` to `label` and calls `match_tokens` and `percentage`, so it also gets the list of tokens where the annotators disagree.
+
+## Test files (`src/tests/data/`)
 - `annotator_a.tsv` and `annotator_b.tsv`: 10 tokens, 8 with the same label → `80.0`
-- A third file with one token less → `agree` raises `ValueError`
+- `annotator_b_missing.tsv`: one token less → `agree` raises `ValueError`
 
 ## Example
 
 ```python
 from crb.agreement.agreement import agree
-agree("tests/data/annotator_a.tsv", "tests/data/annotator_b.tsv")   # 80.0
+agree("src/tests/data/annotator_a.tsv", "src/tests/data/annotator_b.tsv")   # 80.0
 ```
