@@ -2,18 +2,23 @@
 
 Checks that an annotated TSV file is correct. Every problem found is an `Issue`.
 
-**Expected columns:** `sentence_id`, `token_index`, `token`, `label` (one token per row).
+**Expected columns (9):** `document_id`, `sentence_id`, `token_index`, `token_id`, `form`, `tag`, `annotation_target`, `start`, `end` (one token per row).
+**Valid labels (column `tag`):** `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `OTHER`, `PUNCT`.
 **Owners:** Olga and Marta · **Reviews:** Garazi (G2)
 
 ## Files
 
 | File | What it does | Tasks | Owner | Tests |
 |---|---|---|---|---|
-| `issue.py` | `Issue(row, column, type, message)` + `to_dict()`. **Already done.** | T1 | Garazi | `tests/test_skeleton.py` |
-| `checks.py` | One independent function per check | S1–S5 | Olga, Marta | `tests/test_checks.py` |
-| `checker.py` | `SchemaChecker`: runs all the checks | S6 | Olga | `tests/test_checker.py` |
+| `issue.py` | `Issue(row, column, type, message)` + `to_dict()` | T1 | Garazi | `src/tests/test_skeleton.py` |
+| `checks_S1.py` | `read_tsv`: read the TSV, structure, line numbers | S1 | Olga | `src/tests/test_checks_S1.py` |
+| `checks_S2.py` | `check_columns`: column names and formats | S2 | Olga | `src/tests/test_checks_S2.py` |
+| `checks_S3.py` | `check_missing`: empty cells | S3 | Marta | `src/tests/test_checks_S3.py` |
+| `checks_S4.py` | `check_duplicates`: duplicates and token order | S4 | Olga | `src/tests/test_checks_S4.py` |
+| `checks_S5.py` | `check_labels`: valid labels | S5 | Marta | `src/tests/test_checks_S5.py` |
+| `checker.py` | `SchemaChecker`: runs all the checks | S6 | Olga | `src/tests/test_checker.py` |
 
-> ⚠️ `checks.py` is **shared**. Each person only fills in the body of their own function, in their own branch and small pull request, so there are no merge conflicts.
+Each check is one function in its own file, so two people never edit the same file (see [ADR-001](../../../docs/adr/ADR-001.md)).
 
 ## Rows
 The header is row 1; the first data row is row 2.
@@ -23,7 +28,7 @@ The header is row 1; the first data row is row 2.
 ### S1 · `read_tsv(path) -> tuple[DataFrame | None, list[Issue]]` — Olga
 Read with `pandas.read_csv(path, sep="\t", dtype=str, keep_default_na=False)`.
 OK → `(df, [])`. If pandas fails (`ParserError`, `UnicodeDecodeError`, `EmptyDataError`) → `(None, [Issue(0, "", "structure", <reason>)])`.
-Test files: `tests/data/valid.tsv` and `tests/data/broken.tsv`.
+Test files: `src/tests/data/valid.tsv` and `src/tests/data/broken.tsv`.
 
 **Added during implementation (compared to the plan above):**
 - `quoting=csv.QUOTE_NONE`: a `"` token is read as a normal character. Without it, a `"` swallowed
@@ -36,7 +41,7 @@ Test files: `tests/data/valid.tsv` and `tests/data/broken.tsv`.
 - The returned DataFrame has an extra column `_line`: the real line number of each row in the file.
   The other checks can use it for their row numbers (see the issue on row numbers).
   `_line` exists only in the DataFrame and is never written to a file.
-- File: `src/crb/schema/checks_S1.py`. Tests: `test/test_checks_S1.py` (6 tests).
+- File: `src/crb/schema/checks_S1.py`. Tests: `src/tests/test_checks_S1.py`.
   Extra test files: `short_row.tsv` (missing field), `quotes.tsv` (`"` tokens), `empty.tsv`.
 
 ### S2 · `check_columns(df) -> list[Issue]` — Olga
@@ -73,13 +78,14 @@ Inside each sentence, `token_index` must not repeat. One `duplicate_token` Issue
 - Not checked: a sentence split into parts (s0001, s0002, then s0001 again).
 
 ### S5 · `check_labels(df) -> list[Issue]` — Marta
-`VALID_LABELS` = the 17 Universal Dependencies UPOS tags (ADJ, ADP, ADV, AUX, CCONJ, DET, INTJ, NOUN, NUM, PART, PRON, PROPN, PUNCT, SCONJ, SYM, VERB, X), to be confirmed with the client.
+`VALID_LABELS` = the 7 tags of our corpus: `NOUN`, `PROPN`, `VERB`, `ADJ`, `ADV`, `OTHER`, `PUNCT`. The labels are in the column `tag`.
+(The plan had the 17 Universal Dependencies UPOS tags; changed in Sprint 2 because our corpus uses these 7 tags, #51.)
 - Valid after `.strip().upper()` (e.g. `adj`) → `inconsistent_label`, saying the expected label.
 - Otherwise (e.g. `FOO`) → `unknown_label`.
 - Empty labels are skipped (S3 already reports them).
 
 ### S6 · `SchemaChecker` (`checker.py`) — Olga
-Only combines the functions of `checks.py` (imports them, does not rewrite them).
+Only combines the functions of `checks_S1.py` … `checks_S5.py` (imports them, does not rewrite them).
 - `check(path) -> bool`: empties the list, calls `read_tsv`; if `df` is `None`, keeps its issues and returns `False`; otherwise adds the issues of the four checks and returns `True` if there are none.
 - `get_issues() -> list[Issue]`: returns a copy of the list (empty = OK).
 Tests replace the five functions with `monkeypatch`, so they do not depend on them.
