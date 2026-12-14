@@ -8,9 +8,9 @@ Everything that touches files on disk: open, store, write reports and make the Z
 
 | File | Functions | Tasks | Tests |
 |---|---|---|---|
-| `store.py` | `can_open`, `store`, `get_path` | F1, F2 | `tests/test_store.py` |
-| `report.py` | `write_report` | F3 | `tests/test_report.py` |
-| `bundle.py` | `bundle` | F4 | `tests/test_bundle.py` |
+| `store.py` | `can_open`, `store`, `get_path` | F1, F2 | `src/tests/test_store.py` |
+| `report.py` | `write_report` | F3 | `src/tests/test_report.py` |
+| `bundle.py` | `bundle` | F4 | `src/tests/test_bundle.py` |
 
 ## What to build
 
