@@ -107,6 +107,10 @@ class Orchestrator:
         then stored and checked. With two files the agreement is computed before
         packaging, so ``agreement.json`` goes into the ZIP of file A. The agreement is
         only computed when both files pass the Schema checks.
+        
+        Raises:
+            CRBError: If a file cannot be opened (nothing is stored), or if the two files
+                cannot be compared (both are still stored, checked and packaged).
         """
         paths = [path_a] if path_b is None else [path_a, path_b]
         for path in paths:
@@ -114,14 +118,25 @@ class Orchestrator:
         ids = [self.facade.store(path) for path in paths]
         checks = [self.check(resource_id) for resource_id in ids]
 
+        # If we have two files, we can compute the agreement.
         agreement = None
+        agreement_error = None
         if len(ids) == 2 and all(result.valid for result in checks):
-            agreement = self.agree(ids[0], ids[1])
+            try:
+                agreement = self.agree(ids[0], ids[1])
+            except CRBError as error:
+                # Both files passed the checks, so they are still packaged (#93).
+                agreement_error = error
 
         files = [
             FileRun(resource_id, result, self.package(resource_id))
             for resource_id, result in zip(ids, checks)
         ]
+        if agreement_error is not None:
+            packages = ", ".join(file_run.bundle_path for file_run in files)
+            raise CRBError(
+                f"{agreement_error} Both files were still checked and packaged: {packages}"
+            ) from agreement_error
         return RunResult(files, agreement)
 
     def _check_can_open(self, path: str) -> None:
