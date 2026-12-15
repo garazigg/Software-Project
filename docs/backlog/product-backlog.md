@@ -2,7 +2,7 @@
 
 Project P4 · Software Project · Master HAP/LAP · EHU · 2026-27 · **Team 2**
 Written by: Garazi Garrido · Updated by: Ángela Garrido (SM) · Approval and order: Ali Faraz (PO) ·
-Issues: Garazi Garrido, Ángela Garrido · Last update: 1 December 2026
+Issues: Garazi Garrido, Ángela Garrido · Last update: 15 December 2026
 
 > Each story is a GitHub issue with the label `story` and the label of its epic (`E1`, `E2`, `E3`).
 > Every story is traced to a requirement confirmed by Jon in **Meeting 5** (`CR-nn` in
@@ -16,8 +16,8 @@ Issues: Garazi Garrido, Ángela Garrido · Last update: 1 December 2026
 **Priority:** must · should · could · **Points:** 1, 2, 3, 5, 8
 
 **Milestones:** our GitHub milestones are one number behind the course's sprints:
-"Initial sprint" = course Sprint 1 · **"Sprint 1" = course Sprint 2 (midterm, current)** ·
-"Sprint 2" = course Sprint 3.
+"Initial sprint" = course Sprint 1 · "Sprint 1" = course Sprint 2 ·
+**"Sprint 2" = course Sprint 3 (current)**. "Future work" contains work deferred beyond the current sprint.
 
 ## Decisions (class S07, 23–25 November 2026)
 
@@ -54,10 +54,10 @@ Order set by the Product Owner. *Issue* = number of the GitHub issue. *Milestone
 | US-05 | Log every action | E1 | CR-08 | UC1–UC4 | must | 2 | Sprint 2 | #20 |
 | US-07 | Run every step from the command line | E1 | CR-10 | UC1–UC4 | must | 3 | Sprint 2 | #22 |
 | US-08 | Submit two annotation files | E2 | CR-01 (two files) | UC1 | must | 2 | Sprint 2 | #23 |
-| US-11 | Chance-corrected agreement | E3 | CR-11 | UC3 | should | 3 | Sprint 3 | #26 |
-| US-12 | Web interface for the same steps | E3 | CR-12 | UC1–UC4 | could | 8 | Sprint 3 | #27 |
+| US-11 | Chance-corrected agreement | E3 | CR-11 | UC3 | should | 3 | Future work | #26 |
+| US-12 | Web interface for the same steps | E3 | CR-12 | UC1–UC4 | could | 8 | Sprint 2 (completed) | #27 |
 
-**Total:** 12 stories · 43 points. In milestone "Sprint 1" (current): 6 stories · 22 points.
+**Total:** 12 stories · 43 points. Sprint 1: 6 stories · 22 points. Sprint 2: 5 stories · 18 points (including completed US-12). Future work: 1 story · 3 points.
 
 Supporting work (label `task`, no direct user value):
 
@@ -85,7 +85,7 @@ The final V1 requirements (CR-01 to CR-12) were confirmed by Jon in Meeting 5 (1
 | CR-08 – Log every action | US-05 (#20) | W13 | Accepted – verified by Jon |
 | CR-09 – ZIP package | US-06 (#21) | C02, C19, W12 | Accepted – verified by Jon |
 | CR-10 – Command-line interface | US-07 (#22) | C01–C21 | Accepted – verified by Jon |
-| CR-11 – Chance-corrected agreement | US-11 (#26) | No manual test recorded in `manual-tests.md`; planned in Sprint 3 | Accepted – verified by Jon |
+| CR-11 – Chance-corrected agreement | US-11 (#26) | No manual test recorded in `manual-tests.md`; planned in Future work | Accepted – verified by Jon |
 | CR-12 – Web interface | US-12 (#27) | W01–W16 | Accepted – verified by Jon |
 
 ### Verification references
@@ -98,7 +98,7 @@ The final manual testing round (15 December 2026) recorded 21/21 successful comm
 **Acceptance note:** All twelve requirements are recorded as accepted based on the Product Owner's confirmation that Jon reviewed the product and considered it aligned with the agreed requirements.
 ## Stories and acceptance criteria
 
-### Current sprint (milestone "Sprint 1")
+### Completed sprint (milestone "Sprint 1")
 
 #### US-01 · Submit one resource (#16)
 
@@ -167,7 +167,20 @@ when they are planned.
 - **US-07 · Run every step from the command line (#22):** the CLI and the orchestrator that call the three modules.
 - **US-08 · Submit two annotation files (#23):** the two-file command; in the current sprint `agree(path_a, path_b)` already takes two files.
 
-### E3 · Better agreement measures and web interface (milestone "Sprint 3")
+### Completed in Sprint 2
+
+#### US-12 · Web interface for the same steps (#27) — completed
+
+This story was moved from Sprint 3 to Sprint 2 and is closed.
+
+As a data steward or researcher, I want a web interface with the same steps as the command line, so that I can use the tool from a browser.
+
+Source: CR-12 · Use case: UC1–UC4 · Priority: could · Points: 8
+
+- Given the web interface is running, when I upload one file, or two annotation files, and start the process, then I see the format check result, the agreement when there are two files, and I can download the same ZIP.
+- Given I upload a file that is not TSV, when I start the process, then I see a clear error message and nothing is stored.
+
+### E3 · Better agreement measures (milestone "Future work")
 
 #### US-11 · Chance-corrected agreement (#26)
 
@@ -178,14 +191,6 @@ Source: CR-11 · Use case: UC3 · Priority: should · Points: 3
 - Given two valid annotation files, when I run the agreement, then the report shows the percentage and Cohen's kappa, and the kappa matches a reference implementation (e.g. scikit-learn `cohen_kappa_score`) to three decimals.
 - Given two files where every item has the same single label, then the tool does not divide by zero and explains that kappa is undefined for this pair.
 
-#### US-12 · Web interface for the same steps (#27)
-
-As a data steward or researcher, I want a web interface with the same steps as the command line, so that I can use the tool from a browser.
-
-Source: CR-12 · Use case: UC1–UC4 · Priority: could · Points: 8
-
-- Given the web interface is running, when I upload one file, or two annotation files, and start the process, then I see the format check result, the agreement when there are two files, and I can download the same ZIP.
-- Given I upload a file that is not TSV, when I start the process, then I see a clear error message and nothing is stored.
 
 ## Open points
 
@@ -206,3 +211,4 @@ Withdrawn in Meeting 5 together with the Meeting 4 requirements, and kept as can
 | 17 November 2026 | Backlog created: 12 stories in 5 epics, one per confirmed requirement CR-01 to CR-12 | Team 2 |
 | 19 November 2026 | Backlog rewritten for the new scope confirmed in Meeting 5: the Meeting 4 requirements and their 12 stories are withdrawn; 12 new stories from the new CR-01 to CR-12 in 3 epics (one per sprint), 2 supporting tasks, issues #16 to #29 | Garazi Garrido |
 | 1 December 2026 | Stories updated after the design decisions of S07: TSV input, JSON reports, no user name, agreement by `sentence_id` + `token_index`; US-01, US-03, US-04, US-06, US-09, US-10 in the current sprint; US-02, US-05, US-07, US-08 moved to milestone "Sprint 2"; open points settled by the team | Ángela Garrido |
+| 15 December 2026 | Updated milestones: US-12 (#27) moved to Sprint 2 and marked completed; US-11 (#26) remains in Future work; Sprint 3 renamed to Future work | Ali Faraz |
