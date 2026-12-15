@@ -111,3 +111,10 @@ def test_run_stores_nothing_if_a_file_cannot_be_opened(runner):
     with pytest.raises(CRBError):
         runner.run(VALID, "does_not_exist.tsv")
     assert not Path("workspace").exists()
+
+def test_run_two_files_with_different_tokens_still_packages_both(runner):
+    # Bug #93: no ZIP was made when the two valid files had different tokens.
+    with pytest.raises(CRBError, match="Token mismatch.*still checked and packaged"):
+        runner.run(VALID, QUOTES)
+    zips = list(Path("workspace").glob("*.zip"))
+    assert len(zips) == 2

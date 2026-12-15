@@ -13,6 +13,8 @@ To add a new module (the "..." box on the drawing, e.g. the action log or kappa)
 
 from __future__ import annotations
 
+import csv
+
 import pandas as pd
 
 from crb.agreement import agreement
@@ -65,7 +67,10 @@ class AgreementAdapter:
     @staticmethod
     def _read(path: str) -> pd.DataFrame:
         # The real files call the label column "tag" (Schema S2); match_tokens uses "label".
-        df = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+        # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+        df = pd.read_csv(
+            path, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE
+        )
         df = df.rename(columns={"tag": "label"})
         return df[agreement.KEYS + ["label"]]
 
