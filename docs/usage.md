@@ -119,6 +119,8 @@ The menu on the left has one section per step:
 | **Reports & Downloads** | Choose a resource, see its reports (`report.json`, `agreement.json`) and download them. Below, create and download its ZIP (validate it first). | Load Reports, Create ZIP Package |
 | **Recent Activity** | The 10 latest actions (uploads, validations, agreements, ZIPs) with their date. | (loads by itself) |
 
+The web accepts `.tsv` files up to **10 MB**. For bigger files use the command line (`crb run`), which has no limit.
+
 **One-minute demo:** upload `scripts\sample\annotator_a.tsv`, validate the id it returns and create
 its ZIP in Reports & Downloads. In Agreement Analysis compare `annotator_a.tsv` with
 `annotator_b.tsv`: **80%**. To show errors, upload and validate `annotator_errors.tsv` (3 issues).
