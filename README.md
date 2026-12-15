@@ -35,12 +35,13 @@ for CLARIAH-EUS (played by a Latxa-based agent)
 8. [Initial sprint checklist](#initial-sprint-checklist)
 9. [Git workflow](#git-workflow)
 10. [Data, keys and external services](#data-keys-and-external-services)
+11. [License](#license)
 
 ---
 
 ## The product
 
-A data steward submits one or two resources in **CSV or JSONL**. The tool stores the original
+A data steward submits one or two annotation files in **TSV (9 columns)**. The tool stores the original
 read-only with a **SHA-256 checksum** and records its metadata (name, format, size, checksum, date,
 submitter) from the file and the run, never typed in. It then **checks the format** (structure,
 column names, missing values, inconsistent labels) and returns either "OK, no issues" or a report
@@ -50,7 +51,7 @@ refuses files that cannot be compared. Finally it **packages** the report, the m
 into one **ZIP**. Every action is logged, and the original file is never modified.
 
 ```
-1 or 2 files (CSV / JSONL)
+1 or 2 files (TSV, 9 columns)
         │
         ▼
  1. submit ── original stored read-only + SHA-256 + metadata + log entry
@@ -317,7 +318,7 @@ here disagrees with it.
 | **Decisions** | Majority vote of the whole team, giving weight to each member's expertise on the topic (linguistic or technical). On a tie (e.g. if someone abstains), the Scrum Master decides. Product decisions (priority and order of the backlog) are taken by the Product Owner after hearing the team. Every decision is written in the related issue. |
 | **Tasks** | The Scrum Master assigns tasks in consensus with the team (role, skills, availability); the owner is written next to each task in its GitHub issue. Each task logs **estimated** and **real** hours. |
 | **Sprints** | An *Initial sprint* (10–22 November: team, client, vision, backlog, no code), then one epic per sprint. Each sprint is a GitHub milestone (*Initial sprint*, *Sprint 1*, *Sprint 2*, *Sprint 3*); see [how we use the board](docs/board/board.md). |
-| **AI assistants** | Used to draft, review and explain. Each member reviews what they commit and can explain it. Every document or pull request that used AI says so in one line: `AI use: …` |
+| **AI assistants** | Used to draft, review and explain. Each member reviews what they commit and can explain it. Every document that used AI says so in one line (`AI use: …`) and every commit that used AI ends with `(AI-assisted)`; see [`AGENTS.md`](AGENTS.md). |
 
 ## Team rules
 
@@ -348,13 +349,15 @@ are told. Full table in the [team charter](docs/team/2.team-charter.pdf).
 | [`docs/risks/`](docs/risks/) | Risk register and mitigation issues | Garazi (review and issues) |
 | [`docs/sprints/`](docs/sprints/) | Sprint backlog, sprint report and retrospective, one set per sprint | Ángela (SM) |
 | [`docs/board/`](docs/board/) | How we use the GitHub project board and milestones, with a snapshot per sprint | Ángela (SM) · Garazi (set-up) |
-| [`data/README.md`](data/README.md) | Synthetic test data made by the team and sample datasets recommended by Jon (20 Newsgroups, OMW, NLTK), with their licences (the data itself is not committed) | Garazi |
+| [`data/README.md`](data/README.md) | Which data we use (synthetic test files made by the team, the real annotator files given by the teacher), where it comes from and its licence; the data itself is not committed | Garazi · Marta |
 | [`docs/adr/`](docs/adr/) | Architecture decision records | Ángela |
 | [`src/crb/`](src/crb/) | Python package: `fs`, `schema` and `agreement` modules; `main` (command line, Orchestrator, Facade and interfaces); `api` (web API and web page) | developers |
 | [`src/tests/`](src/tests/) | pytest tests of every module, with their small TSV test files in `src/tests/data/` | developers |
 | [`scripts/`](scripts/) | `demo.py`, which runs the three modules together, and its sample files | Garazi |
-| [`.github/`](.github/) | Issue templates (user story, task), pull request template and the CI workflow that runs the tests | Garazi |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to set up, branch, commit, test and open a pull request | Garazi |
+| [`.github/`](.github/) | Issue templates (user story, task) and the workflows that run the tests and create releases | Garazi |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to set up, test and upload changes directly to `main` | Garazi · Marta |
+| [`AGENTS.md`](AGENTS.md) | How we used AI assistants and what they got wrong | Marta |
+| [`LICENSE`](LICENSE) | MIT licence of the code | Marta |
 
 ## Initial sprint checklist
 
@@ -382,23 +385,30 @@ history. For the eGela submission each document is exported to PDF.
 
 ## Git workflow
 
-- `main` holds what has been reviewed. During each sprint we work on a sprint branch (e.g. `Sprint1`), which is
-  merged into `main` through a pull request reviewed by a member who did not write it.
+- **No pull requests and no branches:** everyone uploads directly to `main` (decision of the
+  teacher for Sprint 3). Until 9 December some code changes went through pull requests (#56–#61).
 - Every member commits with their own GitHub account.
-- Every story and every task is an issue, created from the templates in `.github/ISSUE_TEMPLATE/`,
-  with its labels (`story` or `task`, priority, epic) and the milestone of its sprint.
-  The [board](https://github.com/users/garazigg/projects/4/views/1) shows where each one is.
-- Each issue records the estimated and the real hours of the task.
-- A pull request that finishes an issue says `Closes #<n>`, and is merged only when the tests are
-  green on GitHub. The full steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
-- Commits, issues, pull requests and documents are written in English. Pull requests that used AI
-  include an `AI use: …` line.
+- Every story, task and bug is an issue, with its labels (`story`, `task` or `bug`, priority, epic)
+  and the milestone of its sprint. The [board](https://github.com/users/garazigg/projects/4/views/1)
+  shows where each one is.
+- The commit message starts with the task id and the issue number (e.g. `T1 #67: CLI manual tests
+  round 1`), so GitHub links the commit to the issue. Commits that used AI end with `(AI-assisted)`.
+- GitHub runs the tests on every push; if they turn red on `main`, the author fixes it at once.
+- When a task is finished: real hours in the sprint plan, then the issue is closed with a short
+  comment (issues are never deleted). The full steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+- Commits, issues and documents are written in English.
 
 ## Data, keys and external services
 
 - Keys and data never enter the repository: `.env` and `data/` are ignored (except
-  `data/README.md`). `.env.example` lists the variables without values.
+  `data/README.md`). `.env.example` explains that `crb` needs no variables or keys.
 - The application runs entirely on CPU and needs no external service.
 - Only synthetic data made by the team, instructor-provided, instructor-approved or
   client-recommended data is processed, after checking the licence of the exact files in
   [`data/README.md`](data/README.md).
+
+## License
+
+The code is released under the [MIT License](LICENSE) © 2026 Team 2 (Ali Faraz, Ángela Garrido
+Linares, Olga Makarova, Marta Salvatierra, Garazi Garrido). The data files are described, with
+their sources and licences, in [`data/README.md`](data/README.md).
