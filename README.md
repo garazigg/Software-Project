@@ -501,6 +501,35 @@ history. For the eGela submission each document is exported to PDF.
 
 ## License
 
-The code is released under the [MIT License](LICENSE) © 2026 Team 2 (Ali Faraz, Ángela Garrido
+The code of `crb` is released under the [MIT License](LICENSE) © 2026 Team 2 (Ali Faraz, Ángela Garrido
 Linares, Olga Makarova, Marta Salvatierra, Garazi Garrido). The data files are described, with
 their sources and licences, in [`data/README.md`](data/README.md).
+
+### Dependencies and their licences
+
+`crb` does not include the code of other projects: `pip` installs these libraries from PyPI, and
+each one keeps its own licence.
+
+| Library | Used for | Installed with | Licence |
+|---|---|---|---|
+| pandas (with numpy) | Reading the TSV files | always | BSD-3-Clause |
+| fastapi (with starlette and pydantic) | The web interface | `.[web]` | MIT (starlette: BSD-3-Clause) |
+| uvicorn | Running the web interface | `.[web]` | BSD-3-Clause |
+| python-multipart | File uploads in the web interface | `.[web]` | Apache-2.0 |
+| pytest, pytest-cov (with coverage) | Tests and coverage | `.[dev]` | MIT (coverage: Apache-2.0) |
+| httpx | Tests of the web interface | `.[dev]` | BSD-3-Clause |
+
+### Why MIT
+
+All our dependencies have permissive open-source licences (MIT, BSD-3-Clause, Apache-2.0): they
+allow use, change and redistribution, as long as their copyright notices are kept. None of them is
+copyleft (like the GPL), so we were free to choose the licence of our own code. We compared three
+options:
+
+- **MIT**: short and simple; anyone can use our code if they keep our names. The same licence as
+  fastapi and pytest.
+- **Apache-2.0**: similar, but longer, with a patent clause we do not need for this project.
+- **GPL**: anyone who shares a changed version must also share it as GPL; more restrictive than we
+  need.
+
+We chose **MIT**, the simplest open licence, compatible with all our dependencies.
