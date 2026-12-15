@@ -23,19 +23,20 @@ def test_bundle_creates_zip(tmp_path, monkeypatch):
     assert Path(result).exists()
 
 
+
 def test_bundle_contains_all_files(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
 
     resource_folder = Path("workspace") / "test1234"
     resource_folder.mkdir(parents=True)
 
-   files = [
-    "annotator.tsv",
-    "metadata.json",
-    "report.json",
-    "agreement.json",
-    "log.jsonl"
-]
+    files = [
+        "annotator.tsv",
+        "metadata.json",
+        "report.json",
+        "agreement.json",
+        "log.jsonl",
+    ]
 
     for filename in files:
         (resource_folder / filename).write_text("test data")
@@ -43,7 +44,8 @@ def test_bundle_contains_all_files(tmp_path, monkeypatch):
     result = bundle("test1234")
 
     with zipfile.ZipFile(result, "r") as zip_file:
-        assert set(zip_file.namelist()) == set(files)
+        assert set(zip_file.namelist()) == set(files)    
+
 
 
 
