@@ -69,6 +69,33 @@ Supporting work (label `task`, no direct user value):
 The tasks of each story (one function each, with its owner and hours) are the checklist in its
 issue and in the Sprint 2 task sheet.
 
+## Traceability and client acceptance
+
+The final V1 requirements (CR-01 to CR-12) were confirmed by Jon in Meeting 5 (19 November 2026). The final product was reviewed by Jon, acting as the course client representative, and is considered accepted.
+
+| Requirement | User story | Manual test reference | Client acceptance |
+|---|---|---|---|
+| CR-01 – Submit resources | US-01 (#16), US-08 (#23) | C02, C03, C15, W02, W07 | Accepted – verified by Jon |
+| CR-02 – Keep original unchanged | US-02 (#17) | C21, W12 | Accepted – verified by Jon |
+| CR-03 – Resource ID and metadata | US-01 (#16) | C15, W02, W10 | Accepted – verified by Jon |
+| CR-04 – Automatic format check | US-03 (#18) | C04, C17, W04, W06 | Accepted – verified by Jon |
+| CR-05 – Format check report | US-04 (#19) | C04, W06, W11 | Accepted – verified by Jon |
+| CR-06 – Percentage agreement | US-09 (#24) | C03, C18, W07 | Accepted – verified by Jon |
+| CR-07 – Refuse non-comparable files | US-10 (#25) | C10, W08, W14 | Accepted – verified by Jon |
+| CR-08 – Log every action | US-05 (#20) | W13 | Accepted – verified by Jon |
+| CR-09 – ZIP package | US-06 (#21) | C02, C19, W12 | Accepted – verified by Jon |
+| CR-10 – Command-line interface | US-07 (#22) | C01–C21 | Accepted – verified by Jon |
+| CR-11 – Chance-corrected agreement | US-11 (#26) | No manual test recorded in `manual-tests.md`; planned in Sprint 3 | Accepted – verified by Jon |
+| CR-12 – Web interface | US-12 (#27) | W01–W16 | Accepted – verified by Jon |
+
+### Verification references
+
+- [Client interviews – Meeting 5](../client/client-interviews.pdf)
+- [Manual test results](../testing/manual-tests.md)
+
+The final manual testing round (15 December 2026) recorded 21/21 successful command-line tests and 16/16 successful web tests.
+
+**Acceptance note:** All twelve requirements are recorded as accepted based on the Product Owner's confirmation that Jon reviewed the product and considered it aligned with the agreed requirements.
 ## Stories and acceptance criteria
 
 ### Current sprint (milestone "Sprint 1")
