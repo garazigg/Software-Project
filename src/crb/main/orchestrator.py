@@ -23,15 +23,21 @@ class Orchestrator:
     def __init__(self, facade: Facade | None = None) -> None:
         self.facade = facade or Facade()
 
-    def submit(self, path: str) -> str:
-        """Store a resource and log the submit action."""
-        self._check_can_open(path)
-        resource_id = self.facade.store(path)
+   
+def submit(self, path: str) -> str:
+    """Store a resource and log its filename and SHA-256 checksum."""
+    self._check_can_open(path)
+    resource_id = self.facade.store(path)
 
-        detail = f"input_file={Path(path).name}"
-        self.facade.log_action(resource_id, "submit", detail)
+    metadata = self.facade.get_metadata(resource_id)
+    filename = metadata["name"]
+    sha256 = metadata["sha256"]
 
-        return resource_id
+    detail = f"input_file={filename}; sha256={sha256}"
+    self.facade.log_action(resource_id, "submit", detail)
+
+    return resource_id
+
 
     def check(self, resource_id: str) -> CheckResult:
         """Validate a stored resource, save its report and log the check."""
