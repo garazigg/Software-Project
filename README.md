@@ -23,8 +23,100 @@ for CLARIAH-EUS (played by a Latxa-based agent)
 
 ---
 
+## Quick start for the instructor (10 minutes)
+
+Every command below was run on a clean folder on 15 December 2026, on Linux with Python 3.12
+and on the university PC (Linux, Python 3.10). Run them **one by one**, in the order given; the
+line after each command says what you should see. More detail: [`docs/usage.md`](docs/usage.md).
+
+You need **Git** and **Python 3.12 or newer** (with Python 3.10 or 3.11, use step 3b instead of 3).
+
+**1. Download the project**
+
+```bash
+git clone https://github.com/garazigg/Software-Project.git
+cd Software-Project
+```
+→ A folder `Software-Project` with `README.md`, `src/`, `scripts/`, `docs/`.
+
+**2. Create and activate a virtual environment**
+
+| Linux / macOS | Windows (PowerShell) |
+|---|---|
+| `python3 -m venv .venv` | `python -m venv .venv` |
+| `source .venv/bin/activate` | `.venv\Scripts\activate` |
+
+→ The prompt now starts with `(.venv)`. (Windows: if PowerShell refuses to run the script, first
+run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, or use the Anaconda Prompt.)
+
+**3. Install `crb` with the tests and the web part** (Python 3.12 or newer)
+
+```bash
+pip install -e ".[dev]"
+```
+→ Ends with `Successfully installed ... crb-...`.
+
+**3b. Only if your Python is 3.10 or 3.11** (e.g. the university PCs): instead of step 3, run
+
+```bash
+pip install --upgrade pip
+pip install "pandas<3" fastapi uvicorn python-multipart pytest pytest-cov httpx
+pip install --ignore-requires-python --no-deps -e .
+```
+→ The first `pip install` picks versions that work with your Python; the last line installs only
+`crb` itself. (Do not put `--ignore-requires-python` on the first line: the web part would break.)
+
+**4. Run the tests**
+
+```bash
+pytest -q
+```
+→ `166 passed` (all green, no `failed`).
+
+**5. Compare two annotators**
+
+| Linux / macOS | Windows (PowerShell) |
+|---|---|
+| `crb run scripts/sample/annotator_a.tsv scripts/sample/annotator_b.tsv` | `crb run scripts\sample\annotator_a.tsv scripts\sample\annotator_b.tsv` |
+
+→ Both files `OK, no issues`, then `Agreement ...: 80.0% of 10 tokens` with the 2 tokens where the
+annotators disagree (ADJ/ADV). Every file gets a report and a ZIP in `workspace/`.
+
+**6. Check a file with format errors**
+
+| Linux / macOS | Windows (PowerShell) |
+|---|---|
+| `crb run scripts/sample/annotator_errors.tsv` | `crb run scripts\sample\annotator_errors.tsv` |
+
+→ `3 issue(s)`: an empty cell (row 8), `verb` that should be `VERB` (row 3) and the unknown label
+`FOO` (row 6). The exit code is `1` (`echo $?` on Linux/macOS, `echo $LASTEXITCODE` on Windows).
+
+**7. Look at the results**
+
+```bash
+python -m zipfile -l workspace/<id>.zip
+```
+Use one of the ids printed in step 5 (8 characters, e.g. `21ea6358`).
+→ The ZIP of file A contains the copy of the file, `metadata.json`, `report.json` and
+`agreement.json`. The original files in `scripts/sample/` are never changed.
+
+**8. Open the web page**
+
+```bash
+uvicorn crb.api.app:app --reload
+```
+→ `Uvicorn running on http://127.0.0.1:8000`. Open <http://127.0.0.1:8000> in the browser:
+- **Agreement Analysis**: upload `annotator_a.tsv` as A and `annotator_b.tsv` as B → 80%.
+- **Submit Resource**, then **Schema Validation**: upload `annotator_errors.tsv` → the same 3 issues.
+- **Reports & Downloads**: the JSON reports and the ZIP packages, also those made in steps 5–6.
+
+Stop the server with `Ctrl+C`.
+
+---
+
 ## Contents
 
+0. [Quick start for the instructor (10 minutes)](#quick-start-for-the-instructor-10-minutes)
 1. [The product](#the-product)
 2. [The code: install, test and demo](#the-code-install-test-and-demo)
 3. [The team](#the-team)
