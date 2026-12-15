@@ -1,15 +1,11 @@
 
-"""Facade: the single door from the Runner to the modules.
-
-The Runner (``Orchestrator``) never imports ``crb.fs``, ``crb.schema`` or ``crb.agreement``
-itself. It only talks to a ``Facade``, and the Facade talks to each module through its
-interface (see ``interfaces.py``). The adapters below connect each interface to the real
-code of each module, without changing that code.
-"""
+"""Facade: the single door from the Runner to the modules."""
 
 from __future__ import annotations
 
 import csv
+import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -28,11 +24,11 @@ from crb.schema.checker import SchemaChecker
 from crb.schema.issue import Issue
 
 
-# --- Adapters: one per module ----------------------------------------------------------
+# --- Adapters --------------------------------------------------------------------------
 
 
 class FSAdapter:
-    """FileStore interface over the FS module (``crb.fs``)."""
+    """FileStore interface over the FS module."""
 
     def can_open(self, path: str) -> bool:
         return fs_store.can_open(path)
@@ -43,6 +39,12 @@ class FSAdapter:
     def get_path(self, resource_id: str) -> str:
         return fs_store.get_path(resource_id)
 
+    def get_metadata(self, resource_id: str) -> dict:
+        metadata_path = Path(self.get_path(resource_id)).parent / "metadata.json"
+
+        with metadata_path.open("r", encoding="utf-8") as file:
+            return json.load(file)
+
     def write_report(self, data: dict, resource_id: str, name: str = "report") -> str:
         return fs_report.write_report(data, resource_id, name=name)
 
@@ -51,7 +53,7 @@ class FSAdapter:
 
 
 class SchemaAdapter:
-    """SchemaValidator interface over the Schema module (``crb.schema``)."""
+    """SchemaValidator interface over the Schema module."""
 
     def validate(self, path: str) -> tuple[bool, list[Issue]]:
         checker = SchemaChecker()
@@ -69,7 +71,7 @@ class LogAdapter:
 
 
 class AgreementAdapter:
-    """AgreementScorer interface over the Agreement module (``crb.agreement``)."""
+    """AgreementScorer interface over the Agreement module."""
 
     def compare(self, path_a: str, path_b: str) -> tuple[list[dict], float]:
         matched = agreement.match_tokens(self._read(path_a), self._read(path_b))
@@ -78,8 +80,8 @@ class AgreementAdapter:
 
     @staticmethod
     def _read(path: str) -> pd.DataFrame:
-        # The real files call the label column "tag" (Schema S2); match_tokens uses "label".
-        # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+        # The real files call the label column "tag"; match_tokens uses "label".
+        # quoting=QUOTE_NONE: a " token is ordinary text, as in Schema S1.
         df = pd.read_csv(
             path, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE
         )
@@ -87,15 +89,11 @@ class AgreementAdapter:
         return df[agreement.KEYS + ["label"]]
 
 
-# --- The Facade ------------------------------------------------------------------------
+# --- Facade -----------------------------------------------------------------------------
 
 
 class Facade:
-    """One simple entry point to every module of crb.
-
-    By default it uses the real modules. Tests (or a future version) can pass other
-    objects, as long as they follow the interfaces in ``interfaces.py``.
-    """
+    """One simple entry point to every CRB module."""
 
     def __init__(
         self,
@@ -111,38 +109,33 @@ class Facade:
 
     # FS
     def can_open(self, path: str) -> bool:
-        """Return True if the file exists, is a .tsv file and can be read."""
         return self.fs.can_open(path)
 
     def store(self, path: str) -> str:
-        """Store a read-only copy of the file and return its resource id."""
         return self.fs.store(path)
 
     def stored_path(self, resource_id: str) -> str:
-        """Return the path of the stored copy. Raises FileNotFoundError if unknown."""
         return self.fs.get_path(resource_id)
 
+    def get_metadata(self, resource_id: str) -> dict:
+        return self.fs.get_metadata(resource_id)
+
     def save_report(self, data: dict, resource_id: str, name: str = "report") -> str:
-        """Save ``data`` as ``<name>.json`` in the resource folder and return its path."""
         return self.fs.write_report(data, resource_id, name=name)
 
     def bundle(self, resource_id: str) -> str:
-        """ZIP the resource folder and return the ZIP path."""
         return self.fs.bundle(resource_id)
 
     # Action log
     def log_action(
         self, resource_id: str, action: str, detail: str = ""
     ) -> str:
-        """Append an action entry to the resource log."""
         return self.logger.log_action(resource_id, action, detail)
 
     # Schema
     def validate(self, path: str) -> tuple[bool, list[Issue]]:
-        """Run every Schema check on a file: (True, []) when it has no issues."""
         return self.schema.validate(path)
 
     # Agreement
     def compare(self, path_a: str, path_b: str) -> tuple[list[dict], float]:
-        """Match the tokens of two files and return (matched rows, percentage)."""
         return self.agreement.compare(path_a, path_b)
