@@ -149,25 +149,25 @@ python -m crb.main.cli run src\tests\data\quotes.tsv src\tests\data\quotes.tsv
 
 #### 3a. Submit and Schema Validation (2:20 – 2:55)
 
-1. Sidebar *Submit Resource* → choose `scripts\sample\annotator_errors.tsv` → *Upload*.
+1. Sidebar *Submit Resource* → choose `scripts\sample\annotator_errors.tsv` → *Upload Resource*.
    **Shows:** `Resource submitted successfully.` with the file name and its Resource ID.
-2. Sidebar *Schema Validation* (the id is already filled in) → *Validate*.
+2. Sidebar *Schema Validation* (the id is already filled in) → *Run Validation*.
    **Shows:** `Resource Invalid`, `Total Issues: 3` and a table with row, column, type and message (same 3 issues as the command line).
 
 **Say:** "Same file, same 3 issues, but now in a table the annotator can read."
 
 #### 3b. Agreement (2:55 – 3:20)
 
-1. Sidebar *Agreement Analysis* → File A: `scripts\sample\annotator_a.tsv`, File B: `scripts\sample\annotator_b.tsv` → *Run*.
+1. Sidebar *Agreement Analysis* → File A: `scripts\sample\annotator_a.tsv`, File B: `scripts\sample\annotator_b.tsv` → *Compare Annotations*.
    **Shows:** `Agreement Analysis Completed`, **80%**, both file names.
-2. Change File A to `scripts\sample\annotator_errors.tsv` → *Run* again.
+2. Change File A to `scripts\sample\annotator_errors.tsv` → *Compare Annotations* again.
    **Shows:** `Agreement not computed: annotator_errors.tsv has 3 format issue(s). Check it in Schema Validation (resource ...)`.
 
 **Say:** "80%, the same number as the command line. And if one file is wrong, the web refuses to compute an agreement on bad data and tells you where to look. Before bug #92 was fixed, the web skipped this check."
 
 #### 3c. Size limit (3:20 – 3:45)
 
-1. Sidebar *Submit Resource* → choose `big.tsv` in your user folder (`C:\Users\<you>\big.tsv`) → *Upload*.
+1. Sidebar *Submit Resource* → choose `big.tsv` in your user folder (`C:\Users\<you>\big.tsv`) → *Upload Resource*.
    **Shows:** `big.tsv is larger than 10 MB. Use the command line (crb run) for big files.`
 2. Optional, if time: sidebar *Dashboard* shows the counters (resources, validations, agreement checks).
 
