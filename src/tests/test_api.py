@@ -76,7 +76,8 @@ def test_agreement(client):
     assert result["agreement_percentage"] == 83.33
     assert result["file_a"] == "valid.tsv"
     reports = client.get(f"/api/resources/{result['resource_id']}/reports").json()
-    assert [report["name"] for report in reports["reports"]] == ["agreement.json"]
+        # The format checks run first, so report.json is there too (#92).
+    assert [report["name"] for report in reports["reports"]] == ["report.json", "agreement.json"]
     assert client.get("/api/dashboard/stats").json()["agreement_checks"] == 1
     assert client.get("/api/dashboard/activity").json()["total_activities"] >= 3
 
@@ -87,3 +88,13 @@ def test_errors(client):
     bad = ("file", ("notes.txt", b"hello", "text/plain"))
     assert client.post("/api/resources/submit", files=[bad]).status_code == 400
     assert client.get("/api/resources/unknown1/reports/secret.txt").status_code == 400
+
+def test_agreement_with_format_errors_is_refused(client):
+    # Bug #92: the web gave an agreement for a file with format errors.
+    response = client.post(
+        "/api/resources/agreement",
+        files=[upload("valid.tsv", "file_a"), upload("annotator_04_errors.tsv", "file_b")],
+    )
+    assert response.status_code == 400
+    assert "annotator_04_errors.tsv has" in response.json()["detail"]
+    assert client.get("/api/dashboard/stats").json()["agreement_checks"] == 0

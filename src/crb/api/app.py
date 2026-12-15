@@ -205,7 +205,18 @@ async def agreement_analysis(file_a: UploadFile = File(...), file_b: UploadFile 
         (folder / "b").mkdir()
         path_a = await save_upload(file_a, folder / "a")
         path_b = await save_upload(file_b, folder / "b")
-        result = runner.agree(runner.submit(str(path_a)), runner.submit(str(path_b)))
+        # Submit the files to the runner.
+        ids = [runner.submit(str(path_a)), runner.submit(str(path_b))]
+        # Like 'crb run': the format checks first, and no agreement on invalid files (#92).
+        for path, resource_id in zip((path_a, path_b), ids):
+            check = runner.check(resource_id)
+            if not check.valid:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Agreement not computed: {path.name} has {len(check.issues)} "
+                    f"format issue(s). Check it in Schema Validation (resource {resource_id}).",
+                )
+        result = runner.agree(ids[0], ids[1])
     except CRBError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
     finally:
