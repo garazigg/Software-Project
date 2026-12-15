@@ -29,12 +29,13 @@ def test_bundle_contains_all_files(tmp_path, monkeypatch):
     resource_folder = Path("workspace") / "test1234"
     resource_folder.mkdir(parents=True)
 
-    files = [
-        "annotator.tsv",
-        "metadata.json",
-        "report.json",
-        "agreement.json"
-    ]
+   files = [
+    "annotator.tsv",
+    "metadata.json",
+    "report.json",
+    "agreement.json",
+    "log.jsonl"
+]
 
     for filename in files:
         (resource_folder / filename).write_text("test data")
