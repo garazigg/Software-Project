@@ -18,25 +18,22 @@ class CRBError(Exception):
 
 
 class Orchestrator:
-    """Coordinates the whole workflow of crb through the Facade."""
-
     def __init__(self, facade: Facade | None = None) -> None:
         self.facade = facade or Facade()
 
-   
-def submit(self, path: str) -> str:
-    """Store a resource and log its filename and SHA-256 checksum."""
-    self._check_can_open(path)
-    resource_id = self.facade.store(path)
+    def submit(self, path: str) -> str:
+        """Store a resource and log its filename and SHA-256 checksum."""
+        self._check_can_open(path)
+        resource_id = self.facade.store(path)
 
-    metadata = self.facade.get_metadata(resource_id)
-    filename = metadata["name"]
-    sha256 = metadata["sha256"]
+        metadata = self.facade.get_metadata(resource_id)
+        filename = metadata["name"]
+        sha256 = metadata["sha256"]
 
-    detail = f"input_file={filename}; sha256={sha256}"
-    self.facade.log_action(resource_id, "submit", detail)
+        detail = f"input_file={filename}; sha256={sha256}"
+        self.facade.log_action(resource_id, "submit", detail)
 
-    return resource_id
+        return resource_id
 
 
     def check(self, resource_id: str) -> CheckResult:
