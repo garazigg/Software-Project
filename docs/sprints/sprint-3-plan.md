@@ -103,12 +103,12 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | B1 | Traceability (requirement → story → test) and client acceptance per requirement | Task | Ali | `docs/backlog/product-backlog.md` | 3 | | |
 | B2 | Milestones: "Sprint 3" renamed "Future work" (US-11 only; US-12 to "Sprint 2" and closed), "Initial sprint" and "Sprint 1" closed, due date 16 December for "Sprint 2"; references updated | Task | Ali | GitHub milestones, `docs/board/board.md`, `docs/backlog/product-backlog.md` | 1 | | |
 | T1 | Manual tests of the command line (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Marta | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2 | 0 |
-| T2 | Manual tests of the web interface (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Ángela | `docs/testing/manual-tests.md`, GitHub issues | 2 | | |
+| T2 | Manual tests of the web interface (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Ángela | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2.5 | +0.5 |
 | R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | 2 | -2 |
 | G1 | Demo script (command line and web page) and fallback video | Task | Garazi | `docs/sprints/demo-script.md` | 2 | | |
 | P1 | Sprint 3 plan (already drafted) and hours tracking | Process | Ángela | `docs/sprints/sprint-3-plan.md` | 2 | | |
 | P2 | One issue per task (documents, tests and rehearsals included) and a `bug` label for T1/T2; board and backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 2 | 3 | +1 |
-| P3 | Risk register review (start and end of sprint) | Process | Ángela | `docs/risks/risks.md` | 1 | | |
+| P3 | Risk register review (start and end of sprint) | Process | Ángela | `docs/risks/risks.md` | 1 | 1 | 0 |
 | P4 | Slides and speaker script (one final version, closed on 15 December) | Process | Ángela | `docs/sprints/` | 2.5 | | |
 | P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | | |
 | X1 | Own part of the presentation, rehearsal and peer assessment | Defence | Ali | slides | 2 | | |
