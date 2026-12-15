@@ -1,28 +1,32 @@
+
 """Facade: the single door from the Runner to the modules.
 
 The Runner (``Orchestrator``) never imports ``crb.fs``, ``crb.schema`` or ``crb.agreement``
 itself. It only talks to a ``Facade``, and the Facade talks to each module through its
 interface (see ``interfaces.py``). The adapters below connect each interface to the real
 code of each module, without changing that code.
-
-To add a new module (the "..." box on the drawing, e.g. the action log or kappa):
-1. add its interface to ``interfaces.py``;
-2. write an adapter here and give it to the Facade in ``__init__``;
-3. add the method(s) the Runner needs to the Facade.
 """
 
 from __future__ import annotations
+
 import csv
 
 import pandas as pd
 
 from crb.agreement import agreement
 from crb.fs import bundle as fs_bundle
+from crb.fs import log as fs_log
 from crb.fs import report as fs_report
 from crb.fs import store as fs_store
-from crb.main.interfaces import AgreementScorer, FileStore, SchemaValidator
+from crb.main.interfaces import (
+    ActionLogger,
+    AgreementScorer,
+    FileStore,
+    SchemaValidator,
+)
 from crb.schema.checker import SchemaChecker
 from crb.schema.issue import Issue
+
 
 # --- Adapters: one per module ----------------------------------------------------------
 
@@ -55,6 +59,15 @@ class SchemaAdapter:
         return valid, checker.get_issues()
 
 
+class LogAdapter:
+    """ActionLogger interface over the FS log module."""
+
+    def log_action(
+        self, resource_id: str, action: str, detail: str = ""
+    ) -> str:
+        return fs_log.log_action(resource_id, action, detail)
+
+
 class AgreementAdapter:
     """AgreementScorer interface over the Agreement module (``crb.agreement``)."""
 
@@ -66,7 +79,7 @@ class AgreementAdapter:
     @staticmethod
     def _read(path: str) -> pd.DataFrame:
         # The real files call the label column "tag" (Schema S2); match_tokens uses "label".
-                # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+        # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
         df = pd.read_csv(
             path, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE
         )
@@ -89,10 +102,12 @@ class Facade:
         fs: FileStore | None = None,
         schema: SchemaValidator | None = None,
         agreement_scorer: AgreementScorer | None = None,
+        logger: ActionLogger | None = None,
     ) -> None:
         self.fs: FileStore = fs or FSAdapter()
         self.schema: SchemaValidator = schema or SchemaAdapter()
         self.agreement: AgreementScorer = agreement_scorer or AgreementAdapter()
+        self.logger: ActionLogger = logger or LogAdapter()
 
     # FS
     def can_open(self, path: str) -> bool:
@@ -114,6 +129,13 @@ class Facade:
     def bundle(self, resource_id: str) -> str:
         """ZIP the resource folder and return the ZIP path."""
         return self.fs.bundle(resource_id)
+
+    # Action log
+    def log_action(
+        self, resource_id: str, action: str, detail: str = ""
+    ) -> str:
+        """Append an action entry to the resource log."""
+        return self.logger.log_action(resource_id, action, detail)
 
     # Schema
     def validate(self, path: str) -> tuple[bool, list[Issue]]:
