@@ -1,8 +1,12 @@
 # Secrets and local configuration
 .env
 
-# Data and runs stay out of Git. Recorded answers for tests live in tests/fixtures/.
-data/
+# Data and runs stay out of Git, except data/README.md (which data we use and its licence).
+# "data/*" ignores what is inside the folder, so "!data/README.md" can bring that file back.
+# (With "data/" the whole folder is ignored and Git never looks inside it.)
+# Test files written by the team live in src/tests/data/ and scripts/sample/.
+data/*
+!data/README.md
 runs/
 
 # Python
@@ -10,6 +14,8 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+.coverage
+.pytest_cache/
 
 # Editors and OS
 .vscode/
