@@ -54,14 +54,56 @@ Test files created for these tests (outside the repository, in `~/crb-tests/`): 
 1. C04: the issues are not sorted by row (8, 3, 6). Sorting them would make the output easier to read.
 2. C08: the message for the empty file shows `row 0, column :` (row 0 and an empty column name). The text could be clearer, e.g. without row and column.
 3. C18: `crb agree` computes the agreement even if one of the files (here B) was never checked. This is the same gap found in the web page (#92).
-4. Environment: the project asks for Python ≥ 3.12, but it also works with Python 3.10 when installed with `--ignore-requires-python` and `pandas<3`. Useful if the instructor's computer has an older Python.
+4. Environment: the project asks for Python ≥ 3.12, but it also works with Python 3.10 when installed with `--ignore-requires-python` and `pandas<3`. Useful if the instructor's computer has an older Python. (Round 2: this way of installing breaks the web part on Python 3.10; see the new install steps in round 2 and in the README quick start.)
 
-### Round 2 — 14 Dec 2026
+### Round 2 — 15 Dec 2026
 
-_To do after the last code changes (checksum and log). Repeat C01–C21 and check that #93 is fixed._
+**Environment:** same university PC (Linux, Python 3.10.12). Final code (version 1.0.0, `main` after the fixes of #92, #93 and #94), **new download in an empty folder** (`~/sp-clean`), new virtual environment, empty workspace. This was also the clean-machine test of the README quick start (Q1, #75).
+
+Install used (the round 1 install broke the web part on Python 3.10, because `--ignore-requires-python` also let pip install FastAPI, Starlette and python-multipart versions that need Python 3.11+):
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install "pandas<3" fastapi uvicorn python-multipart pytest pytest-cov httpx
+pip install --ignore-requires-python --no-deps -e .
+pytest -q          # 166 passed
+```
+
+The 21 cases of round 1 were run again in one block, with the same test files in `~/crb-tests/`; the output was saved with `tee` to `round2.txt`.
 
 | ID | Command | What I did | Expected | What happened | Status |
 |---|---|---|---|---|---|
+| C01 | `crb --help` | Show the help | Help with the 5 commands, exit 0 | Same help as round 1, exit 0 | OK |
+| C02 | `crb run scripts/sample/annotator_a.tsv` | One valid file | OK, report + ZIP, exit 0 | OK, no issues, report + ZIP, exit 0 | OK |
+| C03 | `crb run scripts/sample/annotator_a.tsv scripts/sample/annotator_b.tsv` | Two sample files | 80.0%, exit 0 | 80.0% of 10 tokens, 2 differences (ADJ/ADV), exit 0 | OK |
+| C04 | `crb run scripts/sample/annotator_errors.tsv` | File with format errors | 3 issues, exit 1 | 3 issues (rows 8, 3, 6), report + ZIP, exit 1 | OK (note 1 still open) |
+| C05 | `crb run scripts/sample/annotator_a.tsv scripts/sample/annotator_a.tsv` | Same file twice | 100.0%, exit 0 | 100.0% of 10 tokens, exit 0 | OK |
+| C06 | `crb run ~/crb-tests/no_existe.tsv` | File that does not exist | Clear error, exit 2 | "Cannot open ...", exit 2 | OK |
+| C07 | `crb run ~/crb-tests/notes.txt` | Not a .tsv file | Clear error, exit 2 | "Cannot open ...", exit 2 | OK |
+| C08 | `crb run ~/crb-tests/empty.tsv` | Empty file | Message that the file is empty, exit 1 | "structure - The file is empty", exit 1 | OK (note 2 still open) |
+| C09 | `crb run ~/crb-tests/carpeta` | Folder instead of a file | Clear error, exit 2 | "Cannot open ...", exit 2 | OK |
+| C10 | `crb run scripts/sample/annotator_a.tsv ~/crb-tests/short.tsv` | Two files that cannot be compared | Clear error, exit 2, **both files still packaged** | "Token mismatch ... Both files were still checked and packaged: workspace/12546630.zip, workspace/20a2ae2e.zip", exit 2 | OK (**#93 fixed**) |
+| C11 | `crb runn scripts/sample/annotator_a.tsv` | Wrong command | "invalid choice", exit 2 | "invalid choice: 'runn'", exit 2 | OK |
+| C12 | `crb` | No command | Command required, exit 2 | "the following arguments are required: COMMAND", exit 2 | OK |
+| C13 | `crb run "$HOME/crb-tests/con espacios/mi fichero.tsv"` | Path with spaces | OK, exit 0 | OK, no issues, exit 0 | OK |
+| C14 | `crb run ~/crb-tests/windows.tsv scripts/sample/annotator_b.tsv` | Windows line endings | 80.0%, exit 0 | 80.0% of 10 tokens, exit 0 | OK |
+| C15 | `crb submit` A and B | Store both files | Two ids | 3d9f81f4 and c083d985 | OK |
+| C16 | `crb package 3d9f81f4` | Package before check | Error asking for check, exit 2 | "report.json is missing ... Run 'crb check 3d9f81f4' first.", exit 2 | OK |
+| C17 | `crb check 3d9f81f4` | Check | OK, exit 0 | OK, no issues, exit 0 | OK |
+| C18 | `crb agree 3d9f81f4 c083d985` | Agreement | 80.0%, exit 0 | 80.0% of 10 tokens, exit 0 | OK (note 3: B was not checked; still possible in the command line) |
+| C19 | `crb package 3d9f81f4` | Package after check | ZIP, exit 0 | workspace/3d9f81f4.zip, exit 0 | OK |
+| C20 | `crb check zzzz9999` | Unknown id | Clear error, exit 2 | "Unknown resource id 'zzzz9999'.", exit 2 | OK |
+| C21 | `git status --short scripts/` | Originals unchanged after all the tests | No changes | No output | OK |
+
+**Summary of round 2:** 21 cases, 21 OK. Bug #93 is fixed. Exit codes 0, 1 and 2 behave as documented.
+
+**Notes after round 2:**
+
+- Fixed since round 1: #93 (C10).
+- Still open (small improvements, not bugs): note 1 (issues not sorted by row), note 2 (`row 0, column :` for the empty file), note 3 (`crb agree` does not require `crb check`; #92 fixed this in the web, not in the command line).
+- Note 4 updated: use the install above on Python 3.10.
 
 ## Web page (T2)
 
