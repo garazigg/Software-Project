@@ -92,3 +92,19 @@ def test_agree_works_with_tag_column(tmp_path):
     file_b.write_text(header + "d01\ts0001\t1\tt000001\tAne\tPROPN\t1\t0\t3\n"
                                "d01\ts0001\t2\tt000002\treads\tNOUN\t1\t4\t9\n")
     assert agree(str(file_a), str(file_b)) == 50.0
+
+
+def test_agree_reads_quote_tokens_as_text(tmp_path):
+    # Bug #94: a " token must not start a quoted cell.
+    rows = [
+        "sentence_id\ttoken_index\tform\ttag",
+        "s1\t1\tHe\tOTHER",
+        's1\t2\t"\tPUNCT',
+        "s1\t3\thi\tOTHER",
+        's1\t4\t"\tPUNCT',
+    ]
+    path_a = tmp_path / "a.tsv"
+    path_b = tmp_path / "b.tsv"
+    path_a.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    path_b.write_text("\n".join(rows[:-1] + ['s1\t4\t"\tOTHER']) + "\n", encoding="utf-8")
+    assert agree(str(path_a), str(path_b)) == 75.0

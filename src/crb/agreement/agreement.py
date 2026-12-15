@@ -1,6 +1,8 @@
 #A1: match_tokens(df_a, df_b) -> DataFrame
 """Token-level agreement between two annotation files."""
 
+import csv
+
 import pandas as pd
 
 KEYS: list[str] = ["sentence_id", "token_index"]
@@ -90,8 +92,9 @@ def agree(path_a: str, path_b: str) -> float:
             (raised by ``match_tokens``) or contain no tokens
             (raised by ``percentage``).
     """
-    df_a = pd.read_csv(path_a, sep="\t", dtype=str, keep_default_na=False)
-    df_b = pd.read_csv(path_b, sep="\t", dtype=str, keep_default_na=False)
+        # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+    df_a = pd.read_csv(path_a, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
+    df_b = pd.read_csv(path_b, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
     # The real files call the label column "tag" (see Schema S2); match_tokens uses "label".
     df_a = df_a.rename(columns={"tag": "label"})
     df_b = df_b.rename(columns={"tag": "label"})

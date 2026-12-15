@@ -22,6 +22,7 @@ the repository, and the sample files are never modified.
 from __future__ import annotations
 
 import argparse
+import csv
 import os
 import sys
 import tempfile
@@ -60,7 +61,8 @@ def read_for_agreement(path: str) -> pd.DataFrame:
     while `match_tokens` expects a column called `label`. Until the two modules
     use the same name, the demo renames it here.
     """
-    df = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+     # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+    df = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
     return df.rename(columns={"tag": "label"})[["sentence_id", "token_index", "label"]]
 
 
