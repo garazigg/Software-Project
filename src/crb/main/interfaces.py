@@ -80,10 +80,12 @@ class FileStore(Protocol):
 
     def bundle(self, resource_id: str) -> str: ...
 
-    def log_action(
-    self, resource_id: str, action: str, detail: str = ""
-) -> str: ...
+   class ActionLogger(Protocol):
+    """What the Facade needs from the logging module."""
 
+    def log_action(
+        self, resource_id: str, action: str, detail: str = ""
+    ) -> str: ...
 
 class SchemaValidator(Protocol):
     """What the Facade needs from the Schema module."""
