@@ -102,9 +102,33 @@ _To do after the last code changes (checksum and log). Repeat C01–C21 and chec
 6. W13: Recent Activity shows only the last 10 operations and does not say so.
 7. W14: the error names the files by their IDs, not their names; both files are stored even though the comparison failed.
 
-### Round 2 — 14 Dec 2026
+### Round 2 — 15 Dec 2026
 
-_To do after the last code changes (checksum and log). Repeat W01–W16 and check that #92 is fixed._
+Final code (version 1.0.0, `main` after the fixes of #92, #93 and #94), new download and install, empty workspace.
 
 | ID | Section | What I did | Expected | What happened | Status |
 |---|---|---|---|---|---|
+| W01 | Dashboard | Opened the web page | 4 counters at 0 and "CRB Online" | All counters at 0, "CRB Online" | OK |
+| W02 | Submit Resource | Uploaded `scripts/sample/annotator_a.tsv` | Success message and a Resource ID | "Resource submitted successfully", ID 6e5a219c | OK |
+| W03 | Submit Resource | Uploaded `pyproject.toml` (file picker on "All files") | File rejected with a clear error | "Only TSV files are allowed." | OK |
+| W04 | Schema Validation | Validated ID 6e5a219c | Valid, 0 issues | "Resource Valid", Total Issues: 0 | OK |
+| W05 | Submit Resource | Uploaded `scripts/sample/annotator_errors.tsv` | Upload accepted, new ID | "Resource submitted successfully", ID c29f03ae | OK |
+| W06 | Schema Validation | Validated ID c29f03ae | Invalid, 3 issues listed | "Resource Invalid", the same 3 issues with row and message | OK |
+| W07 | Agreement Analysis | Compared `annotator_a.tsv` with `annotator_b.tsv` | 80% | "Agreement Analysis Completed", 80% | OK |
+| W08 | Agreement Analysis | Compared `annotator_a.tsv` with `annotator_errors.tsv` (3 format errors) | Error about the format errors, no percentage | "Agreement not computed: annotator_errors.tsv has 3 format issue(s). Check it in Schema Validation (resource 866c007f)." **#92 fixed** | OK |
+| W09 | Submit Resource | Uploaded an empty file (`vacio.tsv`) | Clear error, file not stored | "vacio.tsv is empty." | OK |
+| W10 | Resource Management | Opened the list, then Refresh Resources | Every stored resource; empty file not listed | 6 resources after Refresh; empty file not listed; Validation now "Available" for every file, because the agreement runs the checks first | OK |
+| W11 | Reports & Downloads | Selected 6e5a219c, Load Reports | The validation report | `report.json`: valid: true, issues: [] | OK |
+| W12 | Reports & Downloads | Created and downloaded the ZIP of 6e5a219c | ZIP with the original and its reports | `annotator_a.tsv` (byte-identical, same SHA-256), `metadata.json`, `report.json` | OK |
+| W13 | Recent Activity | Opened Recent Activity | Latest operations, newest first | Last 10 operations, newest first, now including the automatic validations before each agreement | OK |
+| W14 | Agreement Analysis | Compared `annotator_a.tsv` with `src/tests/data/annotator_b.tsv` (old format) | Clear error, no percentage | "Agreement not computed: annotator_b.tsv has 9 format issue(s)…" (the format check now comes first and the file is named) | OK |
+| W15 | All sections | Opened the web in Edge | Same page and numbers as in Chrome | Same Dashboard: 10 resources, 10 validated, 2 agreements, 1 ZIP | OK |
+| W16 | Resource Management | `crb submit scripts\sample\annotator_b.tsv` in a second terminal, then Refresh Resources | The CLI resource appears in the web | CLI: resource fe1adbfe; web: fe1adbfe at the top, 11 resources | OK |
+
+**Summary of round 2:** 16 cases, 16 OK. Bug #92 is fixed.
+
+**Notes after round 2:**
+
+- Fixed since round 1: note 7 (the error now names the file, not only its ID).
+- Still open (small improvements, not bugs): notes 1–4 and 6; note 5 (checksum in `metadata.json`) depends on F5.
+- New: the Resource Management list does not refresh by itself when the section is opened; press Refresh Resources.
