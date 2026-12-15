@@ -102,7 +102,7 @@ class Orchestrator:
         try:
             # Log BEFORE bundling so log.jsonl is included in the ZIP.
             self.facade.log_action(
-                resource_id, "package", "output_file=ZIP"
+                resource_id, "package", f"output_file={resource_id}.zip"
             )
             return self.facade.bundle(resource_id)
 
