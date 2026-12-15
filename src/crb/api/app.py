@@ -29,6 +29,7 @@ from crb.main.orchestrator import CRBError, Orchestrator
 
 FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 REPORT_NAMES = ("report.json", "agreement.json")
+MAX_UPLOAD_MB = 10  # bigger files are refused by the web (#69); the command line has no limit
 
 app = FastAPI(
     title="CRB - CLARIAH Resource Builder",
@@ -53,6 +54,12 @@ async def save_upload(upload: UploadFile, folder: Path) -> Path:
     await upload.close()
     if not content:
         raise HTTPException(status_code=400, detail=f"{name} is empty.")
+    if len(content) > MAX_UPLOAD_MB * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail=f"{name} is larger than {MAX_UPLOAD_MB} MB. Use the command line (crb run) "
+            "for big files.",
+        )
     path = folder / name
     path.write_bytes(content)
     return path
