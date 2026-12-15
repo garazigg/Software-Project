@@ -76,11 +76,27 @@ def test_agreement(client):
     assert result["agreement_percentage"] == 83.33
     assert result["file_a"] == "valid.tsv"
     reports = client.get(f"/api/resources/{result['resource_id']}/reports").json()
-    # The format checks run first, so report.json is there too (#92).
+        # The format checks run first, so report.json is there too (#92).
     assert [report["name"] for report in reports["reports"]] == ["report.json", "agreement.json"]
     assert client.get("/api/dashboard/stats").json()["agreement_checks"] == 1
     assert client.get("/api/dashboard/activity").json()["total_activities"] >= 3
 
+
+def test_upload_too_big_is_refused(client, monkeypatch):
+    # R1 (#69): the web had no size limit for uploads.
+    monkeypatch.setattr("crb.api.app.MAX_UPLOAD_MB", 0)
+    response = client.post("/api/resources/submit", files=[upload("valid.tsv")])
+    assert response.status_code == 413
+    assert "larger than 0 MB" in response.json()["detail"]
+    assert client.get("/api/dashboard/stats").json()["total_resources"] == 0
+
+
+def test_errors(client):
+    assert client.post("/api/resources/unknown1/validate").status_code == 404
+    assert client.post("/api/resources/unknown1/package").status_code == 400
+    bad = ("file", ("notes.txt", b"hello", "text/plain"))
+    assert client.post("/api/resources/submit", files=[bad]).status_code == 400
+    assert client.get("/api/resources/unknown1/reports/secret.txt").status_code == 400
 
 def test_agreement_with_format_errors_is_refused(client):
     # Bug #92: the web gave an agreement for a file with format errors.
@@ -91,11 +107,3 @@ def test_agreement_with_format_errors_is_refused(client):
     assert response.status_code == 400
     assert "annotator_04_errors.tsv has" in response.json()["detail"]
     assert client.get("/api/dashboard/stats").json()["agreement_checks"] == 0
-
-
-def test_errors(client):
-    assert client.post("/api/resources/unknown1/validate").status_code == 404
-    assert client.post("/api/resources/unknown1/package").status_code == 400
-    bad = ("file", ("notes.txt", b"hello", "text/plain"))
-    assert client.post("/api/resources/submit", files=[bad]).status_code == 400
-    assert client.get("/api/resources/unknown1/reports/secret.txt").status_code == 400

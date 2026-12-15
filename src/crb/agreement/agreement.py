@@ -92,7 +92,7 @@ def agree(path_a: str, path_b: str) -> float:
             (raised by ``match_tokens``) or contain no tokens
             (raised by ``percentage``).
     """
-    # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
+        # quoting=QUOTE_NONE: a " token is ordinary text, like in Schema S1 (read_tsv), #94.
     df_a = pd.read_csv(path_a, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
     df_b = pd.read_csv(path_b, sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
     # The real files call the label column "tag" (see Schema S2); match_tokens uses "label".

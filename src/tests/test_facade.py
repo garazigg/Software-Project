@@ -11,8 +11,7 @@ DATA = Path(__file__).parent / "data"
 VALID = str(DATA / "valid.tsv")
 VALID_B = str(DATA / "valid_b.tsv")  # same tokens as valid.tsv, one tag changed
 ERRORS = str(DATA / "annotator_04_errors.tsv")
-QUOTES = str(DATA / "quotes.tsv")  # 5 tokens, two of them are "
-
+QUOTES = str(DATA / "quotes.tsv")  # 5 tokens, two of them are "quoted"
 
 @pytest.fixture
 def facade(tmp_path, monkeypatch):
@@ -81,6 +80,7 @@ def test_facade_uses_the_module_it_is_given(facade):
     valid, issues = facade.validate(VALID)
     assert valid is False
     assert issues[0].type == "fake"
+
 
 def test_compare_reads_quote_tokens_as_text(facade):
     # Bug #94: a " token started a quoted cell, so tokens 4 and 5 disappeared.
