@@ -12,11 +12,22 @@ The corpus files are given in pairs: two annotations of the same text
 For every file the script runs the full crb workflow (Orchestrator().run:
 submit -> check -> agreement -> package) and prints:
 
-1. the baseline numbers (given by Garazi);
+1. the baseline: what you get without crb, on the same files (see below);
 2. a table: file, number of issues for each Schema check (S1-S5), agreement %;
 3. a summary that separates linguistic failures (wrong labels, annotator
    disagreement) from engineering failures (file not readable, wrong columns,
    crashes).
+
+The baseline answers "how much does crb add?":
+
+- Check baseline: the simple check people do without crb, "does the file
+  open as a table?" (pandas.read_csv). It finds a problem only when the
+  file cannot be read at all, so it misses wrong labels, empty cells,
+  duplicates and wrong token order. Compare its count with crb's issues.
+- Agreement baseline: chance agreement, the agreement two annotators would
+  reach by luck if each one picked labels at random with the same label
+  frequencies they really used (sum over labels of p_A(label) * p_B(label)).
+  The real agreement must be clearly above it to mean anything.
 
 Everything is written to a temporary folder, never to the repository, and the
 input files are never modified.
@@ -24,11 +35,14 @@ input files are never modified.
 
 from __future__ import annotations
 
+import csv
 import os
 import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
+
+import pandas as pd
 
 from crb.main.orchestrator import CRBError, Orchestrator
 
@@ -41,11 +55,8 @@ SAMPLE_RUNS = [
     (SAMPLE_DIR / "annotator_errors.tsv", None),
 ]
 
-# Baseline numbers. [TO FILL IN: Garazi is preparing them.]
-BASELINE = {
-    "description": "[TO FILL IN]",
-    "numbers": {},  # e.g. {"agreement %": 0.0, "issues found": 0}
-}
+# Baseline (by Garazi, #79): computed on the same files by naive_check() and
+# chance_agreement() below, so the numbers are regenerated with the rest.
 
 # Each Issue has a type (e.g. "missing_value"), but not the check that found it.
 # This table gives the check (S1-S5) for each type, as written in checks_S1.py ... checks_S5.py.
@@ -78,6 +89,38 @@ def count_by_check(issues: list) -> Counter:
     return Counter(CHECK_OF_TYPE.get(issue.type, "other") for issue in issues)
 
 
+def read_table(path: Path) -> pd.DataFrame:
+    """Read a TSV the simple way, as anyone would without crb."""
+    # QUOTE_NONE: a " token is ordinary text, as in crb (#94).
+    return pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False,
+                       quoting=csv.QUOTE_NONE)
+
+
+def naive_check(path: Path) -> int:
+    """Check baseline: 1 problem if the file does not open as a table, else 0."""
+    try:
+        read_table(path)
+    except Exception:  # noqa: BLE001 - any error means "cannot be read"
+        return 1
+    return 0
+
+
+def chance_agreement(path_a: Path, path_b: Path) -> float:
+    """Agreement baseline: % of tokens two random annotators would share by luck.
+
+    Each annotator picks labels at random with the frequencies they used in
+    their file, so the chance that both pick the same label is
+    sum over labels of p_A(label) * p_B(label).
+    """
+    labels = []
+    for path in (path_a, path_b):
+        table = read_table(path)
+        column = "tag" if "tag" in table.columns else "label"
+        labels.append(table[column].value_counts(normalize=True))
+    shared = labels[0].index.intersection(labels[1].index)
+    return round(float((labels[0][shared] * labels[1][shared]).sum()) * 100, 1)
+
+
 def evaluate_run(path_a: Path, path_b: Path | None) -> list[dict]:
     """Run crb on one file or on a pair of files and return one table row per file."""
     # crb opens every file before it starts, so if one file of a pair cannot be
@@ -88,34 +131,50 @@ def evaluate_run(path_a: Path, path_b: Path | None) -> list[dict]:
     except CRBError as error:
         # The file cannot be opened: crb stops before checking. Engineering failure.
         return [{"file": run_name, "counts": Counter(), "agreement": None,
-                 "tokens": None, "error": str(error)}]
+                 "tokens": None, "naive": None, "chance": None, "error": str(error)}]
     except Exception as error:  # noqa: BLE001 - any other error is a crash
         return [{"file": run_name, "counts": Counter(), "agreement": None,
-                 "tokens": None, "error": f"crash: {type(error).__name__}: {error}"}]
+                 "tokens": None, "naive": None, "chance": None,
+                 "error": f"crash: {type(error).__name__}: {error}"}]
 
-    names = [path_a.name] + ([path_b.name] if path_b else [])
+    paths = [path_a] + ([path_b] if path_b else [])
     agreement = result.agreement  # None if one file has issues, or with one file
+    # The chance agreement is only compared when crb computed a real agreement.
+    chance = chance_agreement(path_a, path_b) if agreement else None
     rows = []
-    for position, (name, file_run) in enumerate(zip(names, result.files)):
+    for position, (path, file_run) in enumerate(zip(paths, result.files)):
         rows.append({
-            "file": name,
+            "file": path.name,
             "counts": count_by_check(file_run.check.issues),
             # The agreement is one number for the pair; it is shown on both rows.
             "agreement": agreement.agreement if agreement else None,
             "tokens": agreement.tokens if agreement else None,
             # Disagreements are given on the first row only, so they are counted once.
             "disagreements": len(agreement.disagreements) if agreement and position == 0 else None,
+            "naive": naive_check(path),
+            "chance": chance,
             "error": None,
         })
     return rows
 
 
-def print_baseline() -> None:
-    """Print the baseline numbers."""
-    print("BASELINE")
-    print(f"  {BASELINE['description']}")
-    for name, value in BASELINE["numbers"].items():
-        print(f"  {name}: {value}")
+def print_baseline(rows: list[dict]) -> None:
+    """Print the baseline next to crb, file by file."""
+    header = (f"{'file':<32}{'naive check':>13}{'crb issues':>12}"
+              f"{'chance agr. %':>15}{'crb agr. %':>12}")
+    print("BASELINE (without crb) vs crb")
+    print("  naive check  = problems found by only opening the file as a table")
+    print("  chance agr.  = agreement two random annotators would reach by luck")
+    print(header)
+    print("-" * len(header))
+    for row in rows:
+        if row["error"]:
+            print(f"{row['file']:<32}  ERROR: {row['error']}")
+            continue
+        chance = "-" if row["chance"] is None else f"{row['chance']:.1f}"
+        agreement = "-" if row["agreement"] is None else f"{row['agreement']:.1f}"
+        print(f"{row['file']:<32}{row['naive']:>13}{sum(row['counts'].values()):>12}"
+              f"{chance:>15}{agreement:>12}")
     print()
 
 
@@ -175,7 +234,7 @@ def main(arguments: list[str]) -> int:
         finally:
             os.chdir(start)
 
-    print_baseline()
+    print_baseline(rows)
     print_table(rows)
     print_summary(rows)
     return 0
