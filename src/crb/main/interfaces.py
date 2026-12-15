@@ -1,18 +1,5 @@
-"""Interfaces between the layers (the small circles on the architecture drawing).
 
-Every arrow between two boxes goes through one of these interfaces, so each side only
-knows *what* the other side offers, not *how* it is done:
-
-    cli.py  --(RunnerInterface)-->  Orchestrator ("Run")  -->  Facade
-    Facade  --(FileStore)-->         crb.fs
-    Facade  --(SchemaValidator)-->   crb.schema
-    Facade  --(AgreementScorer)-->   crb.agreement
-    Facade  --(...)-->               future modules (log #20, kappa #26, ...)
-
-They are ``typing.Protocol`` classes: a class does not need to inherit from them, it only
-needs to have the same methods. This makes it easy to give the Facade or the Orchestrator
-a fake module in the tests, or to plug in a new module (or a Web front end) later.
-"""
+"""Interfaces between the layers (the small circles on the architecture drawing)."""
 
 from __future__ import annotations
 
@@ -20,6 +7,7 @@ from dataclasses import dataclass, field
 from typing import Protocol
 
 from crb.schema.issue import Issue
+
 
 # --- Results passed between the layers -------------------------------------------------
 
@@ -57,8 +45,7 @@ class FileRun:
 
 @dataclass(frozen=True)
 class RunResult:
-    """Result of the full workflow: submit -> check -> package for each file,
-    plus the agreement when two files (annotator A and B) were given."""
+    """Result of the full workflow."""
 
     files: list[FileRun]
     agreement: AgreementResult | None = None
@@ -76,16 +63,20 @@ class FileStore(Protocol):
 
     def get_path(self, resource_id: str) -> str: ...
 
+    def get_metadata(self, resource_id: str) -> dict: ...
+
     def write_report(self, data: dict, resource_id: str, name: str = "report") -> str: ...
 
     def bundle(self, resource_id: str) -> str: ...
 
-   class ActionLogger(Protocol):
+
+class ActionLogger(Protocol):
     """What the Facade needs from the logging module."""
 
     def log_action(
         self, resource_id: str, action: str, detail: str = ""
     ) -> str: ...
+
 
 class SchemaValidator(Protocol):
     """What the Facade needs from the Schema module."""
@@ -94,11 +85,7 @@ class SchemaValidator(Protocol):
 
 
 class AgreementScorer(Protocol):
-    """What the Facade needs from the Agreement module.
-
-    ``compare`` returns the matched tokens as a list of dicts with the keys
-    ``sentence_id``, ``token_index``, ``label_a`` and ``label_b``, and the percentage.
-    """
+    """What the Facade needs from the Agreement module."""
 
     def compare(self, path_a: str, path_b: str) -> tuple[list[dict], float]: ...
 
@@ -107,7 +94,7 @@ class AgreementScorer(Protocol):
 
 
 class RunnerInterface(Protocol):
-    """What a user interface (cli.py today, a Web page later) can ask the Runner."""
+    """What a user interface (CLI today, Web later) can ask the Runner."""
 
     def submit(self, path: str) -> str: ...
 
