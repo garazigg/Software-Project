@@ -19,7 +19,7 @@ This file says which AI assistants we used, for what, the rules we followed, and
 | Member | Role | What the AI helped with |
 |---|---|---|
 | Ali Faraz | Product Owner | [TO CHECK] |
-| Ángela Garrido Linares | Scrum Master | [TO CHECK] (sprint plans, reports and retrospectives were drafted with Claude from our documents and completed by the team) |
+| Ángela Garrido Linares | Scrum Master | Sprint plans, sprint reports and retrospectives (drafted with Claude from our documents and completed by the team); texts of the GitHub issues; risk register. The task sheet (one row per task with owner, file, hours and a ready AI prompt) was built with Claude, but it is our own way of managing the project so that everyone could work in parallel. I also used Claude as a log: after each message it told me what had changed on GitHub and kept a document of the tasks I completed, to follow the flow of the sprint. Step-by-step guidance for the manual tests of the web (T2). For the speaker script, I decided the structure of the presentation and did not accept the AI's own versions |
 | Olga Makarova | Developer | [TO CHECK] |
 | Marta Salvatierra | Developer | Sprint 2: drafts of the Schema checks S3 and S5. Sprint 3: integration test (M4), manual test checklist and step-by-step help to run the tests on the university PC (T1), `data/README.md`, `.gitignore`, `.env.example` (D1), `CONTRIBUTING.md`, `LICENSE` and README fixes (D3), this file (D2), README quick start (Q1) |
 | Garazi Garrido | Developer | [TO CHECK] (Sprint 3 fixes of the orchestrator and the web, R1; demo script; evaluation baseline) |
@@ -44,8 +44,12 @@ This file says which AI assistants we used, for what, the rules we followed, and
 | 3 | To install on the university PC (Python 3.10, the project asks for 3.12), the AI proposed `pip install --ignore-requires-python -e ".[dev]"`. The command line worked, but **the web part and its tests broke**: the flag made pip install versions of FastAPI, Starlette and python-multipart that need Python 3.11+. | Running the whole test suite (`pytest`), not only `crb --help` | Install the dependencies first without the flag (pip then picks versions for 3.10), and only `crb` itself with `--ignore-requires-python --no-deps`; written in the README quick start |
 | 4 | In the manual tests the AI wrote commands with **placeholders** (`CODIGO1`, `A`, `B`) instead of the real resource ids, and they were copied literally. | The commands answered "Unknown resource id 'A'" | We asked for commands with the real ids; the mistake became a useful test case (C20, unknown id) |
 | 5 | Our task description suggested an optional `CRB_WORKSPACE` setting in `.env.example`, but **`crb` reads no environment variables** (the `workspace` folder is fixed in the code). | Searching the code before writing the file | `.env.example` only explains that `crb` needs no variables |
-| 6 | [TO CHECK: one example from each member] | | |
-
+| 6 | **Ángela:** Claude changed the team's task spreadsheet when I had not asked it to | I saw rows that I had not changed | I asked it to restore the previous version; since then, the AI only changes the files we ask for |
+| 7 | **Ángela:** Claude wrote "pull request" in the plan and in issue texts, although we had decided not to use them | Reviewing every text before uploading it | Replaced with commit references; the rule is now in `CONTRIBUTING.md` (D3) |
+| 8 | **Ángela:** Claude told me several times on 15 December that there were "no changes on GitHub", although teammates had uploaded commits (it was filtering by the wrong dates) | The new commits were visible in the repository | I checked the commit list myself; we do not take an AI's summary of the repository as the truth |
+| 9 | **Ángela:** in my log of completed tasks, Claude wrote that the slides and script (P4) were finished, when the team was still filling in the script | I read the log and knew the task was still open | Corrected the log; the task stays open until every part is done |
+| 10 | **Ángela:** Claude proposed its own structures for the final presentation (one slide per topic), which did not fit how we wanted to present | Comparing them with the teacher's list and with our idea | I decided the structure myself: I open with how we organised the project, each member explains one part, I close with the difficulties |
+| 11 | [TO CHECK: one example from Ali, Olga and Garazi] | | |
 ## 5. What we learned
 
 - AI drafts are fast, but they must be checked against the code, the data and the commands; the tests caught most problems.
