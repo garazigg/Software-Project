@@ -5,6 +5,7 @@ import shutil
 import json
 import uuid
 import stat
+import hashlib
 from datetime import datetime
 
 
@@ -37,11 +38,27 @@ def can_open(path: str) -> bool:
         return False
 
 
+def checksum(path: str) -> str:
+    """
+    Calculate the SHA-256 checksum of a file.
+
+    Reads the file in blocks to avoid loading large files into memory.
+    """
+    sha256_hash = hashlib.sha256()
+
+    with open(path, "rb") as file:
+        for block in iter(lambda: file.read(65536), b""):
+            sha256_hash.update(block)
+
+    return sha256_hash.hexdigest()
+
+
 def store(path: str) -> str:
     """
     Store a read-only copy of a file and its metadata.
 
     The original file is never modified.
+    Its SHA-256 checksum is recorded at submission.
 
     Args:
         path: Path to the source file.
@@ -58,6 +75,9 @@ def store(path: str) -> str:
 
     stored_file = resource_folder / file_path.name
 
+    # Calculate checksum of the original file at submission.
+    file_checksum = checksum(str(file_path))
+
     shutil.copy2(file_path, stored_file)
 
     # Make the stored copy read-only.
@@ -66,7 +86,8 @@ def store(path: str) -> str:
     metadata = {
         "name": file_path.name,
         "size": stored_file.stat().st_size,
-        "date": datetime.now().isoformat()
+        "date": datetime.now().isoformat(),
+        "sha256": file_checksum
     }
 
     metadata_path = resource_folder / "metadata.json"
