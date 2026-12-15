@@ -11,6 +11,7 @@ for CLARIAH-EUS (played by a Latxa-based agent)
 > files. ([Product vision](docs/product/product-vision.pdf))
 
 **Quick links:** [Team charter](docs/team/2.team-charter.pdf) ·
+[Requirements traceability and client acceptance](docs/backlog/product-backlog.md#traceability-and-client-acceptance)
 [Product vision](docs/product/product-vision.pdf) ·
 [Product backlog](docs/backlog/product-backlog.md) ·
 [Risk register](docs/risks/risks.md) ·
