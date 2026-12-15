@@ -19,11 +19,11 @@ This work is in `main` and is **not** a task of this plan. Garazi fills in her r
 
 | Done | Story | Who | Files | Evidence | Real (h) |
 | --- | --- | --- | --- | --- | --- |
-| Orchestrator (Runner), Facade and interfaces | US-07, US-08 | Garazi | `src/crb/main/orchestrator.py`, `facade.py`, `interfaces.py` | PR #58; `test_orchestrator.py`, `test_facade.py` | |
-| Command line: `crb run FILE [FILE_B]`, `crb submit / check / agree / package`; exit codes 0 / 1 / 2 | US-07 | Garazi | `src/crb/main/cli.py` | PR #58; `test_cli.py` | |
-| Web interface (FastAPI + web page) on the same Runner | US-12 | Garazi | `src/crb/api/` | PR #59; `test_api.py` | |
-| README: install, command line, web interface, TSV with 9 columns and 7 labels; README of `main` | Task | Garazi | `README.md`, `src/crb/main/README.md` | PR #61 | |
-| Usage guide for the command line and the web (with Windows commands) | Task | Garazi | `docs/usage.md` | commit of 9 December | |
+| Orchestrator (Runner), Facade and interfaces | US-07, US-08 | Garazi | `src/crb/main/orchestrator.py`, `facade.py`, `interfaces.py` | PR #58; `test_orchestrator.py`, `test_facade.py` | 2 |
+| Command line: `crb run FILE [FILE_B]`, `crb submit / check / agree / package`; exit codes 0 / 1 / 2 | US-07 | Garazi | `src/crb/main/cli.py` | PR #58; `test_cli.py` | 2 |
+| Web interface (FastAPI + web page) on the same Runner | US-12 | Garazi | `src/crb/api/` | PR #59; `test_api.py` | 1 |
+| README: install, command line, web interface, TSV with 9 columns and 7 labels; README of `main` | Task | Garazi | `README.md`, `src/crb/main/README.md` | PR #61 | 0.5 |
+| Usage guide for the command line and the web (with Windows commands) | Task | Garazi | `docs/usage.md` | commit of 9 December | 0.5 |
 
 With the sample files (`scripts/sample/annotator_a.tsv` + `annotator_b.tsv`), `crb run` gives **80%** agreement and puts `agreement.json` in the ZIP of file A.
 
@@ -104,7 +104,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | B2 | Milestones: "Sprint 3" renamed "Future work" (US-11 only; US-12 to "Sprint 2" and closed), "Initial sprint" and "Sprint 1" closed, due date 16 December for "Sprint 2"; references updated | Task | Ali | GitHub milestones, `docs/board/board.md`, `docs/backlog/product-backlog.md` | 1 | | |
 | T1 | Manual tests of the command line (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Marta | `docs/testing/manual-tests.md`, GitHub issues | 2 | | |
 | T2 | Manual tests of the web interface (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Ángela | `docs/testing/manual-tests.md`, GitHub issues | 2 | | |
-| R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | | |
+| R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | 2 | -2 |
 | G1 | Demo script (command line and web page) and fallback video | Task | Garazi | `docs/sprints/demo-script.md` | 2 | | |
 | P1 | Sprint 3 plan (already drafted) and hours tracking | Process | Ángela | `docs/sprints/sprint-3-plan.md` | 2 | | |
 | P2 | One issue per task (documents, tests and rehearsals included) and a `bug` label for T1/T2; board and backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 2 | 3 | +1 |
