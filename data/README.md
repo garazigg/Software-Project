@@ -18,7 +18,7 @@ These files are synthetic: the sentences and labels were written by the team for
 
 | Data | What it is | Source | Licence | Used for |
 |---|---|---|---|---|
-| Real annotator files of our corpus | TSV files with the 9 columns (`document_id, sentence_id, token_index, token_id, form, tag, annotation_target, start, end`) and the 7 tags (`NOUN, PROPN, VERB, ADJ, ADV, OTHER, PUNCT`), annotated by two annotators | Given by the teacher of the course | [TO CHECK with the teacher] | Testing the modules on real files and the evaluation report (`scripts/evaluate.py`) |
+| Real annotator files of our corpus | TSV files with the 9 columns (`document_id, sentence_id, token_index, token_id, form, tag, annotation_target, start, end`) and the 7 tags (`NOUN, PROPN, VERB, ADJ, ADV, OTHER, PUNCT`), annotated by two annotators | Given by the teacher of the course | Not stated by the teacher. We use the files only for this course and do not redistribute them (they are not in the repository). | Testing the modules on real files and the evaluation report (`scripts/evaluate.py`) |
 
 To use them, copy the files into `data/` on your own computer and run, for example:
 
