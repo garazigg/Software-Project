@@ -20,7 +20,7 @@ This file says which AI assistants we used, for what, the rules we followed, and
 |---|---|---|
 | Ali Faraz | Product Owner | [TO CHECK] |
 | Ángela Garrido Linares | Scrum Master | Sprint plans, sprint reports and retrospectives (drafted with Claude from our documents and completed by the team); texts of the GitHub issues; risk register. The task sheet (one row per task with owner, file, hours and a ready AI prompt) was built with Claude, but it is our own way of managing the project so that everyone could work in parallel. I also used Claude as a log: after each message it told me what had changed on GitHub and kept a document of the tasks I completed, to follow the flow of the sprint. Step-by-step guidance for the manual tests of the web (T2). For the speaker script, I decided the structure of the presentation and did not accept the AI's own versions |
-| Olga Makarova | Developer | [TO CHECK] |
+| Olga Makarova | Developer | Code, tests, UML diagrams and reports (CI with the coverage gate, technical report, evaluation report, module READMEs). Always the same workflow: first Claude explained the task and I asked questions until everything was clear; then it wrote the code, test, diagram or report; I reviewed every part and challenged it with more questions, usually over several rounds; and I ran everything myself before uploading |
 | Marta Salvatierra | Developer | Sprint 2: drafts of the Schema checks S3 and S5. Sprint 3: integration test (M4), manual test checklist and step-by-step help to run the tests on the university PC (T1), `data/README.md`, `.gitignore`, `.env.example` (D1), `CONTRIBUTING.md`, `LICENSE` and README fixes (D3), this file (D2), README quick start (Q1) |
 | Garazi Garrido | Developer | [TO CHECK] (Sprint 3 fixes of the orchestrator and the web, R1; demo script; evaluation baseline) |
 
@@ -49,7 +49,9 @@ This file says which AI assistants we used, for what, the rules we followed, and
 | 8 | **Ángela:** Claude told me several times on 15 December that there were "no changes on GitHub", although teammates had uploaded commits (it was filtering by the wrong dates) | The new commits were visible in the repository | I checked the commit list myself; we do not take an AI's summary of the repository as the truth |
 | 9 | **Ángela:** in my log of completed tasks, Claude wrote that the slides and script (P4) were finished, when the team was still filling in the script | I read the log and knew the task was still open | Corrected the log; the task stays open until every part is done |
 | 10 | **Ángela:** Claude proposed its own structures for the final presentation (one slide per topic), which did not fit how we wanted to present | Comparing them with the teacher's list and with our idea | I decided the structure myself: I open with how we organised the project, each member explains one part, I close with the difficulties |
-| 11 | [TO CHECK: one example from Ali, Olga and Garazi] | | |
+| 11 | **Olga:** when I set up the 90% coverage gate (C1), Claude's first instructions were incomplete | I asked: "don't we also need to change the workflow and `pyproject.toml`?" | Added the coverage tool (`pytest-cov`) to the dependencies and the threshold to the workflow; the CI now fails under 90% |
+| 12 | **Olga:** in the technical report (D5), Claude wrote a reason for one of our design changes that sounded logical but was a guess | I knew the real reason for the change | Replaced it with the real reason; we do not let the AI explain our decisions for us |
+| 13 | [TO CHECK: one example from Ali and Garazi] | | |
 ## 5. What we learned
 
 - AI drafts are fast, but they must be checked against the code, the data and the commands; the tests caught most problems.
