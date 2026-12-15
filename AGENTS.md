@@ -21,7 +21,7 @@ This file says which AI assistants we used, for what, the rules we followed, and
 | Ali Faraz | Product Owner | [TO CHECK] |
 | Ángela Garrido Linares | Scrum Master | [TO CHECK] (sprint plans, reports and retrospectives were drafted with Claude from our documents and completed by the team) |
 | Olga Makarova | Developer | [TO CHECK] |
-| Marta Salvatierra | Developer | Sprint 3: integration test (M4), manual test checklist and step-by-step help to run the tests on the university PC (T1), `data/README.md`, `.gitignore`, `.env.example` (D1), `CONTRIBUTING.md`, `LICENSE` and README fixes (D3), this file (D2), README quick start (Q1) |
+| Marta Salvatierra | Developer | Sprint 2: drafts of the Schema checks S3 and S5. Sprint 3: integration test (M4), manual test checklist and step-by-step help to run the tests on the university PC (T1), `data/README.md`, `.gitignore`, `.env.example` (D1), `CONTRIBUTING.md`, `LICENSE` and README fixes (D3), this file (D2), README quick start (Q1) |
 | Garazi Garrido | Developer | [TO CHECK] (Sprint 3 fixes of the orchestrator and the web, R1; demo script; evaluation baseline) |
 
 ## 3. Our rules
@@ -39,8 +39,8 @@ This file says which AI assistants we used, for what, the rules we followed, and
 
 | # | What went wrong | How we found it | What we did |
 |---|---|---|---|
-| 1 | S5 checked the **17 Universal Dependencies UPOS tags** instead of the **7 tags** of our corpus (`NOUN, PROPN, VERB, ADJ, ADV, OTHER, PUNCT`), so every `OTHER` was a false error. [TO CHECK: confirm the 17 tags came from an AI draft] | Running the checks on the real corpus files | Fixed by Olga (#51); the 7 tags are now in the Schema README and tested |
-| 2 | S3 and S5 gave **wrong row numbers after blank lines**. [TO CHECK: confirm this was in AI-drafted code] | Comparing the reported rows with the file by hand | Fixed by Marta (#53) |
+| 1 | S5 (drafted by Marta with an AI assistant) checked the **17 Universal Dependencies UPOS tags** instead of the **7 tags** of our corpus (`NOUN, PROPN, VERB, ADJ, ADV, OTHER, PUNCT`), so every `OTHER` was a false error. The AI followed the Sprint 2 plan, which also said 17 UD tags, and did not notice that the real files use 7. | Olga, **without AI**, while reading S3 and S5 to explain the module set-up: she knew the real file format from her S1 work | Fixed by Olga (#51); the 7 tags are now in the Schema README and tested |
+| 2 | S3 and S5 (drafted by Marta with an AI assistant) gave **wrong row numbers after blank lines**: the AI computed the row as position + 2, which is only right until the first blank line between sentences. | Olga, **without AI**, in the same reading: she knew from S1 that the real files have blank lines between sentences | Fixed by Marta (#53) |
 | 3 | To install on the university PC (Python 3.10, the project asks for 3.12), the AI proposed `pip install --ignore-requires-python -e ".[dev]"`. The command line worked, but **the web part and its tests broke**: the flag made pip install versions of FastAPI, Starlette and python-multipart that need Python 3.11+. | Running the whole test suite (`pytest`), not only `crb --help` | Install the dependencies first without the flag (pip then picks versions for 3.10), and only `crb` itself with `--ignore-requires-python --no-deps`; written in the README quick start |
 | 4 | In the manual tests the AI wrote commands with **placeholders** (`CODIGO1`, `A`, `B`) instead of the real resource ids, and they were copied literally. | The commands answered "Unknown resource id 'A'" | We asked for commands with the real ids; the mistake became a useful test case (C20, unknown id) |
 | 5 | Our task description suggested an optional `CRB_WORKSPACE` setting in `.env.example`, but **`crb` reads no environment variables** (the `workspace` folder is fixed in the code). | Searching the code before writing the file | `.env.example` only explains that `crb` needs no variables |
@@ -49,5 +49,6 @@ This file says which AI assistants we used, for what, the rules we followed, and
 ## 5. What we learned
 
 - AI drafts are fast, but they must be checked against the code, the data and the commands; the tests caught most problems.
+- Some errors were only found by a person who knew the real data (cases 1 and 2): the AI did not see them, and Olga found them by reading the code. Reviewing each other's code is as important as the tests.
 - Asking the AI to explain the code line by line helped us defend it ourselves.
 - Being open about AI use (lines in documents, `(AI-assisted)` in commits) made it easy to see what needed a careful review.
