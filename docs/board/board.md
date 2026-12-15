@@ -1,7 +1,7 @@
 # How we use the project board · Team 2
 
 Project P4 · CLARIAH Resource Builder · Software Project · Master HAP/LAP · EHU · 2026-27
-Written by: Garazi Garrido · Reviewed by: Ángela Garrido (SM) · Last update: 19 November 2026
+Written by: Garazi Garrido · Reviewed by: Ángela Garrido (SM) · Last update: 15 December 2026
 
 > AI use: drafted with the help of an AI assistant (Claude) and reviewed by the team.
 
@@ -34,17 +34,17 @@ starts. The other columns have no limit.
 
 ## 3. Sprints and epics
 
-Each sprint is a GitHub **milestone** (*Issues → Milestones*), and each sprint delivers one epic:
+Each sprint is a GitHub **milestone** (*Issues → Milestones*). The milestones organise the team's work by sprint and future priorities.
 
 | Milestone | Epic | Issues |
 |---|---|---|
 | Sprint 1 | E1 · One file end to end (CLI) | US-01 to US-07 (#16–#22), T-01 (#28), T-02 (#29) |
-| Sprint 2 | E2 · Agreement between two annotation files | US-08 to US-10 (#23–#25) |
-| Sprint 3 | E3 · Better agreement measures and web interface | US-11, US-12 (#26–#27) |
+| Sprint 2 | E2 · Agreement between two annotation files, including completed US-12 from E3 | US-08 to US-10 (#23–#25), US-12 (#27) |
+| Future work | E3 · Better agreement measures | US-11 (#26) |
 
-At sprint planning, the Scrum Master moves the issues of the sprint's milestone from **Backlog**
-to **Ready**. A story that is not finished at the end of a sprint stays open, moves to the next
-milestone and goes back to **Ready**.
+US-12 (Web interface) was completed and moved from Sprint 3 to Sprint 2. US-11 (Chance-corrected agreement) remains open in the Future work milestone.
+
+At sprint planning, the Scrum Master moves the issues of the sprint's milestone from **Backlog** to **Ready**. A story that is not finished at the end of a sprint stays open, moves to the next milestone and goes back to **Ready**.
 
 ## 4. Fields and views
 
@@ -137,3 +137,4 @@ to a story or a risk, write `Part of #<n>` in its description.
 | 16 November 2026 | Board guide created | Garazi Garrido |
 | 19 November 2026 | Updated for the Meeting 5 backlog: issues #16 to #29, sprints as milestones (one epic each), priority and epic labels, story tasks as checklists with sign-up, task titles `T-xx` | Garazi Garrido |
 | 19 November 2026 | Updated to the real board (*Team planning* template): five columns (Backlog, Ready, In progress, In review, Done), column limits, *Estimate* and *Priority* fields, views; all backlog issues are on the board | Garazi Garrido |
+| 15 December 2026 | Updated milestones: Sprint 3 renamed to Future work; US-12 moved to Sprint 2 as completed; US-11 remains in Future work | Ali |
