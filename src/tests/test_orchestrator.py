@@ -118,3 +118,65 @@ def test_run_two_files_with_different_tokens_still_packages_both(runner):
         runner.run(VALID, QUOTES)
     zips = list(Path("workspace").glob("*.zip"))
     assert len(zips) == 2
+
+
+def test_submit_logs_filename_and_sha256(runner):
+    resource_id = runner.submit(VALID)
+
+    log_path = Path("workspace", resource_id, "log.jsonl")
+    entries = [json.loads(line) for line in log_path.read_text().splitlines()]
+
+    assert len(entries) == 1
+    assert entries[0]["action"] == "submit"
+    assert "valid.tsv" in entries[0]["detail"]
+    assert "sha256=" in entries[0]["detail"]
+
+
+def test_check_logs_report(runner):
+    resource_id = runner.submit(VALID)
+    runner.check(resource_id)
+
+    entries = [
+        json.loads(line)
+        for line in Path("workspace", resource_id, "log.jsonl").read_text().splitlines()
+    ]
+
+    check_entry = next(entry for entry in entries if entry["action"] == "check")
+    assert "report.json" in check_entry["detail"]
+
+
+def test_agree_logs_agreement_report(runner):
+    id_a = runner.submit(VALID)
+    id_b = runner.submit(VALID_B)
+
+    runner.agree(id_a, id_b)
+
+    entries = [
+        json.loads(line)
+        for line in Path("workspace", id_a, "log.jsonl").read_text().splitlines()
+    ]
+
+    agree_entry = next(entry for entry in entries if entry["action"] == "agree")
+    assert "agreement.json" in agree_entry["detail"]
+    assert id_b in agree_entry["detail"]
+
+def test_package_logs_action_and_includes_log_in_zip(runner):
+    resource_id = runner.submit(VALID)
+    runner.check(resource_id)
+
+    zip_path = runner.package(resource_id)
+
+    log_path = Path("workspace", resource_id, "log.jsonl")
+    entries = [json.loads(line) for line in log_path.read_text().splitlines()]
+
+    assert entries[-1]["action"] == "package"
+
+    with zipfile.ZipFile(zip_path) as archive:
+        assert "log.jsonl" in archive.namelist()
+
+        archived_entries = [
+            json.loads(line)
+            for line in archive.read("log.jsonl").decode("utf-8").splitlines()
+        ]
+
+    assert archived_entries[-1]["action"] == "package"
