@@ -1,4 +1,3 @@
-
 # fs — FS module
 
 Everything that touches files on disk: open, store, write reports, log actions and make the ZIP. **The original file is never modified.** Standard library only (`pathlib`, `os`, `shutil`, `json`, `zipfile`, `hashlib`).
@@ -9,9 +8,9 @@ Everything that touches files on disk: open, store, write reports, log actions a
 
 | File | Functions | Tasks | Tests |
 |---|---|---|---|
-| `store.py` | `can_open`, `checksum`, `store`, `get_path` | F1, F2, F5 | `tests/test_store.py`, `tests/test_store_checksum.py` |
-| `report.py` | `write_report` | F3 | `tests/test_report.py` |
-| `bundle.py` | `bundle` | F4 | `tests/test_bundle.py` |
+| `store.py` | `can_open`, `checksum`, `store`, `get_path` | F1, F2, F5 | `src/tests/test_store.py` |
+| `report.py` | `write_report` | F3 | `src/tests/test_report.py` |
+| `bundle.py` | `bundle` | F4 | `src/tests/test_bundle.py` |
 | `log.py` | `log_action` | F6 | `src/tests/test_log.py` |
 
 ## What to build
@@ -21,7 +20,7 @@ True if the path exists, is a file, ends in `.tsv` and can be read. False otherw
 
 ### F2 · `store(path: str) -> str` and `get_path(resource_id: str) -> str`
 - `WORKSPACE = Path("workspace")`
-- `store`: creates an 8-character ID (`uuid4().hex[:8]`), creates `workspace/<id>/`, copies the file there with `shutil.copy2`, makes the copy read-only (`stat.S_IREAD`) and writes `workspace/<id>/metadata.json` with **name, size in bytes and date (ISO 8601)**. Returns the ID.
+- `store`: creates an 8-character ID (`uuid4().hex[:8]`), creates `workspace/<id>/`, copies the file there with `shutil.copy2`, makes the copy read-only (`stat.S_IREAD`) and writes `workspace/<id>/metadata.json` with **name, size in bytes, date (ISO 8601)** and the SHA-256 checksum (see F5). Returns the ID.
 - `get_path`: returns the path of the stored copy; raises `FileNotFoundError` if the ID does not exist.
 
 ### F5 · `checksum(path: str) -> str`
@@ -61,16 +60,12 @@ workspace/
 
 ## Tests
 
-Use `tmp_path` and `monkeypatch` so tests never write into the real `workspace/`.
+All test files are in `src/tests/`. Use `tmp_path` and `monkeypatch` so tests never write into the real `workspace/`.
 
 - `test_store.py`: tests file opening, storage and retrieval.
-- `test_store_checksum.py`: tests SHA-256 calculation, checksum metadata, original-file preservation and read-only stored copy.
 - `test_report.py`: tests report creation.
 - `test_bundle.py`: tests ZIP creation, file inclusion and compression.
 - `test_log.py`: tests log creation, JSONL entries, appending actions and missing resources.
-- `test_orchestrator.py`: tests logging of submit, check, agree and package actions, including log inclusion in the ZIP.
-```
+- `test_orchestrator.py`: tests logging of submit, check, agree and package actions, including log inclusion in the ZIP. It also checks that the submit log entry contains the SHA-256 checksum.
 
-**Important:** Maine `src/tests/test_log.py` path wahi rakha hai jo tumhari GitHub repository mein hai.
-
-README save aur commit kar do. Uske baad hum Issue #20 ke acceptance criteria ka final verification karenge.
+There is no separate test for `checksum()` yet.
