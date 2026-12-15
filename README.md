@@ -410,7 +410,7 @@ here disagrees with it.
 | **Availability** | About **15 hours per member in sprint 1** (≈ 7 h/week). Exact hours are set in each sprint plan. |
 | **Decisions** | Majority vote of the whole team, giving weight to each member's expertise on the topic (linguistic or technical). On a tie (e.g. if someone abstains), the Scrum Master decides. Product decisions (priority and order of the backlog) are taken by the Product Owner after hearing the team. Every decision is written in the related issue. |
 | **Tasks** | The Scrum Master assigns tasks in consensus with the team (role, skills, availability); the owner is written next to each task in its GitHub issue. Each task logs **estimated** and **real** hours. |
-| **Sprints** | An *Initial sprint* (10–22 November: team, client, vision, backlog, no code), then one epic per sprint. Each sprint is a GitHub milestone (*Initial sprint*, *Sprint 1*, *Sprint 2*, *Sprint 3*); see [how we use the board](docs/board/board.md). |
+| **Sprints** | An *Initial sprint* (10–22 November: team, client, vision, backlog, no code), then one epic per sprint. Each sprint is a GitHub milestone (*Initial sprint*, *Sprint 1*, *Sprint 2*, *Future work*); see [how we use the board](docs/board/board.md). |
 | **AI assistants** | Used to draft, review and explain. Each member reviews what they commit and can explain it. Every document that used AI says so in one line (`AI use: …`) and every commit that used AI ends with `(AI-assisted)`; see [`AGENTS.md`](AGENTS.md). |
 
 ## Team rules
