@@ -9,11 +9,14 @@ Team 2 · Project P4 · Software Project (Language Technologies) · Master HAP/L
 `crb` helps a data steward at CLARIAH-EUS prepare annotated language resources.
 It takes one or two annotated TSV files and:
 
-1. stores a read-only copy of each file (the original is never changed);
+1. stores a read-only copy of each file with its SHA-256 checksum (the
+   original is never changed);
 2. checks the format of each file (Schema checks S1–S5) and writes a JSON report;
 3. for two annotations of the same text, computes the agreement between the
    annotators (percentage of tokens with the same tag);
-4. packages the copy, its metadata and the reports into one ZIP.
+4. packages the copy, its metadata, the reports and the action log into one ZIP.
+
+Every step is recorded in an action log (`log.jsonl`).
 
 The same steps can be run from the command line (`crb`) or from a web page.
 
@@ -27,19 +30,23 @@ the next one, always through an interface (`typing.Protocol` classes in
 `src/crb/main/interfaces.py`):
 
 ```text
-crb CLI (cli.py) ──┐                                    ┌──FileStore──────> crb.fs
-                   ├─RunnerInterface─> Orchestrator ──> Facade ─SchemaValidator─> crb.schema
-Web app (crb.api) ─┘                    ("Runner")      └──AgreementScorer─> crb.agreement
+CLI ─┐
+     ├─ RunnerInterface ─> Orchestrator ─> Facade
+Web ─┘                                       ├─ FileStore ───────> fs (store, report, bundle)
+                                             ├─ ActionLogger ────> fs (log)
+                                             ├─ SchemaValidator ─> schema
+                                             └─ AgreementScorer ─> agreement
 ```
 
 - The CLI and the web app only talk to the Orchestrator (the Runner).
 - The Orchestrator only talks to the Facade.
 - The Facade reaches each module through one small adapter
-  (`FSAdapter`, `SchemaAdapter`, `AgreementAdapter`), so the code of the three
-  modules did not have to change.
-- A new module (for example the action log, or Cohen's kappa) needs only an
-  interface in `interfaces.py`, an adapter in `facade.py` and one step in the
-  Orchestrator.
+  (`FSAdapter`, `LogAdapter`, `SchemaAdapter`, `AgreementAdapter`), so the code
+  of the three modules did not have to change.
+- A new module needs only an interface in `interfaces.py`, an adapter in
+  `facade.py` and one step in the Orchestrator. The action log was added in
+  exactly this way in Sprint 3 (`ActionLogger` + `LogAdapter`); Cohen's kappa
+  could be added in the same way.
 
 ### 2.2 What each part does
 
@@ -47,15 +54,16 @@ Web app (crb.api) ─┘                    ("Runner")      └──AgreementSc
 |---|---|---|
 | CLI | `crb/main/cli.py` | The `crb` command: `submit`, `check`, `agree`, `package`, `run`. Exit codes: 0 OK, 1 the file has format issues, 2 usage or input error. |
 | Web app | `crb/api/` | FastAPI app and web page (`frontend/`) with the same steps; it runs on the steward's computer only (`http://127.0.0.1:8000`). It also reads `./workspace` directly to list resources and download files. |
-| Orchestrator (Runner) | `crb/main/orchestrator.py` | The order of the steps and the rules of the workflow. For example, agreement is only computed when both files pass the checks. |
+| Orchestrator (Runner) | `crb/main/orchestrator.py` | The order of the steps and the rules of the workflow. For example, agreement is only computed when both files pass the checks. After each step (submit, check, agree, package) it writes one entry to the action log. |
 | Facade | `crb/main/facade.py` | The only door to the modules, with one adapter per module. |
-| Interfaces | `crb/main/interfaces.py` | The contracts between the layers and the results they pass (`CheckResult`, `AgreementResult`, `FileRun`, `RunResult`). |
-| FS module | `crb/fs/` | Everything that touches files: `can_open`, `store` (read-only copy + `metadata.json`), `write_report` (JSON), `bundle` (ZIP). The only module that writes to disk. |
+| Interfaces | `crb/main/interfaces.py` | The contracts between the layers (`RunnerInterface`, `FileStore`, `ActionLogger`, `SchemaValidator`, `AgreementScorer`) and the results they pass (`CheckResult`, `AgreementResult`, `FileRun`, `RunResult`). |
+| FS module | `crb/fs/` | Everything that touches files: `can_open`, `checksum` (SHA-256), `store` (read-only copy + `metadata.json` with the checksum), `write_report` (JSON), `log_action` (one JSON line per action in `log.jsonl`), `bundle` (ZIP). The only module that writes to disk. |
 | Schema module | `crb/schema/` | Format checks. `SchemaChecker` (S6) runs S1 (read the TSV, structure, line numbers), S2 (9 columns and their formats), S3 (empty cells), S4 (duplicates and token order) and S5 (the 7 tags). Every problem is an `Issue` (row, column, type, message). |
 | Agreement module | `crb/agreement/` | `match_tokens` matches the tokens of two files by `sentence_id` + `token_index`; `percentage` gives the percentage of tokens with the same tag. |
 
 All results go to `./workspace/<resource_id>/` (read-only TSV copy,
-`metadata.json`, `report.json`, `agreement.json`) and `./workspace/<resource_id>.zip`.
+`metadata.json`, `report.json`, `agreement.json`, `log.jsonl`) and
+`./workspace/<resource_id>.zip`.
 
 ### 2.3 Diagrams
 
@@ -89,9 +97,9 @@ different in version 1.0.0.
 | Command line | CLI for the four steps | CLI with `submit`, `check`, `agree`, `package` and `run` (all steps in one command), and exit codes | `run` does the whole workflow at once; exit codes let other scripts use the result. |
 | Architecture | Not fixed | CLI / web → Orchestrator → Facade → modules, through interfaces | Agreed in class: each layer can change or be tested alone, and new modules can be added without changing the old ones. |
 | Web interface (E3, US-12) | "Could", if Epic 3 is completed | Built (FastAPI, runs on localhost) | Done in Sprint 3 by Garazi, on top of the same core. |
-| SHA-256 checksum (US-02) | Original stored with a SHA-256 checksum | Not in version 1.0.0; the original is protected by a read-only copy | [TO CHECK: planned in Sprint 3 (F5); still not on `main` on 14 December] |
-| Metadata | Name, format, size, checksum, date, submitter | Name, size and date | [TO CHECK: format and submitter not added; checksum depends on US-02] |
-| Action log (US-05) | One log entry per action, log in the ZIP | Not in version 1.0.0 | [TO CHECK: planned in Sprint 3 (F6), first in the cut order of the risk plan] |
+| SHA-256 checksum (US-02) | Original stored with a SHA-256 checksum | Done in Sprint 3 (F5): `checksum()` computes it at submission; it is saved in `metadata.json` and in the `submit` log entry | As specified; built last, in Sprint 3. |
+| Metadata | Name, format, size, checksum, date, submitter | Name, size, date and SHA-256 checksum | Format and submitter were not planned in any sprint. |
+| Action log (US-05) | One log entry per action, log in the ZIP | Done in Sprint 3 (F6): one JSON line per action (submit, check, agree, package) in `log.jsonl`, included in the ZIP | As specified; added through a new interface (`ActionLogger`) without changing the other modules. |
 | Releases and CI | Not in the specification | GitHub Actions: tests on Python 3.12 and 3.13, coverage at least 90 %; release on a version tag (v1.0.0 with the wheel and the source package) | So that every change is tested and the package can be installed from a release. |
 
 ## 4. Architecture decision: ADR-001
@@ -109,22 +117,15 @@ that file names must stay exactly as `SchemaChecker` imports them.
 
 ## 5. Limitations
 
-- **No SHA-256 checksum and no action log** in version 1.0.0 (see section 3).
-  [TO CHECK before the final delivery]
 - **A file with format issues is still packaged.** `crb run` returns exit code 1
   but still makes the ZIP, with the report inside; `crb package` also works on
   a file that failed the checks.
-- **Agreement is only the observed percentage.** It does not correct for
-  agreement by chance (Cohen's kappa) and gives no detail per tag.
+- **Agreement is only the observed percentage.** `crb` does not correct for
+  agreement by chance (Cohen's kappa) and gives no detail per tag. The
+  evaluation script shows the chance agreement next to it (see the evaluation
+  report).
 - **Agreement needs two valid files.** If one file has even one issue, no
   agreement is computed until it is fixed.
-- **The agreement adapter reads the TSV in a different way from S1.**
-  `AgreementAdapter` uses `pandas.read_csv` without `quoting=csv.QUOTE_NONE`,
-  while S1 uses it so that a `"` token is read as a normal character.
-  On the test file `quotes.tsv` (5 tokens, two of them `"`), the adapter
-  reads only 3 rows. So two files that pass all checks can still get a wrong
-  agreement, or be refused, if they contain `"` tokens. [TO CHECK: fixed
-  before the final delivery?]
 - **No size limit** for input files: the code does not check the size of a file.
 - **Local use only.** The web interface runs on localhost, for one user; there
   are no user accounts, and nothing is uploaded to the CLARIAH repository.
