@@ -106,29 +106,28 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | T2 | Manual tests of the web interface (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Ángela | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2.5 | +0.5 |
 | R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | 2 | -2 |
 | G1 | Demo script (command line and web page) and fallback video | Task | Garazi | `docs/sprints/demo-script.md` | 2 | 1|-1 |
-| P1 | Sprint 3 plan (already drafted) and hours tracking | Process | Ángela | `docs/sprints/sprint-3-plan.md` | 2 | | |
+| P1 | Sprint 3 plan (already drafted) and hours tracking | Process | Ángela | `docs/sprints/sprint-3-plan.md` | 2 | 3 | +1 |
 | P2 | One issue per task (documents, tests and rehearsals included) and a `bug` label for T1/T2; board and backlog update | Process | Ángela | GitHub issues, `docs/backlog/` | 2 | 3 | +1 |
 | P3 | Risk register review (start and end of sprint) | Process | Ángela | `docs/risks/risks.md` | 1 | 1 | 0 |
-| P4 | Slides and speaker script (one final version, closed on 15 December) | Process | Ángela | `docs/sprints/` | 2.5 | | |
-| P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | | |
+| P4 | Slides and speaker script (one final version, closed on 15 December) | Process | Ángela | `docs/sprints/` | 2.5 | 3 | +0.5 |
+| P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | 2 | −1 |
 | X1 | Own part of the presentation, rehearsal and peer assessment | Defence | Ali | slides | 2 | 1 | −1 |
-| X2 | Own part of the presentation, rehearsal and peer assessment | Defence | Ángela | slides | 2 | | |
+| X2 | Own part of the presentation, rehearsal and peer assessment | Defence | Ángela | slides | 2 | 2 | 0 |
 | X3 | Own part of the presentation, rehearsal and peer assessment | Defence | Olga | slides | 2 | 2 | 0 |
-| X4 | Own part of the presentation, rehearsal and peer assessment | Defence | Marta | slides | 2 | | |
-| X5 | Own part of the presentation, rehearsal and peer assessment | Defence | Garazi | slides | 2 | | |
+| X4 | Own part of the presentation, rehearsal and peer assessment | Defence | Marta | slides | 2 | 2 | 0 |
+| X5 | Own part of the presentation, rehearsal and peer assessment | Defence | Garazi | slides | 2 | 2 | 0 |
 
 ## Hours per member
 
 Hours of the tasks above. Garazi's real hours of the work already done are added in the "Already done" table; if her total goes over 15 h, the R1 fixes go to the owner of each module.
 
 | Member | Role | Main work | Estimated (h) | Real (h) | Difference (h) |
-| --- | --- | --- | --- | --- | --- |
-| Ali Faraz | Product Owner | SHA-256, log, traceability, client acceptance, milestones, release note | 14 | | |
-| Ángela Garrido | Scrum Master | Plan, issues, manual tests of the web, risks, slides and script, report and retrospectives | 14.5 | | |
-| Olga Makarova | Developer | CI/CD, technical and evaluation reports, UML diagrams, module READMEs | 13 | | |
-| Marta Salvatierra | Developer | Integration test, manual tests of the command line, README quick start, AGENTS.md, data licences, CONTRIBUTING and licence | 14 | | |
-| Garazi Garrido | Developer | Code review and error fixes, demo script (plus the work already done: main module, web, README) | 8 | | |
-| **Total** | | | **63.5** | | |
+| Ali Faraz | Product Owner | SHA-256, log, traceability, client acceptance, milestones, release note | 14 | 13 | −1 |
+| Ángela Garrido | Scrum Master | Plan, issues, manual tests of the web, risks, slides and script, report and retrospectives | 14.5 | 16.5 | +2 |
+| Olga Makarova | Developer | CI/CD, technical and evaluation reports, UML diagrams, module READMEs | 13 | 10.5 | −2.5 |
+| Marta Salvatierra | Developer | Integration test, manual tests of the command line, README quick start, AGENTS.md, data licences, CONTRIBUTING and licence | 14 | 9.5 | −4.5 |
+| Garazi Garrido | Developer | Code review and error fixes, demo script (plus the work already done: main module, web, README) | 8 | 5 (+ 6 already done = 11) | −3 |
+| **Total** | | | **63.5** | **54.5** | **−9 (−14%)** |
 
 ## Order of work
 
