@@ -109,15 +109,13 @@ The following limitations apply to version 1.0.0:
 1. **TSV only:** CSV and JSONL input formats are not supported.
 2. **Percentage agreement only:** Cohen's kappa is not implemented.
 3. **Limited agreement detail:** Per-label agreement statistics are not available.
-4. **No SHA-256 metadata checksum:** The original is stored as a read-only copy, but its SHA-256 checksum is not recorded in `metadata.json`.
-5. **No action log:** User operations are not recorded in a dedicated action log.
-6. **Limited metadata:** The current metadata contains the resource name, size and date. Format and submitter information are not included.
+6. **Limited metadata:** The metadata contains the resource name, size, date and the SHA-256 checksum of the original. Format and submitter information are not included.
 7. **Local use only:** The web interface runs on localhost. There are no user accounts or multi-user permissions, and resources are not automatically uploaded to the CLARIAH repository.
 8. **Web file-size limit:** Web uploads are limited to 10 MB. The CLI has no documented size limit.
 9. **Invalid files can still be packaged:** A file with format issues can still produce a ZIP containing its report. Users must check the validation result before using the resource.
 10. **Agreement requires valid files:** Agreement analysis should be performed only after both files pass validation.
 
-**Additional technical note:** The technical report records a possible agreement-calculation issue when TSV tokens contain double-quote (`"`) characters. Its fix was not confirmed in the available final documentation and testing record. Files containing such tokens should therefore be treated with caution when interpreting agreement results.
+**Fixed in 1.0.0:** tokens that are a double quote (`"`) are read as normal text in the agreement step, as in the Schema checks (#94), so files with `"` tokens get the right agreement.
 
 ## 6. Future Work
 
@@ -170,6 +168,6 @@ CRB is a local resource-management and validation tool. It does not replace huma
 
 CRB 1.0.0 delivers a working end-to-end workflow for submitting, validating, comparing and packaging TSV annotation resources through both CLI and web interfaces.
 
-The release passed all 37 final manual test cases. Advanced agreement measures, checksum metadata, action logging and broader integration features remain outside the scope of this version.
+The release passed all 37 final manual test cases. It records the SHA-256 checksum of every original and logs every action in `log.jsonl`, included in the ZIP. Advanced agreement measures and broader integration features remain outside the scope of this version.
 
 **CRB 1.0.0 provides a functional foundation for annotation resource management, with clearly identified limitations and opportunities for future development.**
