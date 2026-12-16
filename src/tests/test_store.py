@@ -1,11 +1,12 @@
 
 import json
 import stat
+import hashlib
 from pathlib import Path
 
 import pytest
 
-from crb.fs.store import can_open, store, get_path
+from crb.fs.store import can_open, store, get_path, checksum
 
 
 # F1: can_open() tests
@@ -69,6 +70,9 @@ def test_store_creates_copy_and_metadata(tmp_path, monkeypatch):
     assert metadata["name"] == "annotator.tsv"
     assert metadata["size"] == source.stat().st_size
     assert "date" in metadata
+    assert metadata["sha256"] == hashlib.sha256(
+        original_content
+    ).hexdigest()
 
     # Stored copy must be read-only.
     assert not (stored_file.stat().st_mode & stat.S_IWRITE)
@@ -103,3 +107,17 @@ def test_get_path_invalid_resource_id(tmp_path, monkeypatch):
 
     with pytest.raises(FileNotFoundError):
         get_path("invalid1")
+
+
+# F5: checksum() tests
+
+def test_checksum_returns_correct_sha256(tmp_path):
+    file = tmp_path / "sample.tsv"
+    content = "Hello World"
+    file.write_text(content, encoding="utf-8")
+
+    expected_checksum = hashlib.sha256(
+        content.encode("utf-8")
+    ).hexdigest()
+
+    assert checksum(str(file)) == expected_checksum
