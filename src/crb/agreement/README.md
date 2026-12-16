@@ -23,7 +23,7 @@ Percentage of rows where `label_a == label_b`, rounded to 2 decimals (e.g. `85.0
 Empty → `ValueError("No tokens to compare")`.
 
 ### A3 · `agree(path_a, path_b) -> float`
-Reads both files with `pandas.read_csv(sep="\t", dtype=str, keep_default_na=False)`, renames the column `tag` to `label`, then calls `match_tokens` and `percentage`. Returns the percentage.
+Reads both files with `pandas.read_csv(sep="\t", dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)`, renames the column `tag` to `label`, then calls `match_tokens` and `percentage`. Returns the percentage. `QUOTE_NONE` reads a `"` token as a normal character, as in Schema S1 (#94).
 
 In `crb`, the Facade (`AgreementAdapter` in `src/crb/main/facade.py`) does not call `agree`: it reads the files itself, renames `tag` to `label` and calls `match_tokens` and `percentage`, so it also gets the list of tokens where the annotators disagree.
 
