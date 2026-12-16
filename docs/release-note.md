@@ -121,8 +121,6 @@ The following limitations apply to version 1.0.0:
 
 The following features were not included in version 1.0.0 and remain possible future improvements:
 
-- SHA-256 checksum recording in metadata.
-- Action logging and inclusion of the log in ZIP packages.
 - Cohen's kappa for agreement analysis.
 - Per-label agreement statistics.
 - Additional metadata fields, including format and submitter.
