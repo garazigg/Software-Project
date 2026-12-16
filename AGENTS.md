@@ -12,7 +12,6 @@ This file says which AI assistants we used, for what, the rules we followed, and
 | Assistant | Used by | Mainly for |
 |---|---|---|
 | Claude (Anthropic), in the chat and in coding sessions | the whole team | drafts of documents, code and tests; reviews; explanations; step-by-step help with Git and GitHub |
-| [TO CHECK: other assistants, e.g. ChatGPT, Copilot] | [TO CHECK] | [TO CHECK] |
 
 ## 2. What each member used them for
 
