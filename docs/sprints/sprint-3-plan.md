@@ -96,10 +96,10 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | D2 | `AGENTS.md`: how we used AI assistants and what they got wrong | Task | Marta | `AGENTS.md` | 2 | 1 | −1 |
 | D3 | CONTRIBUTING with our workflow (directly to `main`, no pull requests), `LICENSE`, delete the unused pull request template, last old lines of the README (CSV/JSONL, Git workflow) | Task | Marta | `CONTRIBUTING.md`, `LICENSE`, `.github/pull_request_template.md`, `README.md` | 2 | 1 | −1 |
 | D4 | Release note: what v1.0 does and its limitations | Task | Ali | `docs/release-note.md` | 2 | | |
-| D5 | Technical report: final architecture and changes since the initial specification | Task | Olga | `docs/technical-report.md` | 3 | 1 | |
-| D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | 1.5 | -0.5 |
+| D5 | Technical report: final architecture and changes since the initial specification | Task | Olga | `docs/technical-report.md` | 3 | 2 | -1 |
+| D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | 2 | 0 |
 | D7 | Evaluation report: baseline (from Garazi), final numbers, error analysis (linguistic vs engineering); numbers from one command | Task | Olga | `docs/evaluation-report.md`, `scripts/evaluate.py` | 3 | 2 | -1 |
-| D8 | READMEs of schema, agreement and fs up to date (9 columns, 7 labels, checksum, log) | Task | Olga | `src/crb/schema/README.md`, `agreement/README.md`, `fs/README.md` | 1 | 1 | |
+| D8 | READMEs of schema, agreement and fs up to date (9 columns, 7 labels, checksum, log) | Task | Olga | `src/crb/schema/README.md`, `agreement/README.md`, `fs/README.md` | 1 | 1.5 | +0.5 |
 | B1 | Traceability (requirement → story → test) and client acceptance per requirement | Task | Ali | `docs/backlog/product-backlog.md` | 3 | | |
 | B2 | Milestones: "Sprint 3" renamed "Future work" (US-11 only; US-12 to "Sprint 2" and closed), "Initial sprint" and "Sprint 1" closed, due date 16 December for "Sprint 2"; references updated | Task | Ali | GitHub milestones, `docs/board/board.md`, `docs/backlog/product-backlog.md` | 1 | | |
 | T1 | Manual tests of the command line (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Marta | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2 | 0 |
@@ -113,7 +113,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | | |
 | X1 | Own part of the presentation, rehearsal and peer assessment | Defence | Ali | slides | 2 | | |
 | X2 | Own part of the presentation, rehearsal and peer assessment | Defence | Ángela | slides | 2 | | |
-| X3 | Own part of the presentation, rehearsal and peer assessment | Defence | Olga | slides | 2 | | |
+| X3 | Own part of the presentation, rehearsal and peer assessment | Defence | Olga | slides | 2 | 2 | 0 |
 | X4 | Own part of the presentation, rehearsal and peer assessment | Defence | Marta | slides | 2 | | |
 | X5 | Own part of the presentation, rehearsal and peer assessment | Defence | Garazi | slides | 2 | | |
 
