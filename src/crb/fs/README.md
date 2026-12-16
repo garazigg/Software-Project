@@ -62,10 +62,9 @@ workspace/
 
 All test files are in `src/tests/`. Use `tmp_path` and `monkeypatch` so tests never write into the real `workspace/`.
 
-- `test_store.py`: tests file opening, storage and retrieval.
+- `test_store.py`: tests file opening, storage and retrieval, and the SHA-256 checksum.
 - `test_report.py`: tests report creation.
 - `test_bundle.py`: tests ZIP creation, file inclusion and compression.
 - `test_log.py`: tests log creation, JSONL entries, appending actions and missing resources.
 - `test_orchestrator.py`: tests logging of submit, check, agree and package actions, including log inclusion in the ZIP. It also checks that the submit log entry contains the SHA-256 checksum.
 
-There is no separate test for `checksum()` yet.
