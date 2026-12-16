@@ -88,20 +88,20 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | ID | Task | Story | Owner | File | Estimated (h) | Real (h) | Difference (h) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | M4 | Integration test on the 9-column sample files: 80%, ZIP contents, originals unchanged | US-07, US-08 | Marta | `src/tests/test_integration.py` | 2 | 1.5 | −0.5 |
-| F5 | SHA-256 checksum of the original (`checksum`) | US-02 | Ali | `fs/store.py`, `src/tests/test_store.py` | 2 | | |
-| F6 | Log of every action (`log_action`), connected through the Facade | US-05 | Ali | `fs/log.py`, `main/facade.py`, `main/orchestrator.py`, `src/tests/test_log.py` | 4 | | |
+| F5 | SHA-256 checksum of the original (`checksum`) | US-02 | Ali | `fs/store.py`, `src/tests/test_store.py` | 2 | 2 | 0 |
+| F6 | Log of every action (`log_action`), connected through the Facade | US-05 | Ali | `fs/log.py`, `main/facade.py`, `main/orchestrator.py`, `src/tests/test_log.py` | 4 | 4 | 0 |
 | C1 | CI: coverage threshold (90%) and release on tag; version 1.0.0 | Task | Olga | `.github/workflows/`, `pyproject.toml` | 2 | 1 | -1 |
 | Q1 | README: 10-minute quick start for the instructor (exact commands and what each one shows; links to `docs/usage.md` for details), tested on a clean machine | Task | Marta | `README.md` | 2 | 1 | −1 |
 | D1 | `data/README.md` with data licences; fix `.gitignore` and `.env.example` | Task | Marta | `data/README.md`, `.gitignore`, `.env.example` | 2 | 1 | −1 |
 | D2 | `AGENTS.md`: how we used AI assistants and what they got wrong | Task | Marta | `AGENTS.md` | 2 | 1 | −1 |
 | D3 | CONTRIBUTING with our workflow (directly to `main`, no pull requests), `LICENSE`, delete the unused pull request template, last old lines of the README (CSV/JSONL, Git workflow) | Task | Marta | `CONTRIBUTING.md`, `LICENSE`, `.github/pull_request_template.md`, `README.md` | 2 | 1 | −1 |
-| D4 | Release note: what v1.0 does and its limitations | Task | Ali | `docs/release-note.md` | 2 | | |
+| D4 | Release note: what v1.0 does and its limitations | Task | Ali | `docs/release-note.md` | 2 | 2 | 0 |
 | D5 | Technical report: final architecture and changes since the initial specification | Task | Olga | `docs/technical-report.md` | 3 | 2 | -1 |
 | D6 | Final UML diagrams (main, Facade, web; file names without spaces) | Task | Olga | `docs/uml/` | 2 | 2 | 0 |
 | D7 | Evaluation report: baseline (from Garazi), final numbers, error analysis (linguistic vs engineering); numbers from one command | Task | Olga | `docs/evaluation-report.md`, `scripts/evaluate.py` | 3 | 2 | -1 |
 | D8 | READMEs of schema, agreement and fs up to date (9 columns, 7 labels, checksum, log) | Task | Olga | `src/crb/schema/README.md`, `agreement/README.md`, `fs/README.md` | 1 | 1.5 | +0.5 |
-| B1 | Traceability (requirement → story → test) and client acceptance per requirement | Task | Ali | `docs/backlog/product-backlog.md` | 3 | | |
-| B2 | Milestones: "Sprint 3" renamed "Future work" (US-11 only; US-12 to "Sprint 2" and closed), "Initial sprint" and "Sprint 1" closed, due date 16 December for "Sprint 2"; references updated | Task | Ali | GitHub milestones, `docs/board/board.md`, `docs/backlog/product-backlog.md` | 1 | | |
+| B1 | Traceability (requirement → story → test) and client acceptance per requirement | Task | Ali | `docs/backlog/product-backlog.md` | 3 | 3 | 0 |
+| B2 | Milestones: "Sprint 3" renamed "Future work" (US-11 only; US-12 to "Sprint 2" and closed), "Initial sprint" and "Sprint 1" closed, due date 16 December for "Sprint 2"; references updated | Task | Ali | GitHub milestones, `docs/board/board.md`, `docs/backlog/product-backlog.md` | 1 | 1 | 0 |
 | T1 | Manual tests of the command line (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Marta | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2 | 0 |
 | T2 | Manual tests of the web interface (2 rounds: 10–11 and 14 December); each bug reported as an issue | Task | Ángela | `docs/testing/manual-tests.md`, GitHub issues | 2 | 2.5 | +0.5 |
 | R1 | Code review of `main` and the web for gaps and unhandled errors; fix them with a test each, plus the `main`/web bugs from T1 and T2 | Task | Garazi | `main/orchestrator.py`, `api/app.py` and their tests | 4 | 2 | -2 |
@@ -111,7 +111,7 @@ The code of `main` is already there. The two new FS functions keep these names, 
 | P3 | Risk register review (start and end of sprint) | Process | Ángela | `docs/risks/risks.md` | 1 | 1 | 0 |
 | P4 | Slides and speaker script (one final version, closed on 15 December) | Process | Ángela | `docs/sprints/` | 2.5 | | |
 | P5 | Sprint 3 report, retrospective 2 (PDF) and retrospective 3 | Process | Ángela | `docs/sprints/` | 3 | | |
-| X1 | Own part of the presentation, rehearsal and peer assessment | Defence | Ali | slides | 2 | | |
+| X1 | Own part of the presentation, rehearsal and peer assessment | Defence | Ali | slides | 2 | 1 | −1 |
 | X2 | Own part of the presentation, rehearsal and peer assessment | Defence | Ángela | slides | 2 | | |
 | X3 | Own part of the presentation, rehearsal and peer assessment | Defence | Olga | slides | 2 | 2 | 0 |
 | X4 | Own part of the presentation, rehearsal and peer assessment | Defence | Marta | slides | 2 | | |
