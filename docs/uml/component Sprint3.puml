@@ -1,5 +1,5 @@
-' Component diagram of crb 1.0.0 (D6). Lines that start with ' are comments:
-' PlantUML does not draw them. Render: java -jar plantuml.jar component.puml
+' Component diagram of crb (D6, end of Sprint 3). Lines that start with ' are comments:
+' PlantUML does not draw them. Render: java -jar plantuml.jar "component Sprint3.puml"
 @startuml component
 ' Title above the diagram; \n is a new line
 title CLARIAH Resource Builder\nComponent diagram: two user interfaces, main module and 3 modules (Python package crb)
@@ -36,11 +36,11 @@ package "Main module  (crb/main)" {
   ' Command line: the crb command and its 5 subcommands
   component "CLI  (cli.py)\ncommand crb\nsubmit · check · agree · package · run" as CLI
   ' Orchestrator (Runner): decides the order of the steps
-  component "Orchestrator = Runner  (orchestrator.py)\norder of the steps, rules of the workflow" as ORC
+  component "Orchestrator = Runner  (orchestrator.py)\norder of the steps, rules of the workflow\nlogs every step" as ORC
   ' Facade: the only part that calls the modules, one adapter per module
-  component "Facade  (facade.py)\nthe only door to the modules\nFSAdapter · SchemaAdapter · AgreementAdapter" as FAC
+  component "Facade  (facade.py)\nthe only door to the modules\nFSAdapter · LogAdapter\nSchemaAdapter · AgreementAdapter" as FAC
   ' Interfaces: the contracts between layers (names on the arrows)
-  component "Interfaces  (interfaces.py)\nRunnerInterface · FileStore\nSchemaValidator · AgreementScorer" as IFC
+  component "Interfaces  (interfaces.py)\nRunnerInterface · FileStore · ActionLogger\nSchemaValidator · AgreementScorer" as IFC
 }
 
 ' Schema check module: checks that a TSV file has the right format
@@ -58,9 +58,11 @@ package "Agreement module  (crb/agreement)" {
 
 ' FS module: the only module that writes files to disk
 package "FS module  (crb/fs)" {
-  component "Store  (store.py)\ncan_open · store · get_path\nread-only TSV copy + metadata.json" as STORE
+  component "Store  (store.py)\ncan_open · checksum · store · get_path\nread-only TSV copy + metadata.json (with SHA-256)" as STORE
   component "Report writer  (report.py)\nwrite_report → JSON report" as REP
   component "Bundle  (bundle.py)\nbundle → ZIP of the resource folder" as BUN
+  ' Action log: one JSON line per step (submit, check, agree, package)
+  component "Action log  (log.py)\nlog_action → one line per step\nin log.jsonl" as LOG
 }
 
 ' Workspace folder on disk, where all results are kept
@@ -86,11 +88,14 @@ FAC --> PCT
 FAC --> STORE : FileStore
 FAC --> REP
 FAC --> BUN
+' Facade -> action log through ActionLogger (added in Sprint 3, F6)
+FAC --> LOG : ActionLogger
 
 ' Hidden links: not drawn, they only put boxes under each other
 ' so the diagram is narrower
 STORE -[hidden]down- REP
 REP -[hidden]down- BUN
+BUN -[hidden]down- LOG
 MATCH -[hidden]down- PCT
 WEB -[hidden]right- CLI
 IFC -[hidden]down- FAC
@@ -98,6 +103,7 @@ IFC -[hidden]down- FAC
 STORE --> WS
 REP --> WS
 BUN --> WS
+LOG --> WS
 ' Dashed arrow = dependency without a call: the web reads the workspace
 ' folder directly for the lists and the downloads
 WEB ..> WS : reads (lists,\ndownloads)
@@ -106,7 +112,7 @@ WEB ..> WS : reads (lists,\ndownloads)
 note bottom of WS
   workspace/<resource_id>/
     TSV copy (read-only) · metadata.json
-    report.json · agreement.json
+    report.json · agreement.json · log.jsonl
   workspace/<resource_id>.zip
 end note
 
